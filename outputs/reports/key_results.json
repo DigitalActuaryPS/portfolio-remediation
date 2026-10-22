@@ -2046,5 +2046,17 @@
       "ICOBS 6A.4": "https://handbook.fca.org.uk/handbook/icobs6a/icobs6as4",
       "SI 2012/2992": "https://www.legislation.gov.uk/uksi/2012/2992/contents/made"
     }
+  },
+  "S19": {
+    "file": "excel/portfolio_remediation_model.xlsx",
+    "formulas": 2399,
+    "max_diff": 5.587935447692871e-09
+  },
+  "S20": {
+    "file": "presentation/portfolio_remediation_deck.pptx",
+    "slides": 14
+  },
+  "S21": {
+    "docs": 16
   }
 }

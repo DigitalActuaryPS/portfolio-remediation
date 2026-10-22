@@ -8,7 +8,7 @@ PHASES = {
     "C": ["src.technical_pricing.step10_premium_structure", "src.technical_pricing.step11_technical_pricing", "src.remediation.step12_prioritise"],
     "D": ["src.remediation.step13_interventions", "src.commercial_scenarios.step14_scenarios", "src.commercial_scenarios.step15_stress"],
     "E": ["src.remediation.step16_operating_model", "src.reporting.step17_dashboard", "src.remediation.step18_uk_travel"],
-    "F": [],
+    "F": ["src.reporting.step19_excel", "src.reporting.step20_deck", "src.reporting.step21_docs"],
 }
 
 

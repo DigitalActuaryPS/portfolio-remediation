@@ -1,0 +1,1286 @@
+{
+ "k": {
+  "indic_avg": "-5.6%",
+  "spread": "-40% to +100%",
+  "targeted_gain": "+43k",
+  "policies": "32,111",
+  "n_exceptions": "15",
+  "tpl_paid": "69%",
+  "top1": "31%",
+  "cap_excess": "10%",
+  "dev_expl": "2.5%",
+  "test_ae": "0.88",
+  "test_ae_ci": "0.78 to 0.99",
+  "prem_ratio": "9x",
+  "rec_line": "Targeted repricing: phased increase of up to 15% in SEG05 (BMBand=50 & VehClassGrp=Cheaper; 3,072 policies). Indicated +32%, interval +20% to +45%; passes reliability and keeps its sign under every sensitivity.",
+  "blended_line": "Blended remediation has the larger point estimate (+125k) but only 39% of its price change sits in reliable segments. Hold it as a staged option behind triggers.",
+  "full_line": "Full technical repricing loses 267k and breaks the 15% cap in 9 segments: it gives back surpluses that vanish under a +10% claims level.",
+  "honest_line": "Limits: paid basis, no exposure, no reserves, weak risk separation. Every loading is a synthetic assumption.",
+  "decile_line": "Capped paid per unit of premium: bottom three deciles 0.52, top three 0.38. Model cost rises 2.3x, actual capped cost 5.6x. Premium tracks cost far less than it varies."
+ },
+ "images": {
+  "s09_test_decile_ae": {
+   "w": 1009,
+   "h": 499
+  },
+  "s09_model_comparison": {
+   "w": 1202,
+   "h": 499
+  },
+  "s08_heatmaps_capped_cost": {
+   "w": 2314,
+   "h": 619
+  },
+  "s03_missingness": {
+   "w": 1386,
+   "h": 499
+  },
+  "s10_premium_decile_test": {
+   "w": 1639,
+   "h": 619
+  },
+  "s11_sensitivity_portfolio": {
+   "w": 1195,
+   "h": 619
+  },
+  "s04_2004_claim_timing": {
+   "w": 1279,
+   "h": 499
+  },
+  "s12_priority_map": {
+   "w": 1339,
+   "h": 694
+  },
+  "s07_like_for_like_by_guarantee": {
+   "w": 1069,
+   "h": 619
+  },
+  "s04_cohort_partition": {
+   "w": 1279,
+   "h": 529
+  },
+  "s06_like_for_like": {
+   "w": 1009,
+   "h": 499
+  },
+  "s07_payment_percentiles_by_guarantee": {
+   "w": 1219,
+   "h": 528
+  },
+  "s06_channel_region_mix": {
+   "w": 1099,
+   "h": 480
+  },
+  "s08_channel_actual_vs_expected": {
+   "w": 1129,
+   "h": 529
+  },
+  "s11_segment_indications": {
+   "w": 1411,
+   "h": 739
+  },
+  "s08_heatmap_frequency_age_bm": {
+   "w": 949,
+   "h": 529
+  },
+  "s15_monte_carlo": {
+   "w": 1189,
+   "h": 559
+  },
+  "s06_premium_distribution": {
+   "w": 1069,
+   "h": 499
+  },
+  "s09_relativities_tpl_frequency": {
+   "w": 1069,
+   "h": 841
+  },
+  "s06_claims_vs_payments_by_guarantee": {
+   "w": 1249,
+   "h": 559
+  },
+  "s07_cap_sensitivity": {
+   "w": 949,
+   "h": 469
+  },
+  "s06_concentration_curve": {
+   "w": 829,
+   "h": 649
+  },
+  "s15_sensitivity_tornado": {
+   "w": 1264,
+   "h": 892
+  },
+  "s10_guarantee_paid_to_premium": {
+   "w": 1114,
+   "h": 559
+  },
+  "s14_profit_bridge": {
+   "w": 1791,
+   "h": 597
+  }
+ },
+ "data_bullets": [
+  "Claims reconcile exactly: 9,246 claims in frequency and severity files, 0 cell mismatches.",
+  "2003 is the validated cohort (32,111 policy-years with premium). 2004 premium exists for only 19,826 policies; 28% of 2004 claims sit on policies with no 2004 premium.",
+  "Channel B sells only in one region; Marketing equals Garage; marital status is 67% missing and tied to job code.",
+  "Headline premium basis excludes Legal, Service, Acc1 and Acc2: they have no observable claims, and keeping them would flatter adequacy."
+ ],
+ "diag_bullets": [
+  "Same policies 2003 to 2004: claims count +1.3%, capped payments +17%. The rise is in Damage, Theft and Fire; 2004 own-damage claims are inconsistent with cover held, so it is not read as deterioration.",
+  "Causes (injury, litigation, fraud, supplier cost) cannot be tested: the data has no such fields.",
+  "Frequency, not severity, drives most cost differences between groups (median 57% frequency vs 40% severity)."
+ ],
+ "model_bullets": [
+  "Policyholder-grouped cross-validation, so one customer never sits in train and test.",
+  "Severity is not differentiable by rating factors: capped severity uses an intercept-only model for every guarantee.",
+  "Gradient boosting was not materially better (2.8% vs 2.5%). No interaction improved the test set.",
+  "Test A/E 0.88 is below 1; explained as sampling noise in heavy-tailed severity and reported openly."
+ ],
+ "seg_bullets": [
+  "Average: -5.6%. Required premium needs claims 1.07x the model to break even.",
+  "1 act-now segment; 3 reliable decreases are held: they flip sign under +10% to +35% claims.",
+  "Channel indications span only 14 points; segments span 140.",
+  "Grey bars: credibility below 0.5 or interval includes zero."
+ ],
+ "scen_table": [
+  [
+   {
+    "text": "Scenario",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Premium",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Claims",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Margin",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Combined ratio",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Retention",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "No action",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "9,034,864",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "4,938,237",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "643,601",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "92.9%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "85%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Full technical",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "8,372,109",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "4,769,505",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "376,937",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "95.5%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "78%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Targeted",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "9,008,790",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "4,882,530",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "686,240",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "92.4%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "84%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Blended",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "8,969,325",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "4,793,102",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "768,285",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "91.4%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "82%",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "gate_table": [
+  [
+   {
+    "text": "Strategy",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "P(gain)",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "P10 gain",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Evidence share",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Full technical",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "6%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-222k",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "9%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Targeted",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "100%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+16k",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "100%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Blended",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "100%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+48k",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "39%",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "gate_bullets": [
+  "Rule fixed in config before S15 ran: no cap breach, P(gain) at least 60%, severe-case loss under 2% of premium, at least 50% of price change in reliable segments.",
+  "Selected strategy: highest P10 among eligible. Targeted is the only eligible one.",
+  "Severe adverse case (claims +35%, large losses x2): the book loses money under every strategy. Repricing does not rescue that; contingency actions do."
+ ],
+ "plan_table": [
+  [
+   {
+    "text": "Stage",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Timing",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Activities",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Gate to enter",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Stage 0",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Weeks 0 to 4",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Confirm sponsor and owners; replace synthetic assumptions with real values; request missing data; fair value assessment",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Sponsor approval to proceed",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Stage 1",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Weeks 4 to 16",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Release phased increase in SEG05 (at most 15% at renewal); weekly implementation tracking",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Fair value and Pricing Committee sign-off",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Stage 2",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Weeks 16 to 40",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Read first renewals: retention, A/E, complaints. Release Blended elements only where triggers are met",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Stage 1 readout; credibility Z >= 0.5 in phase segments",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Stage 3",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Months 9 to 18",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Rebuild relativities with exposure, several years and claim attributes; test claims interventions",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Data available; independent validation",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "monitor_bullets": [
+  "Triggers: segment A/E above 1.15 for two quarters or renewal rate 10 points below plan pauses the next stage; any fair value or prohibited-factor exception stops release.",
+  "Credibility rule: about 270 paying claims (Z 0.5) before a segment is judged; otherwise report insufficient evidence.",
+  "Roles, owners and approvals are simulated. Dashboard is a static Plotly page with observed, model, scenario and proposed panels clearly badged."
+ ],
+ "assump_table": [
+  [
+   {
+    "text": "Assumption",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Value",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Status",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Commission / variable expense / target margin",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "20% / 10% / 5%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic, from the brief",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Fixed expense per policy",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "25",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Development factors",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "TPL 1.15, Other 1.05, Damage/Fire/Theft 1.02, Windscreen 1.00",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic; payments are not ultimates",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Retention at zero change; elasticity",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "85%; 0.5 / 1.0 / 1.5",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Adverse selection per unit of extra lapse",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "0 / 0.25 / 0.5",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Implementation realisation",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Full 80%, targeted 90%, blended 90%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Stranded fixed expense on lapses",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "50%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Channel B commission target and success weight",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "20% to 18%, 50%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "HYPOTHETICAL",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Claims saving",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "0% base; 5% upside sensitivity",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "No saving assumed",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Large-loss cap",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "30,000",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Chosen from data (S07), load estimated from 8 claims",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "vmaf_table": [
+  [
+   {
+    "text": "Class",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "What belongs here",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Note",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Verified",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Claims reconcile across files; premium components sum to total; cohort counts; one policy-holder key; every table reconciles to the cohort",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Checks in validation_checks.csv",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Modelled",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Frequency models, severity, expected cost, segment indications, credibility blend, intervals",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Fitted on 2003 paid data; weak separation",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Assumed (synthetic)",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Loadings, development, retention, adverse selection, realisation, stranded expense, channel commission",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Appendix A",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Forecast",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Scenario premium, claims, margin, bridge, Monte Carlo",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "One renewal cycle; not a probability forecast",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Not available",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Exposure, reserves, claim dates, actual commission, competitor prices, post-change data",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Stated as limits",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "travel_table": [
+  [
+   {
+    "text": "Topic",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "What the source says",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Verification",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Consumer Duty, price and value outcome",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Fair value for target market; reviewed regularly; distributor remuneration checked (PRIN 2A.4)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Verified in the FCA Handbook on 2026-10-22",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Consumer Duty, foreseeable harm",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Avoid foreseeable harm (PRIN 2A.2.8R)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Verified",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Renewal pricing, equivalent new business price",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Renewal no higher than ENBP; pricing remedy covers home and motor (ICOBS 6B.2.1R)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Verified for motor and home",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Product governance",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "PROD 4; PS25/21 removed the 12-month minimum review (9 Dec 2025)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Verified in the policy statement",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Travel insurance and medical conditions signposting",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Directory signposting duties (ICOBS 6A.4)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Verified in the FCA Handbook",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Sex as a rating factor",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Sex differences not permitted from 21 Dec 2012 (SI 2012/2992)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Verified for sex",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "limit_table": [
+  [
+   {
+    "text": "Limit",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Effect",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Paid-to-date, not ultimate",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "All costs and ratios are paid basis. Development factors are assumed.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "No exposure field",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Frequency is per policy record. Part-year policies are not adjusted.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Weak risk separation",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "About 2.5% deviance explained; segment decisions, not individual prices.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Heavy-tailed TPL",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Eight claims above 30,000 carry about 10% of payments; load rests on few events.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "2004 data inconsistent",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Own-damage claims inconsistent with cover; premium present for a selected subset only.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Synthetic commercial inputs",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Results are conditional. Replace with real values before any decision.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Simulated governance",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Roles and approvals are proposals. No stakeholder took part.",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ]
+}
