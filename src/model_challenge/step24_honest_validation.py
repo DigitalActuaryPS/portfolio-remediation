@@ -338,7 +338,7 @@ def p1_p2(sl, tp, lf):
         out[f"best_ind_V_model_{k}"] = np.nan
     out["p2_pass"] = bool(out["p2a_recovered_B"] >= 0.70 and out["p2b_pos_B"] >= 0.80 and out["p2b_median_B"] >= 0.10 and (np.isnan(out["p2c_top_is_seg05_B"]) or out["p2c_top_is_seg05_B"] >= 0.5))
     # selection effect: observed-only indication in V against D, pooled over all leaves that pass the D screen (B variant)
-    L = lf[(lf.variant.str.startswith("B")) & lf.ind_V_obs.notna() & (lf.Z_D >= ctx()["min_cred"]) & (lf.ciD_lo > 0)]
+    L = lf[(lf.variant.str.startswith("B")) & lf.ind_V_obs.notna()]          # all 12 leaves of every repeat, no screen
     if len(L) > 5:
         X = sm.add_constant(L.ind_D_obs.to_numpy()); r = sm.OLS(L.ind_V_obs.to_numpy(), X).fit(cov_type="cluster", cov_kwds={"groups": L.seed.to_numpy()})
         out["shrink_pooled"] = dict(n=int(len(L)), intercept=float(r.params[0]), slope=float(r.params[1]), mean_D_obs=float(L.ind_D_obs.mean()), mean_V_obs=float(L.ind_V_obs.mean()))
@@ -472,8 +472,8 @@ def write_doc(R, sl, tp, lf, bt, cf, ge, grid, dec):
     if "shrink_pooled" in ev:
         sp = ev["shrink_pooled"]; tq = ev.get("top_quartile_leaves", {})
         L += ["### Winner's curse in observed experience", "",
-              f"Pooled over leaves that pass the D screen (n = {sp['n']} leaf-repeats): validation observed indication = {sp['intercept']*100:+.1f}% + {sp['slope']:.2f} x development observed indication. Mean {fp(sp['mean_D_obs'])} on D against {fp(sp['mean_V_obs'])} on V. Observed experience shrinks by about {(1-sp['slope'])*100:.0f}% out of sample.", ""]
-        if tq: L += [f"Leaves in the top quartile of D blended indication (n = {tq['n']}): D blend {fp(tq['D_blend'])}, V observed {fp(tq['V_obs'])}, V model {fp(tq['V_model'])}. Extreme model-driven indications are inflated; SEG05 is not one of them.", ""]
+              f"Pooled over all leaves of all repeats (n = {sp['n']} leaf-repeats, no screen): validation observed indication = {sp['intercept']*100:+.1f}% + {sp['slope']:.2f} x development observed indication. Mean {fp(sp['mean_D_obs'])} on D against {fp(sp['mean_V_obs'])} on V. Observed experience shrinks by about {(1-sp['slope'])*100:.0f}% out of sample.", ""]
+        if tq: L += [f"Leaves in the top quartile of D blended indication (n = {tq['n']} leaf-repeats): D blend {fp(tq['D_blend'])}, V observed {fp(tq['V_obs'])}, V model {fp(tq['V_model'])}. Extreme model-driven indications are inflated; SEG05 is not one of them.", ""]
     L += ["### Pre-set rule P2", "",
           f"- (a) recovered in at least 70% of repeats: {pc(ev['p2a_recovered_B'])}. {'Met' if ev['p2a_recovered_B']>=0.7 else 'Not met'}.",
           f"- (b) validation observed-only indication positive in at least 80% and median at least +10%: {pc(ev['p2b_pos_B'])} and {fp(ev['p2b_median_B'])}. {'Met' if (ev['p2b_pos_B']>=0.8 and ev['p2b_median_B']>=0.10) else 'Not met'}.",

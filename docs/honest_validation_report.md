@@ -79,9 +79,9 @@ The tree is not a search for an extreme claims result. It is a search for where 
 
 ### Winner's curse in observed experience
 
-Pooled over leaves that pass the D screen (n = 15 leaf-repeats): validation observed indication = +98.4% + -2.40 x development observed indication. Mean +27.4% on D against +32.8% on V. Observed experience shrinks by about 340% out of sample.
+Pooled over all leaves of all repeats (n = 192 leaf-repeats, no screen): validation observed indication = +3.4% + 0.55 x development observed indication. Mean +9.1% on D against +8.4% on V. Observed experience shrinks by about 45% out of sample.
 
-Leaves in the top quartile of D blended indication (n = 4): D blend +36.6%, V observed +10.0%, V model +36.8%. Extreme model-driven indications are inflated; SEG05 is not one of them.
+Leaves in the top quartile of D blended indication (n = 48 leaf-repeats): D blend +70.4%, V observed +26.7%, V model +83.8%. Extreme model-driven indications are inflated; SEG05 is not one of them.
 
 ### Pre-set rule P2
 
