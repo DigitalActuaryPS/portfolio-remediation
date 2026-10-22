@@ -11,7 +11,7 @@ Approved definitions. Anything not listed here is not reported as a result. Valu
 | Claims payment per recorded policy-year | Observed payments / policy-year records | 171.2 | Annual-policy-year proxy. |
 | Premium per recorded policy-year | `PremTot` / records | 421.8 | As above. |
 | Indicative payment-to-premium ratio | Observed payments / `PremTot` | 40.6% | NOT a loss ratio. Numerator is paid-to-date, denominator is annual-basis written. Used only to rank and sense-check. |
-| Claims-covered premium (headline basis) | `PremTot` minus `PremLegal` minus `PremServ` | 11,523,019 total | Legal and service premiums (14.9% of premium) have no claim guarantee in the data, so they are removed from both sides of the adequacy test. |
+| Claims-testable premium (headline basis) | `PremTot` minus `PremLegal`, `PremServ`, `PremAcc1`, `PremAcc2` | 10,629,252 total (78.5% of premium) | Legal and service (14.9% of premium) have no claim guarantee. Acc1 and Acc2 show no claim linkage in the cover-holding test below. Premium whose claims cannot be observed is removed so it cannot flatter the adequacy test. Two wider bases are shown as sensitivities in S10. |
 | Capped observed payment | `Payment` capped per claim at 30,000 | 4,612,280 | Excess over the cap (884,652) is handled by a portfolio load, not segment by segment. |
 | Technical expected loss cost | Model prediction of annual claims cost per policy-year (S09) | n/a until S09 | Model output, conditional on the data. |
 | Conditional technical premium | (Expected cost x development factor + fixed expense) / (1 - commission - variable expense - target margin) (S11) | n/a until S11 | Synthetic loadings. Conditional on paid-to-date data. |
@@ -57,4 +57,4 @@ Claim frequency among holders of each premium component versus non-holders, 2003
 | Windscreen | PremAcc2 | 9,698 | 0.049 | 0.049 | 1.007 | 30.349 |
 | Windscreen | PremTheft | 22,962 | 0.057 | 0.029 | 1.988 | 83.302 |
 
-Reading: Damage claims sit on `PremDamAll` holders (lift 16.2); `PremAcc1` and `PremAcc2` holders show a lift of at most 1.1 for Damage, so those two components are not treated as damage cover and are not mapped to a guarantee. Legal and service components have no matching claim guarantee. Full premium-to-guarantee mapping is concluded in S10.
+Reading: Damage claims sit on `PremDamAll` holders (lift 16.2); `PremAcc1` and `PremAcc2` holders show a lift of at most 1.1 for Damage, so those two components are not treated as damage cover and are not mapped to a guarantee. Legal and service components have no matching claim guarantee. The premium-to-guarantee mapping is concluded in S10.

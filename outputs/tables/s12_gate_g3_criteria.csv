@@ -1,0 +1,8 @@
+criterion,met,evidence
+Segments partition the validated cohort with no overlap,True,S11 check
+At least one segment passes the reliability screen (Z >= threshold and 90% interval excludes zero),True,4 of 12
+At least one actionable segment is robust to every one-at-a-time sensitivity,True,1 segment(s): SEG05
+Model agrees with observed experience in the actionable segments,True,observed/model interval contains 1
+Portfolio-level adequacy is shown with the break-even claims level,True,break-even 1.07x model claims
+Every loading is labelled synthetic and sensitivity tested,True,config/assumptions.yaml; s11_sensitivities_portfolio.csv
+Fairness cap applied to deliverable change,True,15% per cycle; cycles to full shown

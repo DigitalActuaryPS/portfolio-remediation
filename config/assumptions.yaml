@@ -17,9 +17,10 @@ pricing:
     TPL: 1.15
   claims_trend_base: 0.00            # forward claims inflation, base case
 premium_basis:
-  # Legal protection and service premiums have no matching claim guarantee in the data.
-  # Headline basis excludes them from both sides of the adequacy test.
-  exclude_components: [PremLegal, PremServ]
+  # Headline basis = premium for components whose claims can be observed ("claims-testable premium").
+  # Legal and service have no matching claim guarantee. Acc1 and Acc2 show no claim linkage (S05 cover-holding test, lift near 1).
+  # Premium with no observable claims is removed so it cannot flatter the adequacy test. Sensitivity bases A and B are shown in S10.
+  exclude_components: [PremLegal, PremServ, PremAcc1, PremAcc2]
 retention:
   base_retention: 0.85               # synthetic, renewal rate at zero price change
   elasticity: {low: 0.5, base: 1.0, high: 1.5}   # synthetic, retention loss per 1.0 of price change

@@ -9,9 +9,10 @@ avg_paid_per_claim,1212.3802382002646
 median_paid_per_claim,412.0
 paid_per_policy_year,171.18532590078166
 paid_to_premium,0.4058497815830031
-premium_claims_basis,11523018.7
-paid_to_premium_claims_basis,0.4770392327836802
+premium_claims_basis,10629251.700000001
+paid_to_premium_claims_basis,0.5171513625930977
 legal_service_share_of_premium,0.14923185832172195
+acc_share_of_premium,0.06598865362280194
 capped_paid,4612280.0
 excess_over_cap,884652.0
 cap,30000.0

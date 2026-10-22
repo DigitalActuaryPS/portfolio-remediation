@@ -22,7 +22,9 @@ def add_features(d: pd.DataFrame) -> pd.DataFrame:
     d["LicenceGrp"] = np.where(d.LicenceNb >= 3, "3+", d.LicenceNb.astype(int).astype(str))
     d["UsageGrp"] = np.where(d.VehUsage == "Private+trip to office", "Private", "Professional")
     d["AreaGrp"] = d.Area.where(~d.Area.isin(["A9", "A10", "A12"]), "A9+")
-    d["PremClaimsBasis"] = d.PremTot - d.PremLegal - d.PremServ
+    excl = assumptions()["premium_basis"]["exclude_components"]
+    d["PremClaimsBasis"] = d.PremTot - d[excl].sum(axis=1)
+    d["PremBasisB"] = d.PremTot - d.PremLegal - d.PremServ
     for c in COMP:
         d["cov_" + c[4:]] = (d[c] > 0).astype(int)
     return d
@@ -66,7 +68,7 @@ def run():
              median_paid_per_claim=float(claims[(claims.Year == 2003) & claims.IDpol.isin(a3.IDpol)].Payment.median()),
              paid_per_policy_year=a3.Paid.mean(), paid_to_premium=a3.Paid.sum() / a3.PremTot.sum(),
              premium_claims_basis=a3.PremClaimsBasis.sum(), paid_to_premium_claims_basis=a3.Paid.sum() / a3.PremClaimsBasis.sum(),
-             legal_service_share_of_premium=(a3.PremLegal.sum() + a3.PremServ.sum()) / a3.PremTot.sum(),
+             legal_service_share_of_premium=(a3.PremLegal.sum() + a3.PremServ.sum()) / a3.PremTot.sum(), acc_share_of_premium=(a3.PremAcc1.sum() + a3.PremAcc2.sum()) / a3.PremTot.sum(),
              capped_paid=a3.Paid_capped.sum(), excess_over_cap=a3.Paid.sum() - a3.Paid_capped.sum(), cap=CAP,
              zero_pay_claims=int(((claims.Year == 2003) & claims.IDpol.isin(a3.IDpol) & (claims.Payment == 0)).sum()))
     R["portfolio_2003"] = {k: float(v) for k, v in m.items()}
@@ -99,6 +101,8 @@ def run():
     dam_all = cm.query("guarantee=='Damage' and component=='PremDamAll'")
     R["damage_lift_damall"] = float(dam_all.lift.iloc[0])
     ck.add("PremAcc1/PremAcc2 do not behave as damage cover (lift below DamAll)", acc_lift < dam_all.lift.iloc[0])
+    acc_max = cm[cm.component.isin(["PremAcc1", "PremAcc2"])].lift.max(); R["acc_components_max_lift_any_guarantee"] = float(acc_max)
+    ck.add("PremAcc1/PremAcc2 show no strong claim linkage to any guarantee (max lift below 2)", acc_max < 2, f"max lift {acc_max:.2f}")
 
     # ---- metric dictionary markdown ---------------------------------------------------------------------------------
     md = f"""# Metric dictionary and accounting-basis limitations
@@ -114,7 +118,7 @@ Approved definitions. Anything not listed here is not reported as a result. Valu
 | Claims payment per recorded policy-year | Observed payments / policy-year records | {m['paid_per_policy_year']:,.1f} | Annual-policy-year proxy. |
 | Premium per recorded policy-year | `PremTot` / records | {m['premium_per_policy_year']:,.1f} | As above. |
 | Indicative payment-to-premium ratio | Observed payments / `PremTot` | {m['paid_to_premium']*100:.1f}% | NOT a loss ratio. Numerator is paid-to-date, denominator is annual-basis written. Used only to rank and sense-check. |
-| Claims-covered premium (headline basis) | `PremTot` minus `PremLegal` minus `PremServ` | {m['premium_claims_basis']:,.0f} total | Legal and service premiums ({m['legal_service_share_of_premium']*100:.1f}% of premium) have no claim guarantee in the data, so they are removed from both sides of the adequacy test. |
+| Claims-testable premium (headline basis) | `PremTot` minus `PremLegal`, `PremServ`, `PremAcc1`, `PremAcc2` | {m['premium_claims_basis']:,.0f} total ({m['premium_claims_basis']/m['premium_total']*100:.1f}% of premium) | Legal and service ({m['legal_service_share_of_premium']*100:.1f}% of premium) have no claim guarantee. Acc1 and Acc2 show no claim linkage in the cover-holding test below. Premium whose claims cannot be observed is removed so it cannot flatter the adequacy test. Two wider bases are shown as sensitivities in S10. |
 | Capped observed payment | `Payment` capped per claim at {CAP:,} | {m['capped_paid']:,.0f} | Excess over the cap ({m['excess_over_cap']:,.0f}) is handled by a portfolio load, not segment by segment. |
 | Technical expected loss cost | Model prediction of annual claims cost per policy-year (S09) | n/a until S09 | Model output, conditional on the data. |
 | Conditional technical premium | (Expected cost x development factor + fixed expense) / (1 - commission - variable expense - target margin) (S11) | n/a until S11 | Synthetic loadings. Conditional on paid-to-date data. |
@@ -135,7 +139,7 @@ Claim frequency among holders of each premium component versus non-holders, 2003
 
 {md_table(cm[cm.guarantee.isin(['Damage','Theft','Windscreen','Fire']) & cm.component.isin(['PremDamAll','PremAcc1','PremAcc2','PremTheft','PremFire','PremWindscreen'])][['guarantee','component','holders','freq_holders','freq_non_holders','lift','pct_of_guarantee_claims_on_holders']], ',.3f')}
 
-Reading: Damage claims sit on `PremDamAll` holders (lift {R['damage_lift_damall']:.1f}); `PremAcc1` and `PremAcc2` holders show a lift of at most {acc_lift:.1f} for Damage, so those two components are not treated as damage cover and are not mapped to a guarantee. Legal and service components have no matching claim guarantee. Full premium-to-guarantee mapping is concluded in S10.
+Reading: Damage claims sit on `PremDamAll` holders (lift {R['damage_lift_damall']:.1f}); `PremAcc1` and `PremAcc2` holders show a lift of at most {acc_lift:.1f} for Damage, so those two components are not treated as damage cover and are not mapped to a guarantee. Legal and service components have no matching claim guarantee. The premium-to-guarantee mapping is concluded in S10.
 """
     (DOCS / "metric_dictionary.md").write_text(md.replace("{R.get('x', '')}", ""))
     save_result("S05", R)
