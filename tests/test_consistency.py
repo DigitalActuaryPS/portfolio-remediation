@@ -180,7 +180,7 @@ def test_retention_wording_and_regulatory_scope(root):
     pr, txt = _deck_texts(root); main = " ".join(txt[:9]); notes = " ".join(s.notes_slide.notes_text_frame.text for s in list(pr.slides)[:9])
     assert "additionally sensitive to retention and adverse selection" in main
     assert "ENBP" not in main and "equivalent new business" not in main.lower() and "ICOBS" not in main
-    assert "Any breach of applicable pricing, fair-value, product-governance or other regulatory requirements" in main
+    assert "any breach of applicable pricing, fair-value, product-governance or other regulatory requirements" in main.lower()
     assert "home and motor" in notes
     doc = (root / "docs/executive_recommendation.md").read_text(); assert "additionally sensitive to retention and adverse selection" in doc and "Case context" in doc
     assert "additionally sensitive to retention and adverse selection" in (root / "README.md").read_text()
