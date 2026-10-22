@@ -1,0 +1,10 @@
+break_even,value,note
+Targeted repricing: elasticity at which gain over no action is zero,,no break-even in the tested range: the gain stays positive (or the margin stays positive) throughout
+Targeted repricing: realisation (share of plan) at which gain is zero,,no break-even in the tested range: the gain stays positive (or the margin stays positive) throughout
+Blended remediation: elasticity at which gain over no action is zero,,no break-even in the tested range: the gain stays positive (or the margin stays positive) throughout
+Blended remediation: realisation (share of plan) at which gain is zero,,no break-even in the tested range: the gain stays positive (or the margin stays positive) throughout
+Blended: adverse-selection uplift at which gain is zero,1.227059838382328,
+Full technical: claims level above which it beats no action,,no break-even in the tested range: the gain stays positive (or the margin stays positive) throughout
+No action: claims level at which underwriting margin is zero,1.1303301701864212,
+Targeted: claims level at which underwriting margin is zero,1.1405500870832637,
+Blended: claims level at which underwriting margin is zero,1.1602898104070014,

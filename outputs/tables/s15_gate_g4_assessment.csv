@@ -1,0 +1,4 @@
+strategy,base_delta,mc_p10,mc_prob_positive,severe_delta,severe_delta_pct_premium,cap_breaches,segments_changed,policies_changed,evidence_coverage,pass_fairness,pass_probability,pass_severe,pass_evidence,eligible,largest_point_estimate
+2 Full technical repricing,-266663.7423246388,-222321.2145387549,0.0575,-37275.129628879484,-0.0041256990537757885,9,12,32111,0.09095957729749453,False,False,True,False,False,False
+3 Targeted repricing,42638.80606175796,16065.195741735468,1.0,14262.23267550068,0.001578577470819975,0,1,3072,1.0,True,True,True,True,True,False
+4 Blended remediation,124684.18953281443,48067.46248440794,1.0,38116.39628002653,0.004218812426181647,0,4,8778,0.3888537564479814,True,True,True,False,False,True

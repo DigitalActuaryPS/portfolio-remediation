@@ -1,0 +1,5 @@
+scenario,segments_changed,segments_above_cap,policies_changed,max_increase,max_decrease
+1 No action,0,0,0,0.0,0.0
+2 Full technical repricing,12,9,32111,1.001387037680141,-0.3989802935775829
+3 Targeted repricing,1,0,3072,0.15,0.15
+4 Blended remediation,4,0,8778,0.15,0.09905353164741125

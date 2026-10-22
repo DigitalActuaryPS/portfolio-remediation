@@ -6,7 +6,7 @@ PHASES = {
     "A": ["src.data_validation.step02_inventory", "src.data_validation.step03_quality", "src.data_preparation.step04_reconcile", "src.data_preparation.step05_metrics"],
     "B": ["src.portfolio_analysis.step06_baseline", "src.claims_analysis.step07_claims", "src.portfolio_analysis.step08_channel_factors", "src.glm_modelling.step09_models"],
     "C": ["src.technical_pricing.step10_premium_structure", "src.technical_pricing.step11_technical_pricing", "src.remediation.step12_prioritise"],
-    "D": [],
+    "D": ["src.remediation.step13_interventions", "src.commercial_scenarios.step14_scenarios", "src.commercial_scenarios.step15_stress"],
     "E": [],
     "F": [],
 }

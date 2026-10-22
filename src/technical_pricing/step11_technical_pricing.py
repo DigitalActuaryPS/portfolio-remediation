@@ -144,8 +144,13 @@ def run():
     pol = pd.DataFrame({"IDpol": a3.IDpol, "stem": a3.stem, "segment": a3.segment, "Channel": a3.Channel, "Region": a3.Region, "basis_premium": A, "total_premium": a3.PremTot,
                         "claims_dev_model": cm.values, "claims_dev_observed": co.values, "required_model": Tm.values, "required_observed": To.values,
                         "paid_capped": a3.Paid_capped, "pay_claims": a3.PayClaims})
-    pol["Z"] = pol.segment.map(bl.Z); pol["required_blended"] = pol.Z * pol.required_observed + (1 - pol.Z) * pol.required_model
+    pol["ll_dev_model"] = (m.TPL_LL * dev["TPL"]).values; pol["ll_dev_observed"] = (o.TPL_LL * dev["TPL"]).values
+    pol["Z"] = pol.segment.map(bl.Z)
+    pol["claims_blended"] = pol.Z * pol.claims_dev_observed + (1 - pol.Z) * pol.claims_dev_model
+    pol["ll_blended"] = pol.Z * pol.ll_dev_observed + (1 - pol.Z) * pol.ll_dev_model
+    pol["required_blended"] = pol.Z * pol.required_observed + (1 - pol.Z) * pol.required_model
     pol["seg_indication"] = pol.segment.map(bl.ind_blended)
+    ck.add("blended claims plus fixed expense, grossed up, equals blended required premium", abs(((pol.claims_blended + fixed) / (1 - Lload)).sum() - pol.required_blended.sum()) < 1)
     ck.add("policy-level blended required sums to segment table", abs(pol.required_blended.sum() - seg.required_blended.sum()) < 1)
     pol.to_parquet(PROC / "technical_pricing_2003.parquet", index=False)
     R["segments"] = out.round(4).to_dict("records")

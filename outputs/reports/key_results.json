@@ -1626,5 +1626,369 @@
       "Investigate before acting": 2,
       "Act: phased increase": 1
     }
+  },
+  "S13": {
+    "n_actions": 5,
+    "actions": [
+      "A. Targeted repricing",
+      "B. Rating structure refinement",
+      "C. Portfolio mix management",
+      "D. Distribution-channel intervention (HYPOTHETICAL terms)",
+      "E. Claims interventions"
+    ]
+  },
+  "S14": {
+    "summary": {
+      "1 No action": {
+        "policies_retained": 27294.35,
+        "retention": 0.85,
+        "premium": 9034863.944999998,
+        "claims": 4938236.661929857,
+        "commission": 1806972.7889999999,
+        "variable": 903486.3944999999,
+        "fixed": 742566.875,
+        "margin": 643601.2245701426,
+        "margin_pct": 0.07123529789580497,
+        "combined_ratio": 0.928764702104195,
+        "loss_ratio": 0.5465756531577585,
+        "residual_shortfall_gross": 847242.8594401472,
+        "residual_surplus_gross": 1142409.05531729,
+        "residual_net": -295166.19587714283
+      },
+      "2 Full technical repricing": {
+        "policies_retained": 25011.709952505273,
+        "retention": 0.778914077808392,
+        "premium": 8372108.6800925825,
+        "claims": 4769504.719412988,
+        "commission": 1674421.7360185166,
+        "variable": 837210.8680092583,
+        "fixed": 714033.874406316,
+        "margin": 376937.48224550375,
+        "margin_pct": 0.045023003958583996,
+        "combined_ratio": 0.954976996041416,
+        "loss_ratio": 0.5696897760959602,
+        "residual_shortfall_gross": 440577.383892093,
+        "residual_surplus_gross": 376472.8427242082,
+        "residual_net": 64104.541167884774
+      },
+      "3 Targeted repricing": {
+        "policies_retained": 26879.629999999997,
+        "retention": 0.8370847996013826,
+        "premium": 9008790.00693,
+        "claims": 4882530.099219099,
+        "commission": 1801758.0013859998,
+        "variable": 900879.0006929999,
+        "fixed": 737382.875,
+        "margin": 686240.0306319005,
+        "margin_pct": 0.0761744951435222,
+        "combined_ratio": 0.9238255048564777,
+        "loss_ratio": 0.5419740159847459,
+        "residual_shortfall_gross": 784679.6491633134,
+        "residual_surplus_gross": 1147449.6957562377,
+        "residual_net": -362770.0465929244
+      },
+      "4 Blended remediation": {
+        "policies_retained": 26176.309511236817,
+        "retention": 0.8151820096302457,
+        "premium": 8969324.640462525,
+        "claims": 4793102.020347754,
+        "commission": 1782413.373075102,
+        "variable": 896932.4640462525,
+        "fixed": 728591.3688904602,
+        "margin": 768285.414102957,
+        "margin_pct": 0.0856569970315333,
+        "combined_ratio": 0.9143430029684667,
+        "loss_ratio": 0.5343882859056137,
+        "residual_shortfall_gross": 669129.0997520711,
+        "residual_surplus_gross": 1157815.3519831917,
+        "residual_net": -488686.2522311206
+      }
+    },
+    "bridge": {
+      "1 No action": {
+        "volume": 6.439222488552332e-10,
+        "price": 0.0,
+        "adverse_selection": 0.0,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": 0.0,
+        "residual_check": -6.439222488552332e-10
+      },
+      "2 Full technical repricing": {
+        "volume": 302286.0299892989,
+        "price": -499960.6519466042,
+        "adverse_selection": -68989.12036733265,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": -266663.7423246387,
+        "residual_check": -7.566995918750763e-10
+      },
+      "3 Targeted repricing": {
+        "volume": 8974.17960244571,
+        "price": 45789.494751000006,
+        "adverse_selection": -12124.868291687064,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": 42638.80606175802,
+        "residual_check": -6.402842700481415e-10
+      },
+      "4 Blended remediation": {
+        "volume": 26320.67087344397,
+        "price": 118814.8688261703,
+        "adverse_selection": -31902.905184202456,
+        "commission": 11451.555017403287,
+        "claims_savings": 0.0,
+        "total": 124684.18953281449,
+        "residual_check": -6.257323548197746e-10
+      }
+    },
+    "fairness": [
+      {
+        "scenario": "1 No action",
+        "segments_changed": 0,
+        "segments_above_cap": 0,
+        "policies_changed": 0,
+        "max_increase": 0.0,
+        "max_decrease": 0.0
+      },
+      {
+        "scenario": "2 Full technical repricing",
+        "segments_changed": 12,
+        "segments_above_cap": 9,
+        "policies_changed": 32111,
+        "max_increase": 1.001387037680141,
+        "max_decrease": -0.3989802935775829
+      },
+      {
+        "scenario": "3 Targeted repricing",
+        "segments_changed": 1,
+        "segments_above_cap": 0,
+        "policies_changed": 3072,
+        "max_increase": 0.15,
+        "max_decrease": 0.15
+      },
+      {
+        "scenario": "4 Blended remediation",
+        "segments_changed": 4,
+        "segments_above_cap": 0,
+        "policies_changed": 8778,
+        "max_increase": 0.15,
+        "max_decrease": 0.09905353164741125
+      }
+    ],
+    "margin_vs_no_action": {
+      "1 No action": 0.0,
+      "2 Full technical repricing": -266663.7423246388,
+      "3 Targeted repricing": 42638.80606175796,
+      "4 Blended remediation": 124684.18953281443
+    },
+    "intended": {
+      "1 No action": {},
+      "2 Full technical repricing": {
+        "SEG01": -0.1808844636015312,
+        "SEG04": -0.2169408349657861,
+        "SEG05": 0.3150082174813198,
+        "SEG11": -0.3989802935775829,
+        "SEG03": -0.1193674541893526,
+        "SEG12": 1.001387037680141,
+        "SEG06": 0.4827379091030315,
+        "SEG07": 0.3266461629864297,
+        "SEG02": -0.066839488421724,
+        "SEG09": 0.4718005824852522,
+        "SEG10": 0.1981070632948225,
+        "SEG08": 0.1072491034020552
+      },
+      "3 Targeted repricing": {
+        "SEG05": 0.15
+      },
+      "4 Blended remediation": {
+        "SEG05": 0.15,
+        "SEG06": 0.15,
+        "SEG07": 0.15,
+        "SEG10": 0.09905353164741125
+      }
+    },
+    "commission_blended": {
+      "A": 0.2,
+      "B": 0.19,
+      "L": 0.2
+    },
+    "realisation": {
+      "1 No action": 1.0,
+      "2 Full technical repricing": 0.8,
+      "3 Targeted repricing": 0.9,
+      "4 Blended remediation": 0.9
+    },
+    "base_assumptions": {
+      "r0": 0.85,
+      "elasticity": 1.0,
+      "adverse_selection": 0.25,
+      "max_ret": 0.97,
+      "min_ret": 0.0,
+      "var": 0.1,
+      "margin": 0.05,
+      "fixed": 25.0,
+      "stranded": 0.5,
+      "realisation": 1.0,
+      "delay_months": 0.0,
+      "level": 1.0,
+      "savings_rate": 0.0
+    }
+  },
+  "S15": {
+    "base": {
+      "2 Full technical repricing": -266663.7423246388,
+      "3 Targeted repricing": 42638.80606175796,
+      "4 Blended remediation": 124684.18953281443
+    },
+    "no_action_margin": 643601.2245701426,
+    "no_action_margin_pct": 0.07123529789580497,
+    "no_action_premium": 9034863.944999998,
+    "named": {
+      "Base": {
+        "2 Full technical repricing": -266663.7423246388,
+        "3 Targeted repricing": 42638.80606175796,
+        "4 Blended remediation": 124684.18953281443
+      },
+      "Downside": {
+        "2 Full technical repricing": -122528.41235059593,
+        "3 Targeted repricing": 19579.73866414641,
+        "4 Blended remediation": 52912.674024314154
+      },
+      "Severe adverse": {
+        "2 Full technical repricing": -37275.129628879484,
+        "3 Targeted repricing": 14262.23267550068,
+        "4 Blended remediation": 38116.39628002653
+      }
+    },
+    "named_no_action_margin_pct": {
+      "Base": 0.07123529789580497,
+      "Downside": -0.016297886998545563,
+      "Severe adverse": -0.2361268907839016
+    },
+    "named_combined": {
+      "Base": {
+        "1 No action": 0.928764702104195,
+        "2 Full technical repricing": 0.954976996041416,
+        "3 Targeted repricing": 0.9238255048564777,
+        "4 Blended remediation": 0.9143430029684667
+      },
+      "Downside": {
+        "1 No action": 1.0162978869985455,
+        "2 Full technical repricing": 1.0309026458922927,
+        "3 Targeted repricing": 1.0141973031745206,
+        "4 Blended remediation": 1.0105678188228895
+      },
+      "Severe adverse": {
+        "1 No action": 1.2361268907839018,
+        "2 Full technical repricing": 1.2398760345640472,
+        "3 Targeted repricing": 1.2349650570407316,
+        "4 Blended remediation": 1.2329670285297807
+      }
+    },
+    "mc": [
+      {
+        "strategy": "2 Full technical repricing",
+        "mean": -104916.7144,
+        "p10": -222321.2145,
+        "p50": -91056.6752,
+        "p90": -13748.5354,
+        "prob_positive": 0.0575,
+        "worst": -355286.3197,
+        "prob_margin_negative": 0.1305
+      },
+      {
+        "strategy": "3 Targeted repricing",
+        "mean": 28450.9307,
+        "p10": 16065.1957,
+        "p50": 27662.3352,
+        "p90": 41944.8401,
+        "prob_positive": 1.0,
+        "worst": 5799.5852,
+        "prob_margin_negative": 0.0815
+      },
+      {
+        "strategy": "4 Blended remediation",
+        "mean": 81200.7149,
+        "p10": 48067.4625,
+        "p50": 79457.143,
+        "p90": 118538.5053,
+        "prob_positive": 1.0,
+        "worst": 15793.3827,
+        "prob_margin_negative": 0.065
+      }
+    ],
+    "mc_draws": 2000,
+    "break_evens": {
+      "Targeted repricing: elasticity at which gain over no action is zero": null,
+      "Targeted repricing: realisation (share of plan) at which gain is zero": null,
+      "Blended remediation: elasticity at which gain over no action is zero": null,
+      "Blended remediation: realisation (share of plan) at which gain is zero": null,
+      "Blended: adverse-selection uplift at which gain is zero": 1.227059838382328,
+      "Full technical: claims level above which it beats no action": null,
+      "No action: claims level at which underwriting margin is zero": 1.1303301701864212,
+      "Targeted: claims level at which underwriting margin is zero": 1.1405500870832637,
+      "Blended: claims level at which underwriting margin is zero": 1.1602898104070014
+    },
+    "gate_G4_table": [
+      {
+        "strategy": "2 Full technical repricing",
+        "base_delta": -266663.7423,
+        "mc_p10": -222321.2145,
+        "mc_prob_positive": 0.0575,
+        "severe_delta": -37275.1296,
+        "severe_delta_pct_premium": -0.0041,
+        "cap_breaches": 9,
+        "segments_changed": 12,
+        "policies_changed": 32111,
+        "evidence_coverage": 0.091,
+        "pass_fairness": false,
+        "pass_probability": false,
+        "pass_severe": true,
+        "pass_evidence": false,
+        "eligible": false,
+        "largest_point_estimate": false
+      },
+      {
+        "strategy": "3 Targeted repricing",
+        "base_delta": 42638.8061,
+        "mc_p10": 16065.1957,
+        "mc_prob_positive": 1.0,
+        "severe_delta": 14262.2327,
+        "severe_delta_pct_premium": 0.0016,
+        "cap_breaches": 0,
+        "segments_changed": 1,
+        "policies_changed": 3072,
+        "evidence_coverage": 1.0,
+        "pass_fairness": true,
+        "pass_probability": true,
+        "pass_severe": true,
+        "pass_evidence": true,
+        "eligible": true,
+        "largest_point_estimate": false
+      },
+      {
+        "strategy": "4 Blended remediation",
+        "base_delta": 124684.1895,
+        "mc_p10": 48067.4625,
+        "mc_prob_positive": 1.0,
+        "severe_delta": 38116.3963,
+        "severe_delta_pct_premium": 0.0042,
+        "cap_breaches": 0,
+        "segments_changed": 4,
+        "policies_changed": 8778,
+        "evidence_coverage": 0.3889,
+        "pass_fairness": true,
+        "pass_probability": true,
+        "pass_severe": true,
+        "pass_evidence": false,
+        "eligible": false,
+        "largest_point_estimate": true
+      }
+    ],
+    "selected_strategy": "3 Targeted repricing",
+    "largest_point_estimate_strategy": "4 Blended remediation",
+    "selection_differs_from_max_point_estimate": true,
+    "gate_G4": "Recommend Targeted repricing: highest 10th-percentile outcome among strategies that meet the fairness, probability, severe-loss and evidence tests."
   }
 }
