@@ -1,0 +1,334 @@
+{
+  "S02": {
+    "grain": {
+      "prem": {
+        "expected_key": "IDpol+Year",
+        "rows": 51949,
+        "unique_keys": 51943,
+        "duplicate_key_rows": 12
+      },
+      "freq": {
+        "expected_key": "IDpol+Year",
+        "rows": 64234,
+        "unique_keys": 64234,
+        "duplicate_key_rows": 0
+      },
+      "sev": {
+        "expected_key": "claim row (IDclaim is not unique)",
+        "rows": 9246,
+        "unique_keys": 8968,
+        "duplicate_key_rows": 510
+      }
+    },
+    "lineage": {
+      "fremotor1prem0304a.csv": {
+        "sha256": "730bf7cce9bc1552384a5bfdf59c9e833c5e33aa7a48364b2445f16359a8a416",
+        "bytes": 9810754,
+        "rows": 51949,
+        "cols": 30,
+        "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+      },
+      "fremotor1freq0304a.csv": {
+        "sha256": "fba161235af6033b83ef5911138888f6fa7935c62441b6e4e31702c44f42e289",
+        "bytes": 2756234,
+        "rows": 64234,
+        "cols": 8,
+        "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+      },
+      "fremotor1sev0304a.csv": {
+        "sha256": "bf85bf1eb3937f39e539df5542e7385364ae6e8ce84cd8ce5f11979af65ed398",
+        "bytes": 395514,
+        "rows": 9246,
+        "cols": 5,
+        "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+      }
+    },
+    "premium_by_year": [
+      {
+        "Year": 2003,
+        "count": 32117,
+        "sum": 13546766.4
+      },
+      {
+        "Year": 2004,
+        "count": 19832,
+        "sum": 8723131.6
+      }
+    ],
+    "records": {
+      "prem": 51949,
+      "freq": 64234,
+      "sev": 9246
+    },
+    "unique_idpol": 32117,
+    "unique_stems": 17155
+  },
+  "S03": {
+    "vehage_over_30": 59,
+    "age_over_90": 3,
+    "thin_levels": [
+      {
+        "variable": "JobCode",
+        "level": "Retailer",
+        "records": 26
+      },
+      {
+        "variable": "VehClass",
+        "level": "Most expensive",
+        "records": 81
+      },
+      {
+        "variable": "VehPower",
+        "level": "P17",
+        "records": 58
+      },
+      {
+        "variable": "VehPower",
+        "level": "P4",
+        "records": 46
+      },
+      {
+        "variable": "VehPower",
+        "level": "P2",
+        "records": 15
+      },
+      {
+        "variable": "VehPower",
+        "level": "P6",
+        "records": 2
+      },
+      {
+        "variable": "Area",
+        "level": "A10",
+        "records": 72
+      },
+      {
+        "variable": "Area",
+        "level": "A12",
+        "records": 34
+      }
+    ],
+    "dup_keys": 6,
+    "dup_ratio_min": 1.0822,
+    "dup_ratio_max": 1.0924,
+    "dup_premium_share_pct": 0.019,
+    "full_dup_claims": 0,
+    "near_dup_claims": 1,
+    "shared_idclaim_ids": 232,
+    "shared_idclaim_rows": 510,
+    "shared_all_same_payment": true,
+    "shared_all_same_guarantee": true,
+    "shared_all_different_policies": true,
+    "zero_payment_claims": 328,
+    "zero_payment_pct": 3.55,
+    "top_payment": 632893,
+    "top_payment_share_pct": 5.7,
+    "top10_share_pct": 12.74,
+    "unparseable_dates": 0,
+    "date_min": "2003-01-01",
+    "date_max": "2004-12-30",
+    "premium_component_max_abs_diff": 0.0,
+    "premium_extreme_n": 289,
+    "premium_extreme_max": 3163.3,
+    "premium_extreme_share_pct": 2.03,
+    "stems": 17155,
+    "multi_vehicle_stems": 9123,
+    "multi_vehicle_stem_pct": 53.2,
+    "policy_ids_in_multi_stems_pct": 75.0,
+    "premium_in_multi_stems_pct": 70.5,
+    "marketing_equals_garage": true,
+    "channel_B_only_hq": true,
+    "channel_L_no_hq": true,
+    "marital_missing_pct": 67.27,
+    "marital_job_joint": true,
+    "missingness_rr": [
+      {
+        "region": "Center",
+        "n_missing": 9909,
+        "n_recorded": 7066,
+        "freq_missing": 0.132,
+        "freq_recorded": 0.135,
+        "rate_ratio": 0.981,
+        "ci_low": 0.903,
+        "ci_high": 1.067
+      },
+      {
+        "region": "Headquarters",
+        "n_missing": 4433,
+        "n_recorded": 1647,
+        "freq_missing": 0.152,
+        "freq_recorded": 0.169,
+        "rate_ratio": 0.899,
+        "ci_low": 0.782,
+        "ci_high": 1.033
+      },
+      {
+        "region": "Paris area",
+        "n_missing": 3109,
+        "n_recorded": 1751,
+        "freq_missing": 0.151,
+        "freq_recorded": 0.15,
+        "rate_ratio": 1.004,
+        "ci_low": 0.864,
+        "ci_high": 1.168
+      }
+    ],
+    "zero_cover_claims_2003": 23,
+    "zero_cover_claims_2004": 192,
+    "zero_cover_pct_2003": 1.01,
+    "zero_cover_pct_2004": 10.45,
+    "continuing_policies": 19826,
+    "median_premium_ratio_2004_to_2003": 1.0892,
+    "p25_premium_ratio": 1.0035,
+    "p75_premium_ratio": 1.0915
+  },
+  "S04": {
+    "claim_cells": 8959,
+    "claim_cell_mismatches": 0,
+    "claims_freq": 9246,
+    "claims_sev": 9246,
+    "cohorts": {
+      "C1_validated_2003": {
+        "policy_years": 32111.0,
+        "premium": 13544252.7,
+        "claims": 4534.0,
+        "paid": 5496932.0,
+        "claim_freq_per_policy_year": 0.14119772040733705,
+        "paid_per_policy_year": 171.18532590078166
+      },
+      "C2_matched_2004": {
+        "policy_years": 19826.0,
+        "premium": 8721415.2,
+        "claims": 3398.0,
+        "paid": 3854608.0,
+        "claim_freq_per_policy_year": 0.17139110259255522,
+        "paid_per_policy_year": 194.42187027136083
+      },
+      "C3_unmatched_2004": {
+        "policy_years": 12288.0,
+        "premium": 0.0,
+        "claims": 1314.0,
+        "paid": 1751392.0,
+        "claim_freq_per_policy_year": 0.10693359375,
+        "paid_per_policy_year": 142.52864583333334
+      },
+      "X_dup_premium_key": {
+        "policy_years": 6.0,
+        "premium": 4230.1,
+        "claims": 0.0,
+        "paid": 0.0,
+        "claim_freq_per_policy_year": 0.0,
+        "paid_per_policy_year": 0.0
+      },
+      "X_no_premium_2003": {
+        "policy_years": 3.0,
+        "premium": 0.0,
+        "claims": 0.0,
+        "paid": 0.0,
+        "claim_freq_per_policy_year": 0.0,
+        "paid_per_policy_year": 0.0
+      },
+      "TOTAL": {
+        "policy_years": 64234.0,
+        "premium": 22269898.0,
+        "claims": 9246.0,
+        "paid": 11102932.0,
+        "claim_freq_per_policy_year": null,
+        "paid_per_policy_year": null
+      }
+    },
+    "unmatched_2004_n": 12288,
+    "unmatched_2004_pct_of_grid": 38.3,
+    "unmatched_2004_claims": 1314,
+    "unmatched_2004_claim_share_pct": 27.9,
+    "unmatched_2004_paid": 1751392.0,
+    "unmatched_2004_paid_share_pct": 31.2,
+    "unmatched_2004_all_have_2003_premium": false,
+    "continuation_rate_pct": 61.7,
+    "smd_2003_attrs": {
+      "DrivAge": 0.037,
+      "BonusMalus": -0.093,
+      "VehAge": 0.044,
+      "LicenceNb": 0.024,
+      "PremTot": -0.008,
+      "claims_2003_per_policy": 0.196
+    },
+    "cramers_v_2003_attrs": {
+      "DrivGender": 0.008,
+      "PayFreq": 0.033,
+      "VehClass": 0.018,
+      "VehGas": 0.008,
+      "VehUsage": 0.004,
+      "Garage": 0.019,
+      "Area": 0.015,
+      "Region": 0.008,
+      "Channel": 0.003
+    },
+    "freq_2003_continuing": 0.1691,
+    "freq_2003_not": 0.0961,
+    "freq_2004_matched": 0.1714,
+    "freq_2004_unmatched": 0.1069,
+    "h1_share_no_prem_2004": 41.9,
+    "h1_share_has_prem_2004": 45.2,
+    "mean_paid_per_claim_2004_matched": 1134.3755150088286,
+    "mean_paid_per_claim_2004_unmatched": 1332.8706240487063,
+    "validated_2003_pct_of_2003_policy_years": 99.981,
+    "raw_2003_premium": 13546766.399999999,
+    "validated_2003_premium": 13544252.7,
+    "validated_2003_premium_pct_of_raw": 99.981,
+    "validated_2003_claims_pct_of_2003": 100.0,
+    "validated_2003_paid_pct_of_2003": 100.0,
+    "matched_2004_premium_pct_of_raw_2004": 99.98,
+    "unmatched_2004_claims_pct_of_total_claims": 14.2,
+    "dup_sens_2003_premium_delta_pct": 0.0186,
+    "gate_G1": "CONDITIONAL PASS. Portfolio-level technical pricing conclusions are authorised on the validated 2003 cohort only. The matched 2004 cohort is exploratory (selective, and cover records disagree with claims). The 2004 policy years without premium are excluded from every premium-versus-claims metric."
+  },
+  "S05": {
+    "portfolio_2003": {
+      "policy_years": 32111.0,
+      "premium_total": 13544252.7,
+      "premium_per_policy_year": 421.79479617576527,
+      "claims": 4534.0,
+      "claims_per_policy_year": 0.14119772040733705,
+      "observed_paid": 5496932.0,
+      "avg_paid_per_claim": 1212.3802382002646,
+      "median_paid_per_claim": 412.0,
+      "paid_per_policy_year": 171.18532590078166,
+      "paid_to_premium": 0.4058497815830031,
+      "premium_claims_basis": 11523018.7,
+      "paid_to_premium_claims_basis": 0.4770392327836802,
+      "legal_service_share_of_premium": 0.14923185832172195,
+      "capped_paid": 4612280.0,
+      "excess_over_cap": 884652.0,
+      "cap": 30000.0,
+      "zero_pay_claims": 169.0
+    },
+    "decided_mapping": {
+      "Damage": [
+        "PremDamAll"
+      ],
+      "Fire": [
+        "PremFire"
+      ],
+      "Theft": [
+        "PremTheft"
+      ],
+      "Windscreen": [
+        "PremWindscreen"
+      ],
+      "TPL": [
+        "PremTPLM",
+        "PremTPLV"
+      ],
+      "Other": []
+    },
+    "mapping_lifts": {
+      "Damage<-PremDamAll": 16.240973312401884,
+      "Theft<-PremTheft": 13.603910809162965,
+      "Windscreen<-PremWindscreen": 28.145947901591896,
+      "Fire<-PremFire": 4.30022524473707
+    },
+    "damage_lift_acc_components_max": 1.1093256341513715,
+    "damage_lift_damall": 16.240973312401884
+  }
+}

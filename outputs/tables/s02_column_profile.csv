@@ -1,0 +1,44 @@
+dataset,column,dtype,n,n_missing,pct_missing,n_unique,description,role,top_values,min,p50,mean,max,n_zero,n_negative,total
+prem,IDpol,str,51949,0,0.0,32117,"Policy ID, used to link premium, frequency and severity",identifier,1000111.100a=2; 1000113.100a=2; 1000113.100c=2; 1000196.100b=2; 1000230.100a=2; 1000287.100a=2,,,,,,,
+prem,Year,int64,51949,0,0.0,2,Premium and frequency: underwriting year. Premium table: numeric year,key,,2003.0,2003.0,2003.3818,2004.0,0.0,0.0,104073679.0
+prem,DrivAge,float64,51949,0,0.0,72,Driver age in years (minimum 18),rating factor,,18.0,38.0,39.8351,97.0,0.0,0.0,2069396.0
+prem,DrivGender,str,51949,0,0.0,2,Driver gender,rating factor,M=34155; F=17794,,,,,,,
+prem,MaritalStatus,str,51949,34948,67.27,5,Marital status. Not recorded for a large share of records,rating factor,nan=34948; Cohabiting=10680; Married=3554; Single=2037; Widowed=541; Divorced=189,,,,,,,
+prem,BonusMalus,float64,51949,0,0.0,68,"Bonus-malus score, 50 to 350. Below 100 is a bonus, above 100 a malus",rating factor,,50.0,56.99999999999999,62.9833,156.0,0.0,0.0,3271921.0
+prem,LicenceNb,float64,51949,0,0.0,7,"Number of licences, at least one",rating factor,,1.0,2.0,1.8847,7.0,0.0,0.0,97910.0
+prem,PayFreq,str,51949,0,0.0,4,Premium payment frequency,rating factor,Half-yearly=28978; Annual=17579; Quarterly=3906; Monthly=1486,,,,,,,
+prem,JobCode,str,51949,34948,67.27,7,Occupation. Not recorded for a large share of records,rating factor,nan=34948; Private employee=9147; Public employee=5045; Retiree=1035; Other=856; Craftsman=637,,,,,,,
+prem,VehAge,float64,51949,0,0.0,49,Vehicle age in years,rating factor,,0.0,7.0,7.5255,89.0,1712.0,0.0,390941.0
+prem,VehClass,str,51949,0,0.0,9,"Vehicle class, ordered from cheapest to most expensive",rating factor,Cheapest=17894; Cheaper=15176; Cheap=9027; Medium low=5566; Medium=2021; Medium high=1385,,,,,,,
+prem,VehPower,str,51949,0,0.0,15,"Vehicle power, P2 least powerful upward",rating factor,P10=9148; P12=8351; P11=8320; P9=6671; P13=6605; P8=5188,,,,,,,
+prem,VehGas,str,51949,0,0.0,2,Fuel type,rating factor,Regular=31334; Diesel=20615,,,,,,,
+prem,VehUsage,str,51949,0,0.0,3,Vehicle usage,rating factor,Private+trip to office=50435; Professional=1089; Professional run=425,,,,,,,
+prem,Garage,str,51949,0,0.0,4,Garaging / parking type,rating factor,Closed zbox=26318; Closed collective parking=9820; Opened collective parking=8620; Street=7191,,,,,,,
+prem,Area,str,51949,0,0.0,10,"Area code, category with no further documentation",rating factor,A5=15108; A3=12696; A2=7414; A7=6879; A4=3779; A9=3397,,,,,,,
+prem,Region,str,51949,0,0.0,4,Region,rating factor,Center=27486; Headquarters=9788; Paris area=7860; South West=6815,,,,,,,
+prem,Channel,str,51949,0,0.0,3,"Distribution channel code, unknown category (A, B, L)",rating factor,A=30220; L=15618; B=6111,,,,,,,
+prem,Marketing,str,51949,0,0.0,4,"Marketing code, unknown category (M1 to M4)",rating factor,M1=26318; M3=9820; M2=8620; M4=7191,,,,,,,
+prem,PremWindscreen,float64,51949,0,0.0,177,Annual-basis premium for windscreen guarantee,premium,,0.0,22.0,25.7791,264.0,7153.0,0.0,1339196.0
+prem,PremDamAll,float64,51949,0,0.0,612,Annual-basis premium for damage all-accident guarantee,premium,,0.0,0.0,83.0553,1429.0,26087.0,0.0,4314639.0
+prem,PremFire,float64,51949,0,0.0,49,Annual-basis premium for fire guarantee,premium,,0.0,4.0,4.4213,50.0,14450.0,0.0,229683.0
+prem,PremAcc1,float64,51949,0,0.0,45,Annual-basis premium for type-1 accident guarantee,premium,,0.0,0.0,12.942,77.0,32183.0,0.0,672324.0
+prem,PremAcc2,float64,51949,0,0.0,63,Annual-basis premium for type-2 accident guarantee,premium,,0.0,0.0,15.4002,198.0,36379.0,0.0,800026.0
+prem,PremLegal,float64,51949,0,0.0,43,Annual-basis premium for legal protection guarantee,premium,,0.0,10.0,10.4264,50.0,2.0,0.0,541641.0
+prem,PremTPLM,float64,51949,0,0.0,1097,Annual-basis premium for mandatory third-party liability,premium,,38.9,141.5,167.7379,1432.7,0.0,0.0,8713816.0
+prem,PremTPLV,float64,51949,0,0.0,58,Annual-basis premium for voluntary third-party liability,premium,,0.0,7.0,8.5705,68.0,1353.0,0.0,445230.0
+prem,PremServ,float64,51949,0,0.0,70,Annual-basis premium for service guarantee,premium,,0.0,53.0,53.7709,237.0,2.0,0.0,2793342.0
+prem,PremTheft,float64,51949,0,0.0,377,Annual-basis premium for theft guarantee,premium,,0.0,38.0,46.5842,642.0,14654.0,0.0,2420001.0
+prem,PremTot,float64,51949,0,0.0,9140,Total annual-basis premium. Currency not stated in source,premium,,91.0,381.4,428.6877,3163.3,0.0,0.0,22269898.0
+freq,IDpol,str,64234,0,0.0,32117,"Policy ID, used to link premium, frequency and severity",identifier,1000431.10a=2; 1000472.100a=2; 1000650.101a=2; 1000733.10a=2; 1000775.101a=2; 1000889.10a=2,,,,,,,
+freq,Year,int64,64234,0,0.0,2,Premium and frequency: underwriting year. Premium table: numeric year,key,,2003.0,2003.5,2003.5,2004.0,0.0,0.0,128692819.0
+freq,Damage,float64,64234,0,0.0,3,Claim number for the damage guarantee,claim count,,0.0,0.0,0.0148,2.0,63296.0,0.0,953.0
+freq,Fire,float64,64234,0,0.0,2,Claim number for the fire guarantee,claim count,,0.0,0.0,0.0017,1.0,64127.0,0.0,107.0
+freq,Other,float64,64234,0,0.0,2,Claim number for the other guarantee,claim count,,0.0,0.0,0.0033,1.0,64021.0,0.0,213.0
+freq,Theft,float64,64234,0,0.0,4,Claim number for the theft guarantee,claim count,,0.0,0.0,0.009,3.0,63666.0,0.0,575.0
+freq,TPL,float64,64234,0,0.0,5,Claim number for the third-party liability guarantee,claim count,,0.0,0.0,0.0654,4.0,60219.0,0.0,4202.0
+freq,Windscreen,float64,64234,0,0.0,4,Claim number for the windscreen guarantee,claim count,,0.0,0.0,0.0498,3.0,61116.0,0.0,3196.0
+sev,IDpol,str,9246,0,0.0,6810,"Policy ID, used to link premium, frequency and severity",identifier,90174235.100a=7; 90189115.101a=7; 90146580.100a=6; 90127502.101a=6; 90104660.101a=6; 90181916.100a=6,,,,,,,
+sev,OccurDate,str,9246,0,0.0,722,Claim occurrence date,claim date,2003-01-20=28; 2004-07-16=27; 2003-05-18=26; 2004-11-30=26; 2003-01-08=25; 2003-06-07=25,,,,,,,
+sev,Payment,int64,9246,0,0.0,2250,Amount paid on the claim. Currency and valuation date not stated in source,claim amount,,0.0,433.0,1200.8363,632893.0,328.0,0.0,11102932.0
+sev,IDclaim,int64,9246,0,0.0,8968,Claim ID. Not unique in this file (see data-quality report),identifier,,6783.0,204996.5,465387.869,1210460.0,0.0,0.0,4302976237.0
+sev,Guarantee,str,9246,0,0.0,6,Guarantee the claim was paid under,claim attribute,TPL=4202; Windscreen=3196; Damage=953; Theft=575; Other=213; Fire=107,,,,,,,

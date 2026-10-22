@@ -1,0 +1,55 @@
+# ILLUSTRATIVE COMMERCIAL ASSUMPTIONS. Nothing here is a fact about the source insurer.
+# Every value is a synthetic assumption (type: synthetic) unless stated otherwise.
+# Change a value, re-run `make phaseC phaseD phaseF`, and the Excel model, dashboard and deck refresh.
+pricing:
+  commission_rate: 0.20              # synthetic, from master brief
+  variable_expense_rate: 0.10        # synthetic, from master brief
+  target_margin: 0.05                # synthetic, from master brief
+  fixed_expense_per_policy: 25.0     # synthetic, currency units per policy-year
+  # Illustrative allowance for claims not yet paid in the extract (payments are not ultimates).
+  # Not derived from data. TPL carries bodily injury, so a longer tail is assumed.
+  claims_development_factor:
+    Windscreen: 1.00
+    Damage: 1.02
+    Fire: 1.02
+    Theft: 1.02
+    Other: 1.05
+    TPL: 1.15
+  claims_trend_base: 0.00            # forward claims inflation, base case
+premium_basis:
+  # Legal protection and service premiums have no matching claim guarantee in the data.
+  # Headline basis excludes them from both sides of the adequacy test.
+  exclude_components: [PremLegal, PremServ]
+retention:
+  base_retention: 0.85               # synthetic, renewal rate at zero price change
+  elasticity: {low: 0.5, base: 1.0, high: 1.5}   # synthetic, retention loss per 1.0 of price change
+  adverse_selection: {low: 0.0, base: 0.25, high: 0.50}  # synthetic, claims-cost uplift per unit of lapse share
+  max_retention: 0.97
+fairness:
+  max_annual_increase: 0.15          # synthetic phasing cap per renewal cycle (Consumer Duty style guardrail)
+  max_decrease: 0.15
+implementation:
+  targeted_realisation: 0.90         # synthetic, share of intended rate change actually implemented
+  full_realisation: 0.80
+  blended_realisation: 0.90
+  delay_months_base: 0
+channels_hypothetical:
+  # HYPOTHETICAL commission terms by observed channel code. Codes A, B, L are not proof of distinct contracts.
+  commission: {A: 0.20, B: 0.20, L: 0.20}
+  renegotiated_commission: {A: 0.20, B: 0.20, L: 0.20}   # overwritten by the blended scenario design
+  commission_cut_success: 0.50       # synthetic probability-weight of a negotiation succeeding
+claims_interventions:
+  # Savings are NOT assumed realisable from the data. Base case is zero. Used only as a labelled upside sensitivity.
+  large_loss_saving_rate_base: 0.00
+  large_loss_saving_rate_upside: 0.05
+prioritisation:
+  weights:
+    technical_gap: 0.20
+    financial_opportunity: 0.20
+    volume: 0.10
+    reliability: 0.20
+    claims_concentration: 0.10
+    feasibility: 0.10
+    fairness: 0.05
+    execution_risk: 0.05
+  min_credibility: 0.5

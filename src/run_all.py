@@ -1,0 +1,27 @@
+"""Run the pipeline in dependency order. `python -m src.run_all --phase A` (or B..F, or all)."""
+import argparse, importlib, time, shutil
+from src.common import EVD, REP, TAB
+
+PHASES = {
+    "A": ["src.data_validation.step02_inventory", "src.data_validation.step03_quality", "src.data_preparation.step04_reconcile", "src.data_preparation.step05_metrics"],
+    "B": [],
+    "C": [],
+    "D": [],
+    "E": [],
+    "F": [],
+}
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--phase", default="all"); a = ap.parse_args()
+    phases = list(PHASES) if a.phase == "all" else [a.phase.upper()]
+    if "A" in phases:
+        for f in [EVD / "evidence_log.jsonl", REP / "key_results.json", TAB / "validation_checks.csv"]:
+            f.unlink(missing_ok=True)
+    for ph in phases:
+        for mod in PHASES[ph]:
+            t0 = time.time(); importlib.import_module(mod).run(); print(f"  [{ph}] {mod} {time.time()-t0:.1f}s")
+
+
+if __name__ == "__main__":
+    main()

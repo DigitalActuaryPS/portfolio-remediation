@@ -1,0 +1,13 @@
+year,guarantee,premium_components_tested,claims,claims_on_zero_premium_cover,pct
+2003,Damage,PremDamAll+PremAcc1+PremAcc2,444,6,1.35
+2003,Fire,PremFire,12,1,8.33
+2003,Theft,PremTheft,246,7,2.85
+2003,Windscreen,PremWindscreen,1575,9,0.57
+2003,TPL,PremTPLM+PremTPLV,2182,0,0.0
+2003,Other,PremLegal+PremServ,75,0,0.0
+2004,Damage,PremDamAll+PremAcc1+PremAcc2,346,31,8.96
+2004,Fire,PremFire,72,16,22.22
+2004,Theft,PremTheft,238,42,17.65
+2004,Windscreen,PremWindscreen,1182,103,8.71
+2004,TPL,PremTPLM+PremTPLV,1458,0,0.0
+2004,Other,PremLegal+PremServ,102,0,0.0

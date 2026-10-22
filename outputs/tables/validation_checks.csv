@@ -1,0 +1,49 @@
+step,check,passed,detail
+S02,"prem row count 51,949 reproduced",True,51949.0
+S02,"freq row count 64,234 reproduced",True,64234.0
+S02,"sev row count 9,246 reproduced",True,9246.0
+S02,IDpol read as string in all tables,True,
+S02,"PremTot 2003 total equals official page example (13,546,766)",True,13546766.4
+S02,"PremTot 2004 total equals official page example (8,723,132)",True,8723131.6
+S02,freq and sev claim totals equal,True,
+S02,"no negative premium, claim count or payment",True,
+S03,no driver younger than 18,True,
+S03,bonus-malus inside documented 50-350 range,True,
+S03,licence count at least 1,True,
+S03,premium strictly positive,True,
+S03,no category label has stray whitespace,True,
+S03,"duplicate premium keys located (6 policy-year keys, 12 rows)",True,6 keys
+S03,no fully duplicated claim rows,True,
+S03,no negative payments,True,
+S03,all claim dates parse,True,
+S03,claim dates fall in 2003-2004,True,
+S03,premium components sum to PremTot on every row,True,max abs diff 0.0000
+S03,Marketing code maps one-to-one to Garage,True,
+S03,MaritalStatus and JobCode are missing on exactly the same records,True,
+S04,claim counts equal by guarantee,True,
+S04,claim counts equal by year,True,
+S04,claim counts equal on every IDpol+Year+Guarantee cell,True,8959 cells
+S04,every claim cell sits on a policy-year present in freq,True,
+S04,grid rows equal freq rows (no multiplication),True,64234
+S04,claims in grid equal source claims,True,
+S04,payments in grid equal source payments,True,"11,102,932"
+S04,premium in grid plus duplicate-key premium equals source premium,True,"22,269,898.0 vs 22,269,898.0"
+S04,premium rows with no freq record,True,
+S04,cohorts partition the freq grid exactly,True,
+S04,cohort claims add to source claims,True,
+S04,cohort premium adds to source premium,True,
+S04,validated 2003 cohort covers at least 99.9% of 2003 premium,True,99.981
+S05,analysis_2003: capped payments never exceed uncapped,True,
+S05,analysis_2003: rows preserved through feature build,True,
+S05,analysis_2003: no missing banded factor,True,
+S05,analysis_2004_matched: capped payments never exceed uncapped,True,
+S05,analysis_2004_matched: rows preserved through feature build,True,
+S05,analysis_2004_matched: no missing banded factor,True,
+S05,analysis_2003 premium equals cohort premium,True,
+S05,analysis_2003 claims equal cohort claims,True,
+S05,no non-positive premium denominator,True,
+S05,Damage frequency is at least 5x higher for PremDamAll holders,True,lift 16.2
+S05,Theft frequency is at least 5x higher for PremTheft holders,True,lift 13.6
+S05,Windscreen frequency is at least 5x higher for PremWindscreen holders,True,lift 28.1
+S05,Damage claims concentrate on PremDamAll holders (>=90%),True,94.1
+S05,PremAcc1/PremAcc2 do not behave as damage cover (lift below DamAll),True,

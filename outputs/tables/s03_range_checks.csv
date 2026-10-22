@@ -1,0 +1,8 @@
+variable,rule,records
+DrivAge,< 18,0
+DrivAge,> 90,3
+BonusMalus,outside 50-350,0
+LicenceNb,< 1,0
+VehAge,> 30 years,59
+VehAge,negative,0
+PremTot,<= 0,0

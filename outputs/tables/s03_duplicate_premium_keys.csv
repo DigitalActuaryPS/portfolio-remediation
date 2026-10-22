@@ -1,0 +1,7 @@
+,,PremTot_first,PremTot_second,ratio_second_to_first,attributes_that_differ
+90111147.101b,2003,360.3,392.1,1.0883,"MaritalStatus,JobCode"
+90111147.102a,2004,379.9,415.0,1.0924,MaritalStatus
+90132938.100a,2003,412.6,449.8,1.0902,none
+90132938.101b,2004,240.8,260.6,1.0822,none
+90152419.101a,2003,430.0,468.9,1.0905,none
+90152419.103b,2004,201.0,219.1,1.09,none

@@ -1,0 +1,18 @@
+variable,level,pct_missing
+Year,2003,67.2
+Year,2004,67.4
+Channel,A,60.0
+Channel,B,94.7
+Channel,L,70.6
+Region,Center,58.5
+Region,Headquarters,72.7
+Region,Paris area,64.2
+Region,South West,98.5
+Garage,Closed collective parking,69.5
+Garage,Closed zbox,67.2
+Garage,Opened collective parking,63.0
+Garage,Street,69.6
+PayFreq,Annual,71.5
+PayFreq,Half-yearly,65.2
+PayFreq,Monthly,50.6
+PayFreq,Quarterly,69.9

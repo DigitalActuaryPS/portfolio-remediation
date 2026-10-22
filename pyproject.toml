@@ -1,0 +1,9 @@
+[project]
+name = "portfolio-remediation-case-study"
+version = "1.0.0"
+description = "Motor portfolio remediation case study on public CASdatasets fremotor1 version a data"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

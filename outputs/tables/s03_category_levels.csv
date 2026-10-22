@@ -1,0 +1,75 @@
+variable,level,records,pct,has_whitespace
+DrivGender,M,34155,65.75,False
+DrivGender,F,17794,34.25,False
+MaritalStatus,NaN,34948,67.27,False
+MaritalStatus,Cohabiting,10680,20.56,False
+MaritalStatus,Married,3554,6.84,False
+MaritalStatus,Single,2037,3.92,False
+MaritalStatus,Widowed,541,1.04,False
+MaritalStatus,Divorced,189,0.36,False
+PayFreq,Half-yearly,28978,55.78,False
+PayFreq,Annual,17579,33.84,False
+PayFreq,Quarterly,3906,7.52,False
+PayFreq,Monthly,1486,2.86,False
+JobCode,NaN,34948,67.27,False
+JobCode,Private employee,9147,17.61,False
+JobCode,Public employee,5045,9.71,False
+JobCode,Retiree,1035,1.99,False
+JobCode,Other,856,1.65,False
+JobCode,Craftsman,637,1.23,False
+JobCode,Farmer,255,0.49,False
+JobCode,Retailer,26,0.05,False
+VehClass,Cheapest,17894,34.45,False
+VehClass,Cheaper,15176,29.21,False
+VehClass,Cheap,9027,17.38,False
+VehClass,Medium low,5566,10.71,False
+VehClass,Medium,2021,3.89,False
+VehClass,Medium high,1385,2.67,False
+VehClass,Expensive,579,1.11,False
+VehClass,More expensive,220,0.42,False
+VehClass,Most expensive,81,0.16,False
+VehPower,P10,9148,17.61,False
+VehPower,P12,8351,16.08,False
+VehPower,P11,8320,16.02,False
+VehPower,P9,6671,12.84,False
+VehPower,P13,6605,12.71,False
+VehPower,P8,5188,9.99,False
+VehPower,P14,3773,7.26,False
+VehPower,P15,1510,2.91,False
+VehPower,P7,945,1.82,False
+VehPower,P16,720,1.39,False
+VehPower,P5,597,1.15,False
+VehPower,P17,58,0.11,False
+VehPower,P4,46,0.09,False
+VehPower,P2,15,0.03,False
+VehPower,P6,2,0.0,False
+VehGas,Regular,31334,60.32,False
+VehGas,Diesel,20615,39.68,False
+VehUsage,Private+trip to office,50435,97.09,False
+VehUsage,Professional,1089,2.1,False
+VehUsage,Professional run,425,0.82,False
+Garage,Closed zbox,26318,50.66,False
+Garage,Closed collective parking,9820,18.9,False
+Garage,Opened collective parking,8620,16.59,False
+Garage,Street,7191,13.84,False
+Area,A5,15108,29.08,False
+Area,A3,12696,24.44,False
+Area,A2,7414,14.27,False
+Area,A7,6879,13.24,False
+Area,A4,3779,7.27,False
+Area,A9,3397,6.54,False
+Area,A8,1929,3.71,False
+Area,A6,641,1.23,False
+Area,A10,72,0.14,False
+Area,A12,34,0.07,False
+Region,Center,27486,52.91,False
+Region,Headquarters,9788,18.84,False
+Region,Paris area,7860,15.13,False
+Region,South West,6815,13.12,False
+Channel,A,30220,58.17,False
+Channel,L,15618,30.06,False
+Channel,B,6111,11.76,False
+Marketing,M1,26318,50.66,False
+Marketing,M3,9820,18.9,False
+Marketing,M2,8620,16.59,False
+Marketing,M4,7191,13.84,False
