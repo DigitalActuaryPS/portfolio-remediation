@@ -22,9 +22,15 @@ jobs:
           python -m pip install -r requirements.txt
           npm install --no-save pptxgenjs
       - name: Run pipeline (phases A to F)
-        run: make all
+        run: set -o pipefail; make all 2>&1 | tee build.log
       - name: Tests
         run: make test
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
       - name: Upload deliverables
         uses: actions/upload-artifact@v4
         with:
