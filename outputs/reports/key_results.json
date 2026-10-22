@@ -2350,77 +2350,6 @@
     ],
     "surplus_credible_policies": 13006
   },
-  "S16": {
-    "n_risks": 14,
-    "high_risks": 2,
-    "n_decisions": 13,
-    "top_risks": [
-      {
-        "id": "R04",
-        "risk": "Commission, expense, margin, development, retention and adverse-selection values are synthetic",
-        "score": 20
-      },
-      {
-        "id": "R14",
-        "risk": "Paid-basis data, no exposure, no reserves: paid to date is not ultimate",
-        "score": 20
-      },
-      {
-        "id": "R02",
-        "risk": "Cost model separates risk weakly; indications rest on thin signal",
-        "score": 12
-      },
-      {
-        "id": "R03",
-        "risk": "Large losses dominate TPL cost; load is estimated from eight claims",
-        "score": 12
-      },
-      {
-        "id": "R01",
-        "risk": "2004 own-damage claims inconsistent with cover; 2004 premium selective",
-        "score": 12
-      }
-    ]
-  },
-  "S17": {
-    "file": "dashboard/portfolio_monitor.html",
-    "size_mb": 5.03,
-    "views": [
-      "Executive",
-      "Technical",
-      "Commercial",
-      "Remediation"
-    ],
-    "kpis": 8
-  },
-  "S18": {
-    "mapping_rows": 6,
-    "data_items": 12,
-    "regulatory_rows": 6,
-    "sources": {
-      "PRIN 2A": "https://handbook.fca.org.uk/handbook/prin2a",
-      "ICOBS 6B.2": "https://handbook.fca.org.uk/handbook/icobs6b/icobs6bs2",
-      "PS21/5": "https://www.fca.org.uk/publication/policy/ps21-5.pdf",
-      "PS25/21": "https://www.fca.org.uk/publication/policy/ps25-21.pdf",
-      "ICOBS 6A.4": "https://handbook.fca.org.uk/handbook/icobs6a/icobs6as4",
-      "SI 2012/2992": "https://www.legislation.gov.uk/uksi/2012/2992/contents/made"
-    }
-  },
-  "S19": {
-    "file": "excel/portfolio_remediation_model.xlsx",
-    "formulas": 2726,
-    "max_diff": 5.587935447692871e-09,
-    "ladder_max_diff": 6.002665031701326e-11,
-    "whatif_max_diff": 4.94765117764473e-10
-  },
-  "S20": {
-    "file": "presentation/portfolio_remediation_deck.pptx",
-    "slides": 24,
-    "main_slides": 9
-  },
-  "S21": {
-    "docs": 21
-  },
   "S24": {
     "rules": {
       "p1_adopt_share": 0.875,
@@ -2688,5 +2617,76 @@
       "P1_slope_adjustment_adopted_in_base": false,
       "P2_seg05_supported": true
     }
+  },
+  "S16": {
+    "n_risks": 14,
+    "high_risks": 2,
+    "n_decisions": 13,
+    "top_risks": [
+      {
+        "id": "R04",
+        "risk": "Commission, expense, margin, development, retention and adverse-selection values are synthetic",
+        "score": 20
+      },
+      {
+        "id": "R14",
+        "risk": "Paid-basis data, no exposure, no reserves: paid to date is not ultimate",
+        "score": 20
+      },
+      {
+        "id": "R02",
+        "risk": "Cost model separates risk weakly; indications rest on thin signal",
+        "score": 12
+      },
+      {
+        "id": "R03",
+        "risk": "Large losses dominate TPL cost; load is estimated from eight claims",
+        "score": 12
+      },
+      {
+        "id": "R01",
+        "risk": "2004 own-damage claims inconsistent with cover; 2004 premium selective",
+        "score": 12
+      }
+    ]
+  },
+  "S17": {
+    "file": "dashboard/portfolio_monitor.html",
+    "size_mb": 5.03,
+    "views": [
+      "Executive",
+      "Technical",
+      "Commercial",
+      "Remediation"
+    ],
+    "kpis": 8
+  },
+  "S18": {
+    "mapping_rows": 6,
+    "data_items": 12,
+    "regulatory_rows": 6,
+    "sources": {
+      "PRIN 2A": "https://handbook.fca.org.uk/handbook/prin2a",
+      "ICOBS 6B.2": "https://handbook.fca.org.uk/handbook/icobs6b/icobs6bs2",
+      "PS21/5": "https://www.fca.org.uk/publication/policy/ps21-5.pdf",
+      "PS25/21": "https://www.fca.org.uk/publication/policy/ps25-21.pdf",
+      "ICOBS 6A.4": "https://handbook.fca.org.uk/handbook/icobs6a/icobs6as4",
+      "SI 2012/2992": "https://www.legislation.gov.uk/uksi/2012/2992/contents/made"
+    }
+  },
+  "S19": {
+    "file": "excel/portfolio_remediation_model.xlsx",
+    "formulas": 2726,
+    "max_diff": 5.587935447692871e-09,
+    "ladder_max_diff": 6.002665031701326e-11,
+    "whatif_max_diff": 4.94765117764473e-10
+  },
+  "S20": {
+    "file": "presentation/portfolio_remediation_deck.pptx",
+    "slides": 24,
+    "main_slides": 9
+  },
+  "S21": {
+    "docs": 21
   }
 }
