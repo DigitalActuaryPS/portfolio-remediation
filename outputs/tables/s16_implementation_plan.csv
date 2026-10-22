@@ -1,0 +1,5 @@
+stage,timing,activities,gate_to_enter,accountable
+Stage 0,Weeks 0 to 4,Confirm sponsor and owners; replace synthetic assumptions with real values; request missing data; fair value assessment,Sponsor approval to proceed,Head of Underwriting
+Stage 1,Weeks 4 to 16,Release phased increase in SEG05 (at most 15% at renewal); weekly implementation tracking,Fair value and Pricing Committee sign-off,Head of Pricing
+Stage 2,Weeks 16 to 40,"Read first renewals: retention, A/E, complaints. Release Blended elements only where triggers are met",Stage 1 readout; credibility Z >= 0.5 in phase segments,Portfolio Remediation Specialist
+Stage 3,Months 9 to 18,"Rebuild relativities with exposure, several years and claim attributes; test claims interventions",Data available; independent validation,Pricing Actuary

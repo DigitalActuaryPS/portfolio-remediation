@@ -1,0 +1,69 @@
+# UK travel transfer
+
+This translates the motor method to UK travel insurance. It is a design for how to approach the work. It uses no Allianz data, no internal Allianz underwriting guideline and no knowledge of the actual travel portfolio. Regulatory references were checked against the sources linked below on 2026-10-22; rules change, so re-check before use.
+
+## 1. What carries over
+
+The sequence Data, Diagnosis, Root causes, Technical pricing, Remediation options, Commercial impact, Decision, Implementation, Monitoring is product-neutral. What changes is the unit of analysis: benefits (not one claim type), earned exposure in days, development snapshots, and partner contracts that actually exist.
+
+## 2. Mapping
+
+| Motor case study element | Motor treatment here | UK travel translation | What changes |
+|---|---|---|---|
+| Risk factors | Driver age, bonus-malus, vehicle class, power, usage, garage, region | Destination region, traveller ages, trip length, single vs annual multi-trip, activities, pre-existing medical conditions, party size, cover level and excess | Medical conditions drive large cost but have signposting rules (ICOBS 6A.4). Destination cost differs by medical-cost level, not only hazard. |
+| Claims guarantees | TPL, Windscreen, Damage, Theft, Fire, Other | Emergency medical and repatriation, cancellation and curtailment, baggage and personal items, travel delay and disruption, personal liability | Medical is the severity-driven line, like TPL. Cancellation is seasonal and event-driven. Frequency and severity must be modelled per benefit, as in S09. |
+| Channels | Observed codes A, B, L (not contracts) | Aggregators, direct, affinity partners (banks, airlines, tour operators), brokers | Partner terms are real contracts, so commission and remuneration are testable. They also fall under distributor value assessment (PRIN 2A.4.16R). |
+| Tariffs | Premium components by cover; relativities by factor | Product-specific technical tariffs by benefit, destination band and age band, plus partner-specific commission loadings | Test premium against benefit-level expected cost, as in S10. Do not average across benefits. |
+| Claims interventions | Large-loss review, claims file review, coverage review | Medical assistance network and hospital negotiation, repatriation cost control, supplier and assistance-provider terms, cover and limit review | Savings must be evidenced from claim files before they are counted (S13 rule). |
+| Monitoring | Segment A/E, renewal rate, mix | Segment and partner A/E on an earned basis, conversion and retention, seasonality-adjusted claim reporting, large-medical-claim watch | Travel has long reporting delays for medical claims, so use development snapshots (not paid-to-date). |
+
+## 3. Data Allianz would need
+
+| Data needed | Why |
+|---|---|
+| Written and earned premium | Earned premium is needed for any adequacy test; annual premium is not earned premium |
+| Policy inception, expiry, trip dates | Exposure in days at risk; seasonality; single vs annual multi-trip |
+| Exposure (policy-days, traveller-days) | No exposure was available in the motor extract, so frequency here is only a proxy |
+| Historical tariffs and implemented rate changes | Needed to separate rate effect from mix and to measure elasticity |
+| Partner identifiers and commercial contracts | Channel economics; remuneration in the distribution chain |
+| Claim occurrence, report and payment dates | Reporting delay and development; correct accident-period allocation |
+| Case reserves and development snapshots | Paid-to-date is not ultimate; medical claims develop slowly |
+| Ultimate claims estimates | Rate adequacy on an ultimate basis |
+| Product coverage, benefits, limits and excesses | Benefit-level expected cost; limits cap severity |
+| Commission and expenses by partner and product | Replace synthetic loadings with actuals |
+| Renewal, retention and conversion experience | Replace synthetic elasticity; note renewal-price rules may differ by product (see below) |
+| Claims handling and operational data | Cycle times, assistance-network cost, supplier terms, complaint and fraud flags |
+
+Without exposure, earned premium and development data, the travel work would repeat the motor limits stated in `limitations.md`: proxy frequency, paid-basis cost and conditional adequacy only.
+
+## 4. Regulatory and customer-outcome considerations
+
+| Topic | What the source says | Reference | Verification status |
+|---|---|---|---|
+| Consumer Duty, price and value outcome | Firms must ensure products give fair value to the target market and review that regularly. Value is the relationship between price paid and benefits reasonably expected. Distributors must not distribute unless arrangements are consistent with fair value, including checking remuneration in the chain. | PRIN 2A.4 (2A.4.1R, 2A.4.2R, 2A.4.16R, 2A.4.24R) | Verified in the FCA Handbook on 2026-10-22 |
+| Consumer Duty, foreseeable harm | Firms must avoid causing foreseeable harm to retail customers. | PRIN 2A.2.8R | Verified |
+| Renewal pricing, equivalent new business price | A firm must not set a renewal price higher than the equivalent new business price. Source scope: the FCA pricing remedy covers home and motor insurance sold to consumers. The policy statement text reviewed does not mention travel, so the renewal rule should not be assumed to apply to travel. | ICOBS 6B.2.1R, in force 1 January 2022 | Verified for motor and home; travel scope not stated in the text reviewed, confirm with Compliance |
+| Product governance | Applies to all non-investment insurance. PS25/21 (published December 2025, in force 9 December 2025) removed the 12-month minimum product review for non-investment insurance, so review frequency is set by potential customer harm and recorded. | PROD 4; FCA 2025/54 | Verified in the policy statement |
+| Travel insurance and medical conditions signposting | Firms selling travel insurance must show directory details where marketing, and signpost in individual communications when a quote is declined, a medical exclusion cannot be removed, or the medical premium is 200 or more (as adjusted), among other triggers. | ICOBS 6A.4.3R, 6A.4.5R, 6A.4.6R | Verified in the FCA Handbook |
+| Sex as a rating factor | The Court of Justice ruling that invalidated Article 5(2) of the Gender Directive took effect on 21 December 2012; the Equality Act 2010 (Amendment) Regulations 2012 amended the Act accordingly, so sex differences in premiums are not permitted. Treatment of age and disability, which have separate exceptions, was not verified here and needs Legal confirmation. | SI 2012/2992 | Verified for sex; age and disability not verified |
+
+Sources:
+
+- PRIN 2A: https://handbook.fca.org.uk/handbook/prin2a
+- ICOBS 6B.2: https://handbook.fca.org.uk/handbook/icobs6b/icobs6bs2
+- PS21/5: https://www.fca.org.uk/publication/policy/ps21-5.pdf
+- PS25/21: https://www.fca.org.uk/publication/policy/ps25-21.pdf
+- ICOBS 6A.4: https://handbook.fca.org.uk/handbook/icobs6a/icobs6as4
+- SI 2012/2992: https://www.legislation.gov.uk/uksi/2012/2992/contents/made
+
+### How this would change the remediation design
+
+- Fair value is assessed per product and target market, with regular review. A rate change in a partner channel needs the distributor-chain remuneration check as well as the technical indication.
+- Repricing caps and phasing (15% per cycle in the motor case) are a judgement here, not a regulatory number. Set them with Compliance.
+- Sex is excluded from the tariff; keep it out of any proxy construction. Check other factors, including those that can proxy for protected characteristics, with Legal.
+- Medical-condition pricing and declines trigger signposting duties, so a model that raises medical loadings changes customer communications.
+- Claims interventions (assistance network, hospital terms) need evidence from claim files before any saving is counted.
+
+### Limits
+
+Not verified: age and disability exceptions, whether the renewal-price rule applies to any travel product, any FCA guidance specific to travel pricing beyond signposting, and anything inside Allianz.

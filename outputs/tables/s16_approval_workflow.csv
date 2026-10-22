@@ -1,0 +1,8 @@
+step,action,owner,evidence_required
+1,Analysis and recommendation paper,Portfolio Remediation Specialist,Peer review by Actuarial / Portfolio Monitoring
+2,Technical validation,Actuarial / Portfolio Monitoring,Validation note signed
+3,Financial review of scenario assumptions,Finance,Assumptions replaced or accepted in writing
+4,Fair value and customer-outcome review,Compliance,Assessment filed
+5,Pricing Committee decision,Head of Pricing,Minuted decision
+6,Sponsor approval,Head of Underwriting,Approval recorded in decision log
+7,Release and tracking,"Pricing, BI/Data",Release checklist complete

@@ -1990,5 +1990,61 @@
     "largest_point_estimate_strategy": "4 Blended remediation",
     "selection_differs_from_max_point_estimate": true,
     "gate_G4": "Recommend Targeted repricing: highest 10th-percentile outcome among strategies that meet the fairness, probability, severe-loss and evidence tests."
+  },
+  "S16": {
+    "n_risks": 14,
+    "high_risks": 2,
+    "n_decisions": 13,
+    "top_risks": [
+      {
+        "id": "R04",
+        "risk": "Commission, expense, margin, development, retention and adverse-selection values are synthetic",
+        "score": 20
+      },
+      {
+        "id": "R14",
+        "risk": "Paid-basis data, no exposure, no reserves: paid to date is not ultimate",
+        "score": 20
+      },
+      {
+        "id": "R02",
+        "risk": "Cost model separates risk weakly; indications rest on thin signal",
+        "score": 12
+      },
+      {
+        "id": "R03",
+        "risk": "Large losses dominate TPL cost; load is estimated from eight claims",
+        "score": 12
+      },
+      {
+        "id": "R01",
+        "risk": "2004 own-damage claims inconsistent with cover; 2004 premium selective",
+        "score": 12
+      }
+    ]
+  },
+  "S17": {
+    "file": "dashboard/portfolio_monitor.html",
+    "size_mb": 5.0,
+    "views": [
+      "Executive",
+      "Technical",
+      "Commercial",
+      "Remediation"
+    ],
+    "kpis": 8
+  },
+  "S18": {
+    "mapping_rows": 6,
+    "data_items": 12,
+    "regulatory_rows": 6,
+    "sources": {
+      "PRIN 2A": "https://handbook.fca.org.uk/handbook/prin2a",
+      "ICOBS 6B.2": "https://handbook.fca.org.uk/handbook/icobs6b/icobs6bs2",
+      "PS21/5": "https://www.fca.org.uk/publication/policy/ps21-5.pdf",
+      "PS25/21": "https://www.fca.org.uk/publication/policy/ps25-21.pdf",
+      "ICOBS 6A.4": "https://handbook.fca.org.uk/handbook/icobs6a/icobs6as4",
+      "SI 2012/2992": "https://www.legislation.gov.uk/uksi/2012/2992/contents/made"
+    }
   }
 }
