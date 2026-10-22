@@ -218,3 +218,13 @@ S21,no em dashes in main docs,True,
 S21,exec paper names the selected strategy and its gain,True,
 S21,no forbidden wording in docs,True,
 S21,no stale no-dates wording,True,
+S24,validation stems never entered any fit (asserted inside every repeat),True,"16 repeats, 70/30 by policyholder stem"
+S24,every repeat produced finite validation slope and A/E,True,
+S24,cross-fit slope estimated on out-of-fold predictions only,True,gamma 1.44 (se 0.15)
+S24,gamma = 1 reproduces the published S11 blended indications for every segment,True,
+S24,bundle table base row equals the published SEG05 indication,True,+0.3150
+S24,decomposition reproduces the published targeted margin gain (S23 ladder at +15%),True,"+42,639"
+S24,bridge components sum to the margin change,True,
+S24,volume parts sum to the volume bridge term,True,
+S24,P1 and P2 evaluated exactly as written before the runs,True,"P1 fail, P2 pass"
+S24,"SEG05 recovered (Jaccard >= 0.5) in at least 70% of repeats, honest variant",True,100%

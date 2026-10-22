@@ -73,3 +73,22 @@ def test_simulation_is_labelled_conditional(root):
 
 def test_all_charts_exist(root):
     assert len(list((root / "outputs/charts").glob("*.png"))) >= 25
+
+
+def test_honest_validation_outputs_and_rules(root, results):
+    r = results["S24"]; sl = pd.read_csv(root / "outputs/tables/s24_slope_repeats.csv"); tp = pd.read_csv(root / "outputs/tables/s24_top_leaf_repeats.csv")
+    assert len(sl) >= 12 and r["repeats"]["n"] == len(sl)
+    assert r["verdict"]["P1_slope_adjustment_adopted_in_base"] == bool(r["rules"]["p1_adopt_share"] > 0.5 and r["rules"]["p1_improve_share_all"] >= 0.70)
+    assert r["verdict"]["P2_seg05_supported"] == r["rules"]["p2_pass"]
+    b = tp[tp.variant.str.startswith("B")]
+    assert abs(r["rules"]["p2a_recovered_B"] - (b.best_jaccard >= 0.5).mean()) < 1e-9
+    assert (root / "docs/honest_validation_report.md").exists()
+
+
+def test_s24_downside_base_row_and_decomposition_reconcile(root, results):
+    bt = pd.read_csv(root / "outputs/tables/s24_seg05_compound_downside.csv"); seg = pd.read_csv(root / "outputs/tables/s11_segment_indications.csv")
+    s05 = seg[seg.rule == "BMBand=50 & VehClassGrp=Cheaper"].ind_blended.iloc[0]
+    assert abs(bt.seg05.iloc[0] - s05) < 1e-9
+    d = results["S24"]["decomposition"]; br = d["bridge"]
+    assert abs(br["price"] + br["volume"] + br["adverse_selection"] - d["delta_margin"]) < 1.0
+    assert abs(d["delta_margin"] - results["S14"]["margin_vs_no_action"]["3 Targeted repricing"]) < 1.0
