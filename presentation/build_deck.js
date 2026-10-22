@@ -3,7 +3,7 @@ const pptxgen = require("pptxgenjs");
 let applyTheme = async () => {}; try { applyTheme = require("/mnt/skills/public/pptx/scripts/apply_theme.js").applyTheme; } catch (e) { console.log("theme helper not available; deck uses explicit hex colours"); }
 const D = require("./deck_data.json");
 const THEME = { name: "Remediation", headFontFace: "Georgia", bodyFontFace: "Calibri", colors: { dk1: "1B1B1B", lt1: "FFFFFF", dk2: "0F2A43", lt2: "F3F1EC", accent1: "2A78D6", accent2: "EB6834", accent3: "1BAF7A", accent4: "EDA100", accent5: "6250D6", accent6: "52514E", hlink: "2A78D6", folHlink: "6250D6" } };
-const pres = new pptxgen(); pres.layout = "LAYOUT_16x9"; pres.title = "Motor portfolio remediation: decision case"; pres.author = "Prath, GI Pricing Actuary (case study)";
+const pres = new pptxgen(); pres.layout = "LAYOUT_16x9"; pres.title = "Motor portfolio remediation: decision case"; pres.author = "AI-assisted case study directed by Prath";
 const C = pres.SchemeColor;
 pres.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" }, objects: [], slideNumber: { x: 9.3, y: 5.25, w: 0.5, h: 0.25, fontSize: 9, color: "52514E" },
   placeholder: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9, h: 0.9, fontSize: 24, bold: true, color: "0F2A43", fontFace: "Georgia", valign: "top" }, text: "" } }] });
@@ -15,7 +15,7 @@ const FOOT = (s, t) => s.addText(t, { x: 0.5, y: 5.25, w: 8.5, h: 0.25, fontSize
 const img = (s, f, x, y, w, name) => { const d = D.images[f]; s.addImage({ path: "outputs/charts/" + f + ".png", x, y, w, h: w * d.h / d.w, altText: name }); return w * d.h / d.w; };
 const bullets = (s, items, o) => s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1, paraSpaceAfter: 6 } })), Object.assign({ fontSize: 14, color: "1B1B1B", valign: "top", isTextBox: true, margin: 0 }, o));
 const badge = (s, t, x, y, w, col) => s.addText(t, { x, y, w, h: 0.26, fontSize: 9, bold: true, color: "FFFFFF", fill: { color: col }, align: "center", isTextBox: true, margin: 0 });
-const stat = (s, big, small, x, y, w, col) => { s.addShape(pres.shapes.RECTANGLE, { x, y, w, h: 1.15, fill: { color: "F3F1EC" }, line: { color: "F3F1EC" } }); s.addText(big, { x: x + 0.12, y: y + 0.08, w: w - 0.24, h: 0.55, fontSize: big.length > 9 ? 17 : 26, bold: true, color: col, fontFace: "Georgia", isTextBox: true, margin: 0 }); s.addText(small, { x: x + 0.12, y: y + 0.65, w: w - 0.24, h: 0.45, fontSize: 11, color: "1B1B1B", isTextBox: true, margin: 0, valign: "top" }); };
+const stat = (s, big, small, x, y, w, col, hh) => { hh = hh || 1.15; s.addShape(pres.shapes.RECTANGLE, { x, y, w, h: hh, fill: { color: "F3F1EC" }, line: { color: "F3F1EC" } }); s.addText(big, { x: x + 0.12, y: y + 0.08, w: w - 0.24, h: 0.55, fontSize: big.length > 9 ? 17 : 26, bold: true, color: col, fontFace: "Georgia", isTextBox: true, margin: 0 }); s.addText(small, { x: x + 0.12, y: y + 0.65, w: w - 0.24, h: hh - 0.7, fontSize: 11, color: "1B1B1B", isTextBox: true, margin: 0, valign: "top" }); };
 const M = "MODEL", O = "OBSERVED", S = "SCENARIO (synthetic)", P = "PROPOSED";
 const COL = { OBSERVED: "1A56A0", MODEL: "6250D6", "SCENARIO (synthetic)": "B25A00", PROPOSED: "52514E" };
 
@@ -25,11 +25,11 @@ const SYN = "Conditional on synthetic commercial assumptions. Not observed resul
 const mk = (title, tag, tagCol) => { const sl = pres.addSlide({ masterName: "CONTENT" }); TITLE(sl, title); if (tag) badge(sl, tag, 8.3, 0.12, 1.4, tagCol); return sl; };
 
 // 1 Executive decision
-let s = mk("Reprice one segment first: SEG05, up to +" + D.k.cap + ". Hold the rest.", S, COL[S]);
-stat(s, D.k.seg05_ind, "SEG05 indication, interval " + D.k.seg05_ci, 0.5, 1.4, 2.9, "EB6834");
-stat(s, D.k.gain15, "Margin at +" + D.k.cap + ", base case. " + D.k.gain15_stress + " if retention is 10 points worse", 3.55, 1.4, 2.9, "1BAF7A");
-stat(s, D.k.cr_noact, "No-action combined ratio: the book is not shown to be failing", 6.6, 1.4, 2.9, "2A78D6");
-bullets(s, ["Targeted rate-adequacy remediation: one reliable segment, " + D.k.seg05_pol + " policies.", "Blended has the larger point estimate but fails the evidence rule. Full repricing loses money.", "Remaining SEG05 gap is a later decision, once renewal evidence exists."], { x: 0.5, y: 2.85, w: 9, h: 1.7, fontSize: 18, paraSpaceAfter: 12 });
+let s = mk("SEG05, " + D.k.seg_name.toLowerCase() + ": validate, then pilot", S, COL[S]);
+stat(s, D.k.seg05_ind, "Indicated rate gap, interval " + D.k.seg05_ci + " (modelled, conditional)", 0.5, 1.4, 2.9, "EB6834");
+stat(s, D.k.ret0 + " to " + D.k.ret1, "Assumed SEG05 retention under +" + D.k.cap + ": about " + D.k.lost + " fewer policies (" + D.k.lost_pct + "). Synthetic", 3.55, 1.4, 2.9, "B25A00");
+stat(s, D.k.gain15, "Conditional margin gain at +" + D.k.cap + ". Needs the retention assumption above to hold", 6.6, 1.4, 2.9, "1BAF7A");
+bullets(s, ["Decision: approve SEG05 as the priority candidate for further validation and controlled pilot design. The +" + D.k.cap + " step is a proposed first-step ceiling, not an approved rate.", "Stable, not yet adequate: found in " + D.k.recov + " development/validation splits, but all come from one year, and plausible combined changes to claims, expense and retention assumptions remove the gap.", "Hold the other segments. Review the three surplus segments separately for fair value."], { x: 0.5, y: 2.75, w: 9, h: 2.4, fontSize: 15, paraSpaceAfter: 10 });
 FOOT(s, SYN + " French motor 2003 public data."); s.addNotes(NOTES[0]);
 
 // 2 Commercial problem and scope
@@ -55,34 +55,44 @@ s.addNotes(NOTES[3]);
 // 5 Technical pricing evidence
 s = mk("Premium rises " + D.k.prem_ratio + " across deciles; cost does not", O, COL[O]);
 const h5 = img(s, "s10_premium_decile_test", 0.4, 1.3, 5.6, "Premium decile test");
-stat(s, D.k.test_ae + " vs " + D.k.rep_mean, "Held-out A/E vs mean of 24 repeated splits (sd " + D.k.rep_sd + "): split noise, no recalibration", 6.2, 1.35, 3.3, "6250D6");
-bullets(s, ["Model cost rises " + D.k.exp_ratio + " over the same deciles.", "Model ranks segments. It does not price individuals (" + D.k.dev_expl + " deviance explained).", "SEG05 stays positive if cost is 12% lower: " + D.k.seg05_if88 + "."], { x: 6.2, y: 2.7, w: 3.3, h: 2.3, fontSize: 13 });
+stat(s, D.k.exp_ratio, "Rise in model cost over the same deciles (premium: " + D.k.prem_ratio + ")", 6.2, 1.35, 3.3, "6250D6");
+bullets(s, ["The model ranks segments. It separates individuals weakly (" + D.k.dev_expl + " deviance explained).", "Caveat: on validation data the model's risk spread is compressed. Calibration bias is not excluded. Detail in appendix A3 and A4."], { x: 6.2, y: 2.7, w: 3.3, h: 2.3, fontSize: 13 });
 s.addNotes(NOTES[4]);
 
 // 6 Remediation priorities
-s = mk("One increase and three decreases pass the reliability screen", M, COL[M]);
+s = mk(D.k.seg_name + " are the priority candidate", M, COL[M]);
 img(s, "s11_segment_indications", 0.4, 1.3, 5.6, "Segment indications");
-bullets(s, ["SEG05: " + D.k.seg05_ind + ". Act.", "SEG01, SEG03, SEG04 (" + D.k.surplus_pol + " policies): credible surplus. Fair-value review, not a cut.", "SEG06, SEG09, SEG12: large but model-inflated. Review."], { x: 6.2, y: 1.45, w: 3.3, h: 3.4, fontSize: 14 });
+bullets(s, ["SEG05 = " + D.k.seg_def + ". Indicated " + D.k.seg05_ind + ".", "Found in " + D.k.recov + " splits: this supports prioritising it, not repricing it unconditionally. Splits are one year, not future-year evidence.", "Three credible surplus segments (" + D.k.surplus_pol + " policies): separate fair-value review.", "SEG06, SEG09, SEG12: model-inflated. Review, not action."], { x: 6.2, y: 1.4, w: 3.3, h: 3.7, fontSize: 12 });
 FOOT(s, "Conditional on synthetic loadings. Intervals: policyholder-cluster bootstrap."); s.addNotes(NOTES[5]);
 
 // 7 Commercial options
-s = mk("Targeted is the first step. Blended leads on point estimate, fails evidence.", S, COL[S]);
-s.addChart(pres.charts.BAR, [{ name: "Base", labels: D.ladder.labels, values: D.ladder.base }, { name: "Retention 10 pts worse", labels: D.ladder.labels, values: D.ladder.ret }, { name: "Severe adverse", labels: D.ladder.labels, values: D.ladder.sev }],
-  { x: 0.4, y: 1.25, w: 9.2, h: 2.35, barDir: "col", barGrouping: "clustered", chartColors: ["2A78D6", "EB6834", "52514E"], showLegend: true, legendPos: "r", legendFontSize: 10, catAxisLabelFontSize: 10, valAxisLabelFontSize: 10, valAxisTitle: "SEG05 incremental margin (thousand)", showValAxisTitle: true, valAxisTitleFontSize: 10, valGridLine: { color: "E0DED8", size: 0.5 }, showValue: false });
-s.addTable(D.strat_table, { x: 0.5, y: 3.7, w: 9, colW: [2.4, 1.7, 1.7, 1.5, 1.7], fontSize: 11, color: "1B1B1B", border: { type: "solid", pt: 0.5, color: "D0CFCB" }, rowH: 0.3 });
-FOOT(s, "Full loses " + D.k.full_loss + ": rate cuts " + D.k.full_dec + " outweigh increases " + D.k.full_inc + ". " + SYN); s.addNotes(NOTES[6]);
+s = mk("Targeted gains a little, Blended more, Full loses. All assume big retention loss.", S, COL[S]);
+s.addChart(pres.charts.BAR, [{ name: "Margin vs no action (thousand)", labels: D.strat_chart.labels, values: D.strat_chart.values }],
+  { x: 0.4, y: 1.25, w: 5.5, h: 2.3, barDir: "col", chartColors: ["EB6834", "2A78D6", "6250D6"], showLegend: false, catAxisLabelFontSize: 10, valAxisLabelFontSize: 10, valAxisTitle: "Margin vs no action (thousand)", showValAxisTitle: true, valAxisTitleFontSize: 10, valGridLine: { color: "E0DED8", size: 0.5 }, showValue: true, dataLabelFontSize: 11, dataLabelFormatCode: "+0;-0" });
+stat(s, D.k.ret0 + " to " + D.k.ret1, "Assumed SEG05 retention under Targeted: about " + D.k.lost + " fewer policies (" + D.k.lost_pct + "). Synthetic, not customer evidence.", 6.1, 1.25, 3.4, "B25A00", 1.2);
+stat(s, D.k.gain15, D.k.br_price + " price, " + D.k.br_vol + " fewer loss-making policies, " + D.k.br_adv + " adverse selection. SEG05 still loses money.", 6.1, 2.55, 3.4, "1BAF7A", 1.2);
+s.addTable(D.strat_table, { x: 0.5, y: 3.85, w: 9, colW: [2.1, 1.5, 1.5, 1.4, 1.2, 1.3], fontSize: 10.5, color: "1B1B1B", border: { type: "solid", pt: 0.5, color: "D0CFCB" }, rowH: 0.3 });
+FOOT(s, "Full loses: rate cuts " + D.k.full_dec + " outweigh increases " + D.k.full_inc + ". Rate ladder in appendix A9. " + SYN); s.addNotes(NOTES[6]);
 
-// 8 Execution and monitoring
-s = mk("Stage the change; triggers decide each next step", P, COL[P]);
-s.addTable(D.plan_table, { x: 0.5, y: 1.3, w: 9, colW: [0.9, 1.3, 4.6, 2.2], fontSize: 10.5, color: "1B1B1B", border: { type: "solid", pt: 0.5, color: "D0CFCB" } });
-bullets(s, ["Pause: renewal rate 10 points below plan, or A/E above 1.15 for two quarters.", "Stop: any fair-value or prohibited-factor exception."], { x: 0.5, y: 4.3, w: 9, h: 0.9, fontSize: 13 });
-FOOT(s, "Roles are simulated. No stakeholder has approved this."); s.addNotes(NOTES[7]);
+// 8 Roadmap
+s = mk("Roadmap: validate, approve, design a pilot, then decide", P, COL[P]);
+const RC = ["0F2A43", "1A56A0", "2A78D6", "52514E"];
+D.roadmap.forEach((r, i) => {
+  const x = 0.45 + i * 2.28;
+  s.addShape(pres.shapes.PENTAGON || pres.shapes.RIGHT_ARROW || pres.shapes.RECTANGLE, { x, y: 1.3, w: 2.25, h: 0.75, fill: { color: RC[i] }, line: { color: RC[i] } });
+  s.addText(r.stage.replace(/^Stage \d: /, (i + 1) + ". "), { x: x + 0.08, y: 1.3, w: 1.85, h: 0.75, fontSize: 11, bold: true, color: "FFFFFF", isTextBox: true, margin: 0, valign: "middle" });
+  s.addText(r.timing, { x, y: 2.1, w: 2.15, h: 0.3, fontSize: 9, italic: true, color: "52514E", isTextBox: true, margin: 0 });
+  bullets(s, D.roadmap_bullets[i], { x, y: 2.4, w: 2.15, h: 1.6, fontSize: 10.5, paraSpaceAfter: 3 });
+});
+s.addShape(pres.shapes.RECTANGLE, { x: 0.45, y: 4.05, w: 9.1, h: 1.1, fill: { color: "F3F1EC" }, line: { color: "F3F1EC" } });
+s.addText([{ text: "Do not proceed: ", options: { bold: true } }, { text: D.triggers.gate + ". ", options: {} }, { text: "Pause: ", options: { bold: true } }, { text: D.triggers.pause + ". ", options: {} }, { text: "Stop: ", options: { bold: true } }, { text: D.triggers.stop + ".", options: {} }], { x: 0.55, y: 4.08, w: 8.9, h: 1.04, fontSize: 9.5, color: "1B1B1B", isTextBox: true, margin: 0, valign: "middle" });
+FOOT(s, "Proposed. Timings and roles are simulated; no stakeholder has approved this and no pilot has been run."); s.addNotes(NOTES[7]);
 
 // 9 UK travel and final recommendation
 s = mk("Apply to a UK travel partner: same method, new data, same discipline", P, COL[P]);
 const box = (x, t, b) => { s.addShape(pres.shapes.RECTANGLE, { x, y: 1.3, w: 2.15, h: 1.9, fill: { color: "F3F1EC" }, line: { color: "F3F1EC" } }); s.addText(t, { x: x + 0.1, y: 1.36, w: 1.95, h: 0.4, fontSize: 13, bold: true, color: "0F2A43", isTextBox: true, margin: 0 }); s.addText(b, { x: x + 0.1, y: 1.78, w: 1.95, h: 1.35, fontSize: 11, color: "1B1B1B", isTextBox: true, margin: 0, valign: "top" }); };
 box(0.5, "Medical cost", "Severity-driven like TPL. Test by destination, age and large-claim share."); box(2.75, "Cancellation", "Seasonal, event-driven. Frequency per benefit."); box(5.0, "Rate adequacy", "Earned and ultimate basis, by benefit, destination, partner."); box(7.25, "Distribution", "Partner terms and remuneration under value assessment.");
-bullets(s, ["Hypothetical case: a travel distribution partner's results deteriorate. No results are claimed.", "Ask: Pricing (earned premium needed, tariffs), Claims (dates, large medical), Reserving (development), Distribution (contracts).", "Final recommendation: +" + D.k.cap + " on SEG05 this cycle, hold the rest, close the data gaps first."], { x: 0.5, y: 3.4, w: 9, h: 1.7, fontSize: 14 });
+bullets(s, ["Hypothetical case: a travel distribution partner's results deteriorate. No results are claimed.", "Ask: Pricing (earned premium needed, tariffs), Claims (dates, large medical), Reserving (development), Distribution (contracts).", "Final recommendation: SEG05 as priority candidate for validation and controlled pilot design (first step at most " + D.k.cap + "); hold the rest; review surplus segments for fair value; close data gaps first."], { x: 0.5, y: 3.4, w: 9, h: 1.7, fontSize: 14 });
 s.addNotes(NOTES[8]);
 
 // Appendix
@@ -90,13 +100,19 @@ const AP = (title, extra) => { const sl = pres.addSlide({ masterName: "CONTENT" 
 const AT = (title, rows, colW, note, fs) => { const sl = AP(title); sl.addTable(rows, { x: 0.5, y: 1.3, w: 9, colW, fontSize: fs || 9.5, color: "1B1B1B", border: { type: "solid", pt: 0.5, color: "D0CFCB" } }); if (note) sl.addText(note, { x: 0.5, y: 5.1, w: 9, h: 0.35, fontSize: 10, color: "52514E", isTextBox: true, margin: 0 }); return sl; };
 AT("A1. Verified, modelled, assumed, conditional", D.vmaf_table, [1.6, 4.2, 3.2]);
 AT("A2. Assumptions register (synthetic unless stated)", D.assump_table, [2.9, 3.4, 2.7], "Editable in config/assumptions.yaml and the Excel model.");
-s = AP("A3. Calibration: the 0.88 A/E and SEG05 robustness"); img(s, "s22_calibration_and_seg05", 0.5, 1.25, 9.0, "Calibration and SEG05");
-AT("A4. Segment indications and intervals", D.seg_table, [0.9, 1.0, 1.1, 1.8, 0.7, 3.5], "Z = credibility. Indications are conditional on synthetic loadings.", 9);
-AT("A5. Scenario results (one renewal cycle)", D.scen_table, [2.6, 1.3, 1.3, 1.3, 1.3, 1.2], SYN);
-AT("A6. SEG05 rate ladder and stress", D.ladder_table, [1.8, 0.8, 1.0, 1.0, 1.0, 1.2, 1.2, 1.0], "*Proposed guardrail. Effective change is 90% of intended (realisation).", 9);
-s = AP("A7. Simulation method and what it does not model"); bullets(s, ["Conditional draws from assumed ranges: elasticity 0.25 to 2.0, adverse selection 0 to 0.75, base retention 75% to 90%, realisation 50% to 100%, claims level sd 9%, segment cost shocks from bootstrap intervals, large-loss multiplier.", "Targeted: P5 " + D.k.targeted_p5 + ", P10 " + D.k.targeted_p10 + ", median " + D.k.targeted_med + ". Conditional on the ranges, not a probability of real success.", "Not modelled: reserve development, competitor response, regulatory action, claims-inflation trend, mix shift, correlated shocks across segments."], { x: 0.5, y: 1.4, w: 9, h: 3.4, fontSize: 14 });
-s = AT("A8. Thresholds: management judgement versus derived", D.thr_table, [4.0, 2.2, 2.8], D.thr_line, 9);
-AT("A9. Surplus segments and fair-value review", D.surplus_table, [0.9, 0.9, 1.0, 0.7, 2.0, 1.5, 2.0], "French historical analysis. UK application would need Consumer Duty fair-value evidence (see A10).", 9);
-AT("A10. UK travel: regulatory references", D.travel_table, [2.4, 6.6], "Checked 2026-10-22. Re-verify before use.", 9);
-AT("A11. Limitations", D.limit_table, [3.0, 6.0]);
+s = AP("A3. Calibration: the 0.88 A/E and repeated splits (S22)"); img(s, "s22_calibration_and_seg05", 0.5, 1.25, 9.0, "Calibration and SEG05");
+s.addText("Held-out A/E " + D.k.test_ae + "; mean of " + "24 repeated splits " + D.k.rep_mean + " (sd " + D.k.rep_sd + "). Repeated splits reuse the same data, so they show variability but do not prove the absence of bias.", { x: 0.5, y: 4.75, w: 9, h: 0.5, fontSize: 10.5, color: "52514E", isTextBox: true, margin: 0 });
+s = AP("A4. Honest-split validation and slope diagnostics (S24)"); img(s, "s24_honest_validation", 1.0, 1.15, 8.0, "Honest validation");
+s.addTable(D.valid_table, { x: 0.5, y: 3.62, w: 9, colW: [2.6, 3.9, 2.5], fontSize: 8, color: "1B1B1B", border: { type: "solid", pt: 0.5, color: "D0CFCB" }, rowH: 0.26 });
+AT("A5. SEG05 under adverse assumption bundles (S24)", D.bundle_table, [4.6, 1.4, 1.5, 1.5], D.bundle_note, 9.5);
+AT("A6. What drives the Targeted gain (S24, synthetic)", D.decomp_table, [4.4, 2.0, 2.6], "Volume gain exists only because SEG05 is modelled as loss-making. Retention response and adverse selection are assumptions with no empirical basis in this data.", 10);
+AT("A7. Segment indications and intervals", D.seg_table, [0.9, 1.0, 1.1, 1.8, 0.7, 3.5], "Z = credibility. Indications are conditional on synthetic loadings.", 9);
+AT("A8. Scenario results (one renewal cycle)", D.scen_table, [2.6, 1.3, 1.3, 1.3, 1.3, 1.2], SYN);
+AT("A9. SEG05 rate ladder and stress", D.ladder_table, [1.8, 0.8, 1.0, 1.0, 1.0, 1.2, 1.2, 1.0], "*Proposed first-step ceiling. Effective change is 90% of intended (realisation).", 9);
+s = AP("A10. Simulation method and what it does not model"); bullets(s, ["Conditional draws from assumed ranges: elasticity 0.25 to 2.0, adverse selection 0 to 0.75, base retention 75% to 90%, realisation 50% to 100%, claims level sd 9%, segment cost shocks from bootstrap intervals, large-loss multiplier.", "Targeted: P5 " + D.k.targeted_p5 + ", P10 " + D.k.targeted_p10 + ", median " + D.k.targeted_med + ". Conditional on the ranges, not a probability of real success.", "Not modelled: reserve development, competitor response, regulatory action, claims-inflation trend, mix shift, correlated shocks across segments."], { x: 0.5, y: 1.4, w: 9, h: 3.4, fontSize: 14 });
+s = AT("A11. Thresholds: management judgement versus derived", D.thr_table, [4.0, 2.2, 2.8], D.thr_line, 9);
+AT("A12. Surplus segments: modelled position", D.surplus_table, [2.4, 0.8, 0.9, 0.6, 1.5, 1.2, 1.6], "Held, not cut, on model evidence alone. A claims stress does not show customers receive fair value; see A13.", 8.5);
+AT("A13. Fair-value review plan: owners, evidence, decision gate", D.fv_plan_table, [2.3, 1.7, 3.5, 1.5], "Premium adequacy and customer value are assessed separately. UK Consumer Duty evidence is needed for any UK application (see A14).", 8.5);
+AT("A14. UK travel: regulatory references", D.travel_table, [2.4, 6.6], "Checked 2026-10-22. Re-verify before use.", 9);
+AT("A15. Limitations and authorship", D.limit_table, [2.4, 6.6], null, 9);
 pres.writeFile({ fileName: "presentation/portfolio_remediation_deck.pptx" }).then(() => applyTheme("presentation/portfolio_remediation_deck.pptx", THEME)).then(() => console.log("deck written"));

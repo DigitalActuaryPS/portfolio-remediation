@@ -40,7 +40,33 @@
   "surplus_n": "3",
   "lad_resid15": "123k",
   "lad_resid0": "190k",
-  "cap": "15%"
+  "cap": "15%",
+  "seg_name": "Best-bonus drivers in cheaper vehicles",
+  "seg_def": "bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes)",
+  "ret0": "85%",
+  "ret1": "71.5%",
+  "lost": "415",
+  "lost_pct": "-16%",
+  "br_price": "+45.8k",
+  "br_vol": "+9.0k",
+  "br_adv": "-12.1k",
+  "m_before": "-94.9k",
+  "m_after": "-52.3k",
+  "n_rep": "16",
+  "recov": "16 of 16",
+  "v_med": "+35%",
+  "v_p10": "+10%",
+  "v_min": "+2%",
+  "slope_v": "1.49",
+  "slope_lo": "1.07",
+  "slope_hi": "1.95",
+  "ae_bot": "0.83",
+  "ae_top": "1.15",
+  "all3": "-10%",
+  "rx": "-6%",
+  "breakeven": "0.72",
+  "p1_adopt": "88%",
+  "p1_improve": "69%"
  },
  "images": {
   "s23_rate_ladder": {
@@ -62,6 +88,10 @@
   "s03_missingness": {
    "w": 1386,
    "h": 499
+  },
+  "s24_honest_validation": {
+   "w": 1976,
+   "h": 574
   },
   "s10_premium_decile_test": {
    "w": 1639,
@@ -185,7 +215,7 @@
  "strat_table": [
   [
    {
-    "text": "Option",
+    "text": "Strategy",
     "options": {
      "bold": true,
      "fill": {
@@ -196,6 +226,16 @@
    },
    {
     "text": "Margin vs no action",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Portfolio retention",
     "options": {
      "bold": true,
      "fill": {
@@ -237,13 +277,19 @@
   ],
   [
    {
-    "text": "Targeted (+15% SEG05)",
+    "text": "Targeted (SEG05 only)",
     "options": {
      "bold": false
     }
    },
    {
     "text": "+43k",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "83.7%",
     "options": {
      "bold": false
     }
@@ -281,6 +327,12 @@
     }
    },
    {
+    "text": "81.5%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
     "text": "+28.6k",
     "options": {
      "bold": false
@@ -313,6 +365,12 @@
     }
    },
    {
+    "text": "77.9%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
     "text": "-235.2k",
     "options": {
      "bold": false
@@ -332,10 +390,75 @@
    }
   ]
  ],
- "plan_table": [
+ "strat_chart": {
+  "labels": [
+   "Full technical",
+   "Targeted (SEG05)",
+   "Blended"
+  ],
+  "values": [
+   -266.7,
+   42.6,
+   124.7
+  ]
+ },
+ "roadmap": [
+  {
+   "stage": "Stage 0: Validate data and assumptions",
+   "timing": "Proposed weeks 0 to 8",
+   "gate": "Sponsor agrees to start validation",
+   "owner": "Head of Underwriting"
+  },
+  {
+   "stage": "Stage 1: Commercial and fair-value approvals",
+   "timing": "Proposed weeks 8 to 16",
+   "gate": "Stage 0 evidence pack complete and SEG05 indication still above the first step",
+   "owner": "Head of Pricing"
+  },
+  {
+   "stage": "Stage 2: Design a controlled pilot",
+   "timing": "Proposed weeks 16 to 24",
+   "gate": "Stage 1 approvals recorded",
+   "owner": "Portfolio Remediation Specialist"
+  },
+  {
+   "stage": "Stage 3: Monitor and decide on expansion",
+   "timing": "From the first pilot renewal cycle, only after approval",
+   "gate": "Pilot readout; credibility Z >= 0.5 in any segment considered; independent validation",
+   "owner": "Pricing Actuary"
+  }
+ ],
+ "roadmap_bullets": [
+  [
+   "Earned exposure, ultimate claims, development",
+   "Replace synthetic assumptions",
+   "Independent model review, including slope compression"
+  ],
+  [
+   "Finance review of retention and adverse selection",
+   "Fair-value review: SEG05 change and, separately, three surplus segments",
+   "Pricing Committee decision"
+  ],
+  [
+   "Test and control cells inside SEG05",
+   "First step at most 15%; lower step is an option",
+   "Sample size, duration, stop rules, customer wording"
+  ],
+  [
+   "Read retention, A/E, complaints against triggers",
+   "Expand, adjust or stop",
+   "No expansion without evidence"
+  ]
+ ],
+ "triggers": {
+  "gate": "Earned exposure and ultimate claims put the segment indication below the first step (+10%) or below zero, or independent review rejects the model slope",
+  "pause": "A/E above 1.15 for two quarters, renewal rate 10 points below plan, or realised change below 75% of plan",
+  "stop": "Any fair value, ENBP or prohibited-factor exception"
+ },
+ "bundle_table": [
   [
    {
-    "text": "Stage",
+    "text": "Adverse bundle (SEG05 blended indication)",
     "options": {
      "bold": true,
      "fill": {
@@ -345,7 +468,7 @@
     }
    },
    {
-    "text": "Timing",
+    "text": "Point",
     "options": {
      "bold": true,
      "fill": {
@@ -355,7 +478,7 @@
     }
    },
    {
-    "text": "Activities",
+    "text": "Bootstrap P5",
     "options": {
      "bold": true,
      "fill": {
@@ -365,7 +488,7 @@
     }
    },
    {
-    "text": "Gate to enter",
+    "text": "Bootstrap P95",
     "options": {
      "bold": true,
      "fill": {
@@ -377,25 +500,25 @@
   ],
   [
    {
-    "text": "Stage 0",
+    "text": "Base (as published)",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Weeks 0 to 4",
+    "text": "+31.5%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Confirm sponsor and owners; replace synthetic assumptions with real values; request missing data; fair value assessment",
+    "text": "+20.4%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Sponsor approval to proceed",
+    "text": "+43.6%",
     "options": {
      "bold": false
     }
@@ -403,25 +526,25 @@
   ],
   [
    {
-    "text": "Stage 1",
+    "text": "Level: model costs x 0.88 (held-out A/E)",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Weeks 4 to 16",
+    "text": "+26.0%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Release phased increase in SEG05 (at most 15% at renewal); weekly implementation tracking",
+    "text": "+14.9%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Fair value and Pricing Committee sign-off",
+    "text": "+38.1%",
     "options": {
      "bold": false
     }
@@ -429,25 +552,25 @@
   ],
   [
    {
-    "text": "Stage 2",
+    "text": "Level: all claims x 0.88",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Weeks 16 to 40",
+    "text": "+17.8%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Read first renewals: retention, A/E, complaints. Release Blended elements only where triggers are met",
+    "text": "+8.1%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Stage 1 readout; credibility Z >= 0.5 in phase segments",
+    "text": "+28.5%",
     "options": {
      "bold": false
     }
@@ -455,25 +578,652 @@
   ],
   [
    {
-    "text": "Stage 3",
+    "text": "Reserving: no development and no large-loss load",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Months 9 to 18",
+    "text": "+11.1%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Rebuild relativities with exposure, several years and claim attributes; test claims interventions",
+    "text": "+1.9%",
     "options": {
      "bold": false
     }
    },
    {
-    "text": "Data available; independent validation",
+    "text": "+21.4%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Expense: commission 15%, fixed 15, margin 3%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+12.4%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+2.4%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+23.4%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Level (model x 0.88) + Reserving",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+6.6%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-2.6%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+16.9%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Level (model x 0.88) + Expense",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+7.5%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-2.5%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+18.5%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Reserving + Expense",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-6.0%",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "-14.3%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+3.2%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "All three bundles",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-10.1%",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "-18.3%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-0.9%",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "bundle_note": "Uniform cost level at which the SEG05 point indication reaches zero: 0.72 of modelled and observed cost. Bundles combine non-overlapping assumptions only and carry no probability.",
+ "decomp_table": [
+  [
+   {
+    "text": "Targeted action on SEG05 (synthetic)",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Before",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "After",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Retention (SEG05)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "85.0%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "71.5%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Policies retained",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "2,611",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "2,196 (415 fewer, -16%)",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Premium",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "576,032",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "549,958",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Claims",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "427,087",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "371,380",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Margin (still loss-making)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-94,904",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-52,265",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Gain: higher premium on retained policies",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+45,789 (107%)",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Gain: fewer loss-making policies (volume)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+8,974 (21%)",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Gain: adverse selection assumption",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-12,125 (-28%)",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Total change in margin",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+42,639",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "valid_table": [
+  [
+   {
+    "text": "Honest-split test (S24)",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Result",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Reading",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Validation cost slope (1.0 = calibrated)",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "mean 1.49, range 1.07 to 1.95, above 1 in every split",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Risk spread is compressed: calibration bias is not excluded",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Validation A/E by predicted-cost band",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "bottom three deciles 0.83, top three 1.15",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Low cost over-predicted, high cost under-predicted",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "P1: adopt slope adjustment in base case",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "adopted in 88% of splits; improves deviance in 69% (needs 70%)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Fails as written: a sensitivity only",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "P2: SEG05 supported",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "recovered 16 of 16 splits; validation observed gap median +35%, P10 +10%, minimum +2%",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Passes: stability, not adequacy",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Independence",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "Splits come from one year and overlap",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Not future-year evidence",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "fv_plan_table": [
+  [
+   {
+    "text": "Review",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Owner",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Evidence required",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Decision gate",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Surplus segments (SEG01, SEG03, SEG04): premium adequacy",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Pricing with Reserving",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Stage 1 decision gate: Pricing Committee",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Surplus segments: customer value",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Compliance (accountable), Product",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Stage 1 decision gate: Pricing Committee with Compliance",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Surplus segments: distribution",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Distribution",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Stage 1 decision gate: Head of Underwriting",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Priority segment: customer outcome of the proposed increase",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Compliance (accountable), Pricing",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Fair-value assessment of the increase, vulnerable-customer and affordability review, renewal-price-versus-new-business-price check, communication wording",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Before any pilot is released: Compliance",
     "options": {
      "bold": false
     }
@@ -1251,7 +2001,7 @@
     }
    },
    {
-    "text": "Act: phased increase",
+    "text": "Priority candidate: validate, then pilot",
     "options": {
      "bold": false
     }
@@ -1850,7 +2600,7 @@
   ],
   [
    {
-    "text": "SEG01",
+    "text": "SEG01 Bonus-malus 51+ drivers, mid and higher-priced vehicles below top power",
     "options": {
      "bold": false
     }
@@ -1894,7 +2644,7 @@
   ],
   [
    {
-    "text": "SEG04",
+    "text": "SEG04 Cheaper vehicles, bonus-malus 70 or worse",
     "options": {
      "bold": false
     }
@@ -1938,7 +2688,7 @@
   ],
   [
    {
-    "text": "SEG11",
+    "text": "SEG11 ",
     "options": {
      "bold": false
     }
@@ -1982,7 +2732,7 @@
   ],
   [
    {
-    "text": "SEG03",
+    "text": "SEG03 Cheapest vehicles, bonus-malus 70 or worse",
     "options": {
      "bold": false
     }
@@ -2026,7 +2776,7 @@
   ],
   [
    {
-    "text": "SEG02",
+    "text": "SEG02 ",
     "options": {
      "bold": false
     }
@@ -2626,7 +3376,21 @@
     }
    },
    {
-    "text": "No stakeholder has reviewed or approved anything.",
+    "text": "No stakeholder has reviewed or approved anything. No pilot has been run.",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Authorship",
+    "options": {
+     "bold": true
+    }
+   },
+   {
+    "text": "AI-assisted analytical work directed through iterative business and technical review. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks.",
     "options": {
      "bold": false
     }
@@ -2634,14 +3398,14 @@
   ]
  ],
  "notes": [
-  "Main message: Reprice one segment first: SEG05, up to +15% this cycle. Hold everything else. The book is not shown to be deteriorating.\n\nSpoken explanation: The modelled combined ratio with no action is 92.9%, so this is targeted rate-adequacy remediation, not a rescue. One segment of 3,072 policies is indicated at +32% (interval +20% to +45%). A +15% step adds about +43k of margin in the base case and stays positive when retention is 10 points worse (+38k).\n\nBusiness interpretation: A small, evidence-backed first step that protects profit and keeps the customer increase within a fairness guardrail. The rest of the indicated correction is a later decision.\n\nTransition: First, why this is a remediation question when the book is profitable.\n\nLikely panel challenge: If the book is profitable, why act?\n\nAccurate response: Because profit is the average. Segments range -40% to +100%. The average hides cross-subsidy that a competitor can exploit. The action is narrow and conditional on synthetic loadings.",
+  "Main message: Best-bonus drivers in cheaper vehicles (SEG05) is the priority candidate for further validation and a controlled pilot design. The +15% step is a proposed first-step ceiling, not an approved rate.\n\nSpoken explanation: The modelled combined ratio with no action is 92.9%, so this is rate-adequacy remediation, not a rescue. SEG05 (bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes)) has 3,072 policies and is indicated at +32% (interval +20% to +45%). In the scenario a +15% step adds about +43k of margin, but it assumes retention falls from 85% to 71.5%, about 415 fewer policies (-16%). Those are synthetic assumptions, not customer evidence. The segment was found consistently in repeated splits, but the splits come from one year and the gap can disappear if several assumptions turn adverse.\n\nBusiness interpretation: A decision to validate and design a pilot is a small commitment. A rate change is a larger one and needs earned exposure, ultimate claims, commercial and fair-value approval first.\n\nTransition: First, why this is a remediation question when the book is profitable.\n\nLikely panel challenge: If the book is profitable, why act, and why not just raise the rate now?\n\nAccurate response: Profit is the average. Segments range -40% to +100%. The average hides cross-subsidy. Raising the rate now would rest on paid-to-date claims, synthetic loadings and an assumed retention response. The next step is validation and a pilot that measures the response.",
   "Main message: The problem is uneven pricing, not a failing book.\n\nSpoken explanation: No-action modelled margin is 7.1%; the average indication is -5.6%. Segment indications run -40% to +100%.\n\nBusiness interpretation: Scope: French motor 2003 cohort, policy-level, paid basis. It is a worked method on public data. Nothing here is an Allianz fact.\n\nTransition: Next, how far the data can be trusted.\n\nLikely panel challenge: Why a French motor study for a travel role?\n\nAccurate response: Because the questions transfer: rate adequacy on a paid basis, segment credibility, fair value and distributor economics. Slide 9 shows the translation. The motor numbers do not transfer.",
-  "Main message: Data are reliable enough for a 2003 analysis, and the gaps are named.\n\nSpoken explanation: Claims reconcile exactly across files. 32,111 policy-years in the validated 2003 cohort. 15 exceptions are logged with a treatment. 2004 is exploratory only.\n\nBusiness interpretation: Claims occurrence dates exist. Policy exposure dates, earned premium, reserves and claim development dates do not. Everything is paid to date.\n\nTransition: With that, what is the claims cost made of?\n\nLikely panel challenge: How do you validate claims cost without ultimate data?\n\nAccurate response: I do not claim ultimate. I use paid-to-date with assumed development factors, flagged as synthetic, and show sensitivity. The first request to Reserving would be development triangles.",
+  "Main message: Data are reliable enough for a 2003 analysis, and the gaps are named.\n\nSpoken explanation: Claims reconcile exactly across files. 32,111 policy-years in the validated 2003 cohort. 15 exceptions are logged with a treatment. 2004 is exploratory only.\n\nBusiness interpretation: Claims occurrence dates exist. Policy exposure dates, earned premium, reserves and claim development dates do not. Everything is paid to date. These gaps are approval blockers for a rate change.\n\nTransition: With that, what is the claims cost made of?\n\nLikely panel challenge: How do you validate claims cost without ultimate data?\n\nAccurate response: I do not claim ultimate. I use paid-to-date with assumed development factors, flagged as synthetic, and show sensitivity. The first request to Reserving would be development triangles.",
   "Main message: Cost is concentrated in TPL and a few large claims.\n\nSpoken explanation: TPL is 69% of payments. The largest 1% of claims are 31% of payments. 10% of payments sit above the 30,000 cap and are loaded back for TPL.\n\nBusiness interpretation: Frequency, not severity, drives most differences between groups. Causes of large losses cannot be tested with this data.\n\nTransition: Next, how premium compares with cost.\n\nLikely panel challenge: Is the 2004 rise a deterioration?\n\nAccurate response: Not established. 2004 own-damage claims are inconsistent with cover held, so it is a diagnostic only.",
-  "Main message: Premium rises much faster than cost, so pricing is uneven. The 0.88 test A/E is sampling noise, not bias.\n\nSpoken explanation: Premium rises 9x from lowest to highest decile; model cost rises 2.3x. The held-out A/E was 0.88. Across 24 repeated splits it averages 0.99 (sd 0.09); the original split sits at the 17% percentile. A train-only level factor is 1.00, so under rule R1 no recalibration was applied.\n\nBusiness interpretation: The model is used for ranking segments, not for pricing individuals. Level uncertainty is carried as a sensitivity (model x 0.88).\n\nTransition: That leaves where to act.\n\nLikely panel challenge: How confident are you in the GLM?\n\nAccurate response: Moderately. It explains 2.5% of deviance, so it ranks segments but separates individuals weakly. The headline 0.88 gap is split variability. SEG05 stays positive at +14% to +38% even if cost is 12% lower.",
-  "Main message: One increase and three decreases pass the reliability screen. SEG05 is the priority.\n\nSpoken explanation: SEG05 is indicated +32% (interval +20% to +45%); 0.96 out-of-sample A/E relative to portfolio. Three surplus segments (13,006 policies) are credible but lose their surplus at +35% claims, so they are held. SEG06, SEG09 and SEG12 look large but are model-inflated and need review.\n\nBusiness interpretation: Decreases are a fair-value review, not an instruction to cut. Required: claims, pricing and distribution sign-off.\n\nTransition: Next, the options and why +15%.\n\nLikely panel challenge: Why 15% and not 32%?\n\nAccurate response: Because +15% is a management guardrail on a single-cycle increase, and retention is not measured. The ladder shows margin still rising above +15%, so the remaining 123k deficiency is a decision for the next cycle once renewal evidence exists.",
-  "Main message: Targeted is the recommended first step. Blended has the higher point estimate but fails the evidence test. Full loses.\n\nSpoken explanation: Targeted +43k; Blended +125k; Full -267k. Full loses because rate cuts in surplus segments cost -589k while increases earn +323k. Blended only has 39% of its price change in reliable segments; the 50% threshold is management judgement and Blended wins only if the threshold is set below about 39%.\n\nBusiness interpretation: Choosing Targeted is a risk-appetite choice, not a modelling result. I show the threshold so the panel can disagree.\n\nTransition: Then how it is run and monitored.\n\nLikely panel challenge: Why not Blended?\n\nAccurate response: It might be right once more segments meet the evidence test. The threshold is judgement, tested from 25% to 100%. Blended is held as a staged option.",
-  "Main message: Staged execution with triggers; no stage proceeds without evidence.\n\nSpoken explanation: Stage gates on A/E, renewal rate, fair-value exceptions and data readiness. Renewal rate 10 points below plan pauses the next stage.\n\nBusiness interpretation: Roles are simulated. No stakeholder has approved anything. Reserving, Claims and Distribution inputs are needed before any decision.\n\nTransition: Finally, the UK travel application.\n\nLikely panel challenge: What if retention is worse than assumed?\n\nAccurate response: The workbook has a what-if lever. At 10 points worse the +15% step is still +38k. Stop rules apply if renewal falls more than 10 points below plan.",
-  "Main message: The method transfers to a UK travel distribution partner whose results are deteriorating. The numbers do not.\n\nSpoken explanation: Hypothetical: a travel partner portfolio deteriorates. Test medical costs, cancellation claims, rate adequacy by benefit and destination, and partner remuneration under the FCA distributor value assessment. Ask Pricing for the earned premium and tariffs that are needed here, Claims for reporting delays and large medical files, Reserving for development, Distribution for contracts.\n\nBusiness interpretation: Action stays a staged, evidence-gated rate and terms review. Final recommendation: +15% on SEG05 this cycle, hold the rest, and fix the data gaps first.\n\nTransition: Questions.\n\nLikely panel challenge: What do you need from Reserving, Claims and Distribution?\n\nAccurate response: Reserving: development and ultimate. Claims: dates, large-loss and medical cost drivers. Distribution: contracts and remuneration, volumes and renewal experience. Without them, results stay conditional."
+  "Main message: Premium rises much faster than cost, so pricing is uneven. The model ranks segments; it is not a precise price.\n\nSpoken explanation: Premium rises 9x from lowest to highest decile; model cost rises 2.3x. The model explains 2.5% of deviance, so it separates individuals weakly. On untouched validation data its risk spread is compressed: low predicted costs are over-predicted and high ones under-predicted (slope 1.49 on average). The original held-out A/E of 0.88 and the repeated-split average of 0.99 are in appendix A3. Calibration bias has not been excluded.\n\nBusiness interpretation: The model is used to rank segments. Level and slope uncertainty are carried as sensitivities, and the SEG05 indication barely moves with a slope adjustment because its predicted cost is near the portfolio mean.\n\nTransition: That leaves where to act.\n\nLikely panel challenge: How confident are you in the GLM?\n\nAccurate response: Moderately. It ranks segments but separates individuals weakly, and the slope diagnostic shows compression. The repeated splits show the 0.88 was partly a split effect, but they reuse the same data, so they do not prove the absence of bias. SEG05 stays positive at +14% to +38% if cost is 12% lower.",
+  "Main message: Best-bonus drivers in cheaper vehicles is the priority candidate. Consistent recovery supports prioritisation, not unconditional repricing.\n\nSpoken explanation: One increase and three decreases pass the reliability screen. SEG05 (bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes)) is indicated +32% (interval +20% to +45%). The tree found it in 16 of 16 development/validation splits with models fitted on the development part only. On untouched validation policyholders the observed gap has a median of +35% (10th percentile +10%, minimum +2%). That is stability. Adequacy is a separate question: the splits come from one year and overlap, and the gap depends on assumptions. Three surplus segments (13,006 policies) are credible on the model but need a separate fair-value review. SEG06, SEG09 and SEG12 are model-inflated and need review.\n\nBusiness interpretation: Prioritisation is a ranking decision. It does not approve a price change.\n\nTransition: Next, the options and what each costs in retention.\n\nLikely panel challenge: Could SEG05 be a selection artefact?\n\nAccurate response: I tested that. Models and tree were refitted on 70% of policyholders and evaluated on the other 30%, 16 times. SEG05 was recovered every time. That addresses selection within one year. It does not address a different year.",
+  "Main message: Targeted is the recommended first step to pilot. Blended has the higher point estimate but fails the evidence test. Full loses.\n\nSpoken explanation: Targeted +43k; Blended +125k; Full -267k. The Targeted gain is +45.8k from higher premium on retained policies, +9.0k from fewer loss-making policies and -12.1k from adverse selection. It assumes retention falls from 85% to 71.5% (about 415 fewer policies, -16%), and SEG05 still loses money afterwards (-94.9k to -52.3k). All of these are synthetic. Full loses because rate cuts in surplus segments cost -589k while increases earn +323k. Blended has 39% of its price change in reliable segments; the 50% threshold is judgement and Blended wins only below about 39%.\n\nBusiness interpretation: Choosing Targeted is a risk-appetite choice, not a modelling result. Combined adverse assumptions can remove the SEG05 gap: reserving plus expense changes give -6% and all three bundles -10% (appendix A5).\n\nTransition: Then how it would be run.\n\nLikely panel challenge: Why not Blended?\n\nAccurate response: It might be right once more segments meet the evidence test. The threshold is judgement, tested from 25% to 100%. Blended is held as a staged option.",
+  "Main message: A four-step roadmap with stop and escalation triggers. Nothing proceeds without evidence. No pilot has been run.\n\nSpoken explanation: Validate data and assumptions; obtain commercial and fair-value approvals; design a controlled pilot; monitor and decide whether to expand. The timings are proposals. Do not proceed if earned exposure and ultimate claims put the gap below the first step. Pause if renewal falls 10 points below plan or A/E stays above 1.15. Stop on any fair-value or prohibited-factor exception.\n\nBusiness interpretation: Roles are simulated. No stakeholder has approved anything. Reserving, Claims, Finance and Distribution inputs are needed before any decision.\n\nTransition: Finally, the UK travel application.\n\nLikely panel challenge: What if retention is worse than assumed?\n\nAccurate response: At 10 points worse the +15% step is still +38k in the scenario, but that is an assumption. The pilot exists to measure the response. Stop rules apply if renewal falls more than 10 points below plan.",
+  "Main message: The method transfers to a UK travel distribution partner whose results are deteriorating. The numbers do not.\n\nSpoken explanation: Hypothetical: a travel partner portfolio deteriorates. Test medical costs, cancellation claims, rate adequacy by benefit and destination, and partner remuneration under the FCA distributor value assessment. Ask Pricing for the earned premium and tariffs that are needed here, Claims for reporting delays and large medical files, Reserving for development, Distribution for contracts.\n\nBusiness interpretation: Final recommendation: treat SEG05 as the priority candidate for validation and controlled pilot design (first step at most 15%), hold the rest, review the surplus segments for fair value, and close the data gaps first.\n\nTransition: Questions.\n\nLikely panel challenge: What do you need from Reserving, Claims and Distribution?\n\nAccurate response: Reserving: development and ultimate. Claims: dates, large-loss and medical cost drivers. Distribution: contracts and remuneration, volumes and renewal experience. Without them, results stay conditional."
  ]
 }

@@ -37,7 +37,7 @@ The Portfolio Remediation Specialist owns the programme, not the model. The role
 | D07 | Gate G2 conditional pass: models rank segments, they are not individual-risk prices | S09 | About 2.5% deviance explained; severity not differentiable | Proposed | none (simulated case study) |
 | D08 | Twelve premium-weighted tree segments as decision units | S11 | Exhaustive and mutually exclusive; each at least 1,200 policies | Proposed | none (simulated case study) |
 | D09 | Gate G3 conditional pass: proceed to targeted design; no unconditional rate reductions | S12 | Reductions disappear under +10% claims; only some increases are reliable | Proposed | none (simulated case study) |
-| D10 | Recommend Targeted repricing first (SEG05, capped at 15%) | S15 | Meets fairness, probability, severe-loss and evidence tests; Blended fails evidence test | Proposed, approval pending | none (simulated case study) |
+| D10 | Treat SEG05 as the priority candidate for further validation and controlled pilot design under the Targeted repricing strategy (first step at most 15%; not approved, not implementation-ready) | S15, S24 | Meets fairness, probability, severe-loss and evidence tests and is recovered consistently across repeated development and validation splits; the indication is sensitive to claims, expense and retention assumptions; Blended fails evidence test | Proposed, approval pending | none (simulated case study) |
 | D11 | Blended elements held as a staged option behind explicit triggers | S15 | Higher point estimate but only 39% of its price change sits in reliable segments | Proposed | none (simulated case study) |
 | D12 | No claims saving counted in any base case | S13 | Data has no claim cause, litigation or supplier fields | Proposed | none (simulated case study) |
 | D13 | Channel commission lever is hypothetical and shown separately | S13, S14 | Channel codes are not contract evidence | Proposed | none (simulated case study) |
@@ -69,8 +69,8 @@ The Portfolio Remediation Specialist owns the programme, not the model. The role
 | W2 | Technical modelling and validation | Actuarial / Portfolio Monitoring | Complete (case study); independent validation not done | S09 gate G2 | Independent model review needed |
 | W3 | Rate adequacy and prioritisation | Pricing | Complete (case study) | S11, S12, gate G3 | Real loadings and development factors |
 | W4 | Strategy and scenarios | Portfolio Remediation Specialist | Complete (case study); recommendation not approved | S14, S15, gate G4 | Finance review of assumptions |
-| W5 | Fair value and customer outcome | Compliance | Not started | Strategy approval | Fair value assessment and ENBP check |
-| W6 | Tariff implementation | Pricing | Not started | Fair value sign-off | Rating engine change |
+| W5 | Fair value and customer outcome: priority-segment change, and the three surplus segments assessed separately | Compliance | Not started | Stage 0 evidence pack | Fair value assessment, value metrics and ENBP check |
+| W6 | Controlled pilot design and, only if approved, tariff change | Pricing | Not started | Fair value sign-off | Pilot design and rating engine change |
 | W7 | Claims-cost investigation | Claims | Not started | Claim file attributes | Data feed for claim cause, injury, litigation, dates |
 | W8 | Monitoring and reporting | BI/Data | Prototype built (static dashboard) | Data feeds | Policy-year exposure, reserves, post-change data |
 
@@ -78,10 +78,10 @@ The Portfolio Remediation Specialist owns the programme, not the model. The role
 
 | stage | timing | activities | gate_to_enter | accountable |
 |---|---|---|---|---|
-| Stage 0 | Weeks 0 to 4 | Confirm sponsor and owners; replace synthetic assumptions with real values; request missing data; fair value assessment | Sponsor approval to proceed | Head of Underwriting |
-| Stage 1 | Weeks 4 to 16 | Release phased increase in SEG05 (at most 15% at renewal); weekly implementation tracking | Fair value and Pricing Committee sign-off | Head of Pricing |
-| Stage 2 | Weeks 16 to 40 | Read first renewals: retention, A/E, complaints. Release Blended elements only where triggers are met | Stage 1 readout; credibility Z >= 0.5 in phase segments | Portfolio Remediation Specialist |
-| Stage 3 | Months 9 to 18 | Rebuild relativities with exposure, several years and claim attributes; test claims interventions | Data available; independent validation | Pricing Actuary |
+| Stage 0: Validate data and assumptions | Proposed weeks 0 to 8 | Request earned exposure, ultimate claims and development; replace synthetic assumptions; independent model review including the slope compression; re-test the segment on a second period if one is available | Sponsor agrees to start validation | Head of Underwriting |
+| Stage 1: Commercial and fair-value approvals | Proposed weeks 8 to 16 | Finance review of retention and adverse-selection assumptions; fair-value review of any change in SEG05 and, separately, of the three surplus segments; Pricing Committee decision on pilot design | Stage 0 evidence pack complete and SEG05 indication still above the first step | Head of Pricing |
+| Stage 2: Design a controlled pilot | Proposed weeks 16 to 24 | Define test and control cells within SEG05, the first rate step (at most 15%; a lower first step is an option), duration, sample size, stop rules and customer communication | Stage 1 approvals recorded | Portfolio Remediation Specialist |
+| Stage 3: Monitor and decide on expansion | From the first pilot renewal cycle, only after approval | Read retention, A/E and complaints against the triggers; decide expand, adjust or stop; consider Blended elements only where triggers and evidence are met | Pilot readout; credibility Z >= 0.5 in any segment considered; independent validation | Pricing Actuary |
 
 ## Approval workflow
 
@@ -102,7 +102,19 @@ The Portfolio Remediation Specialist owns the programme, not the model. The role
 | Amber | Segment A/E on cost 1.10 to 1.15, or renewal rate 5 points below plan | Programme owner reviews within 2 weeks | Portfolio Remediation Specialist |
 | Red | A/E above 1.15 for two quarters, renewal rate 10 points below plan, or realised change below 75% of plan | Pause next stage; Pricing Committee within 1 week | Head of Underwriting |
 | Red | Any fair value, ENBP or prohibited-factor exception | Stop release; Compliance owns | Compliance |
+| Gate | Earned exposure and ultimate claims put the segment indication below the first step (+10%) or below zero, or independent review rejects the model slope | Do not proceed to pilot design; revisit the segment choice | Pricing Committee |
 | Data | Credibility below threshold (fewer than 270 claims, about Z=0.5) in a segment being judged | Report as insufficient evidence; do not act on the point estimate | Actuarial / Portfolio Monitoring |
+
+## Fair-value review plan
+
+A claims stress alone does not show that customers receive fair value. Premium adequacy and customer value are assessed separately, with named owners, evidence and a decision gate. The outcome is not pre-judged: if the review finds the surplus persists and value is poor, the segment premium is reduced or rebalanced; if not, it is held with the reason recorded.
+
+| review | owner | evidence_required | decision_gate | decision_by |
+|---|---|---|---|---|
+| Surplus segments (SEG01, SEG03, SEG04): premium adequacy | Pricing with Reserving | Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment | Stage 1 decision gate | Pricing Committee |
+| Surplus segments: customer value | Compliance (accountable), Product | Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover | Stage 1 decision gate | Pricing Committee with Compliance |
+| Surplus segments: distribution | Distribution | Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change | Stage 1 decision gate | Head of Underwriting |
+| Priority segment: customer outcome of the proposed increase | Compliance (accountable), Pricing | Fair-value assessment of the increase, vulnerable-customer and affordability review, renewal-price-versus-new-business-price check, communication wording | Before any pilot is released | Compliance |
 
 Credibility rule: limited-fluctuation credibility Z = min(1, sqrt(claims / 1,082)). Z of 0.5 needs about 270 claims. The 1,082 full-credibility standard is a conventional value, not calibrated to this book.
 

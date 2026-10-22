@@ -27,7 +27,7 @@ def seg_run(pol, AS, seg_id, p, case, kind="blended"):
 def run():
     ck = Checks(STEP); AS = assumptions(); cap = AS["fairness"]["max_annual_increase"]
     pol, _ = load_cells(); seg = pd.read_csv(TAB / "s12_segment_priorities.csv"); R = {}
-    act = seg[seg.recommended_action == "Act: phased increase"]
+    act = seg[seg.recommended_action == "Priority candidate: validate, then pilot"]
     SEG = act.segment.iloc[0] if len(act) else None; R["segment"] = SEG
     if SEG is None:
         R["note"] = "No segment passes the act-now test; no ladder."; save_result(STEP, R); ck.finish(); return

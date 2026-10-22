@@ -13,6 +13,10 @@
 | Surplus segments held | Held because surplus flips at +35% claims and is not stable out of sample | S22 and S23 |
 | 'No dates' in the data | Claim occurrence dates exist; exposure and development dates are missing | Wording corrected in data, docs and workbook |
 | Deck of 10 main slides | Nine main slides plus technical appendix | Brief |
+| Recommendation: approve a phased increase of up to 15% in SEG05 | SEG05 is a priority candidate for validation and controlled pilot design; 15% is a proposed first-step ceiling, not approved | Honest split validation (S24): stable within one year, sensitive to combined assumptions, retention assumed to fall from 85% to 71.5% |
+| 0.88 A/E called sampling noise, not bias | Material sampling variability; calibration uncertainty remains; bias not excluded; slope compressed | Repeated splits reuse the same data; validation slope about 1.5 |
+| Surplus segments held because claims stress removes the surplus | Held on model evidence only; separate fair-value review with owners, evidence and decision gate | A claims stress does not show customer value |
+| Authorship: code and decisions reviewed by me | AI-assisted, directed through iterative review; code written by the AI and checked by tests and cross-checks | Accuracy of the statement |
 | Workbook with static results | Live ladder, what-if retention lever, cap flag, checks, static sheets labelled | Brief |
 
-SEG05 remains the recommended first action; its indication is about +32% with a wider, more honest interval.
+SEG05 remains the priority candidate, now for validation and controlled pilot design rather than an immediate rate change.

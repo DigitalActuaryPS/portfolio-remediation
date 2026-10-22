@@ -9,7 +9,7 @@ def run():
     ck = Checks(STEP); R = get_results(); AS = assumptions()
     s6, s7, s8, s10, s11, s12 = R["S06"], R["S07"], R["S08"], R["S10"], R["S11"], R["S12"]
     seg = pd.read_csv(TAB / "s12_segment_priorities.csv")
-    act = seg[seg.recommended_action == "Act: phased increase"]; phase = seg[seg.recommended_action.str.startswith("Phase")]
+    act = seg[seg.recommended_action == "Priority candidate: validate, then pilot"]; phase = seg[seg.recommended_action.str.startswith("Phase")]
     hold = seg[seg.recommended_action.str.startswith("Hold")]; inv = seg[seg.recommended_action.str.startswith("Investigate")]
     fl = pd.read_csv(TAB / "s10_paid_to_premium_by_factor.csv")
     cap = AS["fairness"]["max_annual_increase"]; ch = {r["level"]: r for r in s10["channel"]}

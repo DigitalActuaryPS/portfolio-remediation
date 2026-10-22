@@ -161,6 +161,16 @@ S15,selection ignores point-estimate rank (rule uses P10 among eligible),True,
 S23,no-change row has zero incremental margin,True,
 S23,ladder row at the guardrail equals the Targeted scenario for this segment,True,
 S23,+15% ladder row reconciles to S14 Targeted margin change,True,"42,639 vs 42,639"
+S24,validation stems never entered any fit (asserted inside every repeat),True,"16 repeats, 70/30 by policyholder stem"
+S24,every repeat produced finite validation slope and A/E,True,
+S24,cross-fit slope estimated on out-of-fold predictions only,True,gamma 1.44 (se 0.15)
+S24,gamma = 1 reproduces the published S11 blended indications for every segment,True,
+S24,bundle table base row equals the published SEG05 indication,True,+0.3150
+S24,decomposition reproduces the published targeted margin gain (S23 ladder at +15%),True,"+42,639"
+S24,bridge components sum to the margin change,True,
+S24,volume parts sum to the volume bridge term,True,
+S24,P1 and P2 evaluated exactly as written before the runs,True,"P1 fail, P2 pass"
+S24,"SEG05 recovered (Jaccard >= 0.5) in at least 70% of repeats, honest variant",True,100%
 S16,every RACI row has exactly one Accountable,True,
 S16,every RACI row has at least one Responsible,True,
 S16,all eleven roles present,True,
@@ -170,7 +180,11 @@ S17,dashboard file written and self-contained,True,
 S17,dashboard has four views,True,
 S17,every panel is badged,True,
 S17,dashboard headline numbers match key results,True,
+S17,dashboard discloses retention assumption and pilot framing,True,
 S17,no realised-result claim in remediation view,True,
+S18,six mapping rows,True,
+S18,twelve data requirement rows (as listed in the brief),True,
+S18,every regulatory row has a URL and a verification status,True,
 S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2726, 'total_errors': 0}"
 S19,"workbook reproduces Python engine (premium, claims, commission, fixed, margin, retained) within 0.01",True,max abs diff 0.000000
 S19,workbook bridge residual is zero for scenarios 2 to 4,True,
@@ -184,15 +198,13 @@ S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO'
 S19,static sheets are labelled STATIC,True,
 S20,deck built,True,
 S20,deck passes package validation,True,
-S20,deck has at most 9 main slides,True,"9 main, 20 total"
+S20,deck has at most 9 main slides,True,"9 main, 24 total"
 S20,every main slide has six-part speaker notes,True,
 S20,deck states synthetic assumptions,True,
+S20,deck discloses the retention assumption and the pilot framing,True,"85% to 71.5%, 415 fewer"
 S20,deck headline matches key results,True,
 S20,no em dashes in deck,True,
 S20,no forbidden wording,True,
-S18,six mapping rows,True,
-S18,twelve data requirement rows (as listed in the brief),True,
-S18,every regulatory row has a URL and a verification status,True,
 S21,docs/project_charter.md exists and is non-trivial,True,
 S21,docs/chronology_and_evidence.md exists and is non-trivial,True,
 S21,docs/data_quality_report.md exists and is non-trivial,True,
@@ -218,13 +230,3 @@ S21,no em dashes in main docs,True,
 S21,exec paper names the selected strategy and its gain,True,
 S21,no forbidden wording in docs,True,
 S21,no stale no-dates wording,True,
-S24,validation stems never entered any fit (asserted inside every repeat),True,"16 repeats, 70/30 by policyholder stem"
-S24,every repeat produced finite validation slope and A/E,True,
-S24,cross-fit slope estimated on out-of-fold predictions only,True,gamma 1.44 (se 0.15)
-S24,gamma = 1 reproduces the published S11 blended indications for every segment,True,
-S24,bundle table base row equals the published SEG05 indication,True,+0.3150
-S24,decomposition reproduces the published targeted margin gain (S23 ladder at +15%),True,"+42,639"
-S24,bridge components sum to the margin change,True,
-S24,volume parts sum to the volume bridge term,True,
-S24,P1 and P2 evaluated exactly as written before the runs,True,"P1 fail, P2 pass"
-S24,"SEG05 recovered (Jaccard >= 0.5) in at least 70% of repeats, honest variant",True,100%

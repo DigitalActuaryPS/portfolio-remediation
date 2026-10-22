@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | SEG01 | 5,777 | -0.18 | 0.92 | 0.74 | Hold: no unconditional cut | Surplus disappears under a +10% claims level or a thinner margin; cutting rate would lock in a position that does not survive stress. | 2 |
 | 2 | SEG04 | 3,131 | -0.22 | 0.65 | 0.51 | Hold: no unconditional cut | Surplus disappears under a +10% claims level or a thinner margin; cutting rate would lock in a position that does not survive stress. | 2 |
-| 3 | SEG05 | 3,072 | 0.32 | 0.61 | 0.48 | Act: phased increase | Evidence is sufficient and the sign holds under every sensitivity. | 3 |
+| 3 | SEG05 | 3,072 | 0.32 | 0.61 | 0.48 | Priority candidate: validate, then pilot | Evidence is sufficient and the sign holds under every sensitivity. | 3 |
 | 4 | SEG11 | 1,412 | -0.40 | 0.44 | 0.47 | Monitor | Surplus is outside the interval but the evidence does not meet the reliability screen. | 3 |
 | 5 | SEG03 | 4,098 | -0.12 | 0.69 | 0.47 | Hold: no unconditional cut | Surplus disappears under a +10% claims level or a thinner margin; cutting rate would lock in a position that does not survive stress. | 1 |
 | 6 | SEG12 | 1,309 | 1.00 | 0.32 | 0.44 | Investigate before acting | Model overstates cost here (observed below model); indication rests on a fixed-expense and model effect. | 7 |

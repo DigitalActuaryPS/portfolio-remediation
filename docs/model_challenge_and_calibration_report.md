@@ -29,7 +29,7 @@ The 0.88 recomputes exactly (0.8832), interval 0.78 to 0.99. No calculation erro
 - 24 repeated policyholder-grouped splits: mean A/E 0.99, sd 0.09, 5th to 95th percentile 0.85 to 1.13; 17% of splits are below 0.90. The original split sits at the 17% percentile.
 - Train-only calibration (5-fold) factor 1.000, standard error 0.058. By R1 no recalibration is applied. Calibration slope on the test partition is 1.56 (interval 1.05 to 2.08), which is a diagnostic of risk separation, not a parameter chosen on the test set.
 
-**Reading:** the evidence supports split variability in a heavy-tailed TPL severity, not a systematic level error. It does not prove it. The repeated splits reuse the same data, so they are a robustness check, not independent validation. Independent validation needs another period or portfolio.
+**Reading:** the original holdout shows over-prediction, while repeated splits average close to unity. That suggests material sampling variability in a heavy-tailed TPL severity. Calibration uncertainty remains and is carried in the pricing sensitivities. The repeated splits reuse the same data, so they cannot show that bias is absent. Independent validation needs another period or portfolio. Later honest-split work (`honest_validation_report.md`) found the model's risk spread compressed, so level was not the only calibration issue.
 
 ## 3. Large-loss cap sensitivity
 

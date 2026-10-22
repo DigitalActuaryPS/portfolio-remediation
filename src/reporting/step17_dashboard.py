@@ -64,13 +64,15 @@ def run():
              ("Paid-to-date claims / claims-testable premium (not an ultimate loss ratio)", f"{port['paid_to_premium_claims_basis']:.0%}", "OBSERVED"),
              ("Modelled combined ratio, no action (synthetic loadings)", f"{s14['summary']['1 No action']['combined_ratio']:.0%}", "SCENARIO"),
              ("Portfolio indication (average)", f"{pm['indication_model']:+.1%}", "MODEL"), ("Segment indication range", f"{s11['spread_indication'][0]:+.0%} to {s11['spread_indication'][1]:+.0%}", "MODEL"),
-             (f"Recommended: {sel}, margin vs no action (illustrative, one renewal cycle)", f"{s14['margin_vs_no_action']['3 Targeted repricing']/1000:+.0f}k", "SCENARIO")]
+             (f"Targeted scenario for the SEG05 pilot candidate: margin vs no action (illustrative, one renewal cycle)", f"{s14['margin_vs_no_action']['3 Targeted repricing']/1000:+.0f}k", "SCENARIO"),
+             ("Assumed SEG05 retention under the +15% first-step ceiling (synthetic; about 415 fewer policies)", f"{R['S24']['decomposition']['retention_before']:.0%} to {R['S24']['decomposition']['retention_after']:.1%}", "SCENARIO"),
+             (f"SEG05 recovered in development/validation splits (one year, not future-year evidence)", f"{round(R['S24']['rules']['p2a_recovered_B']*R['S24']['repeats']['n'])} of {R['S24']['repeats']['n']}", "MODEL")]
     DEF = {"OBSERVED": "Observed in the 2003 extract: counts, annual-basis premium, paid claims. No exposure period, no reserves.", "MODEL": "Fitted or estimated from the data. Conditional on the model and the synthetic loadings.", "SCENARIO": "Forecast under synthetic assumptions. Not observed, not a probability of success."}
     tl = "".join(f'<div class="tile" title="{html.escape(DEF[b])}"><div class="tv">{v}</div><div class="tl">{l}</div><span class="badge sm" style="background:{BADGE[b]}">{b}</span></div>' for l, v, b in tiles)
     ex.append(f'<div class="tiles">{tl}</div>')
     o = seg.sort_values("ind_blended"); fig = go.Figure(go.Bar(y=[f"{s} ({v*100:+.0f}%)" for s, v in zip(o.segment, o.ind_blended)], x=o.ind_blended * 100, orientation="h", marker_color=[PAL[0] if r else NEUT for r in o.reliable_decision],
         error_x=dict(type="data", symmetric=False, array=(o.ci_high_90 - o.ind_blended) * 100, arrayminus=(o.ind_blended - o.ci_low_90) * 100, color=INK2), hovertemplate="%{y}: %{x:.1f}%<extra></extra>"))
-    lay(fig, 380, False, xt="Indicated premium change, % (90% interval). Blue = reliable, grey = not", margin=dict(l=110, r=30, t=10, b=50)); ex.append(panel("Remediation opportunities: indicated change by segment", "MODEL", fig, note="Conditional on synthetic loadings (commission 20%, variable expense 10%, margin 5%, fixed expense 25 per policy)."))
+    lay(fig, 380, False, xt="Indicated premium change, % (90% interval). Blue = reliable, grey = not", margin=dict(l=110, r=30, t=10, b=50)); ex.append(panel("Remediation opportunities: indicated change by segment", "MODEL", fig, note=f"Conditional on synthetic loadings (commission 20%, variable expense 10%, margin 5%, fixed expense 25 per policy). SEG05 = {SEG05_LABEL.lower()}: {SEG05_DEF}. A priority candidate for validation and pilot design, not an approved rate change."))
     r5 = risk.head(6).iloc[::-1]; fig = go.Figure(go.Bar(y=[f"{a}: {b[:62]}" for a, b in zip(r5.id, r5.risk)], x=r5.score, orientation="h", marker_color=[BAD if s >= 15 else WARN if s >= 8 else NEUT for s in r5.score], text=r5.score, textposition="outside", cliponaxis=False))
     fig.update_xaxes(range=[0, 24]); lay(fig, 330, False, xt="Risk score (likelihood x impact, 1 to 25)", margin=dict(l=420, r=30, t=10, b=50)); ex.append(panel("Major risks", "PROPOSED", fig, note="Risk scores are judgement from the case study, not measured."))
     st = ["1 No action", "2 Full technical repricing", "3 Targeted repricing", "4 Blended remediation"]
@@ -99,6 +101,10 @@ def run():
     fig.add_trace(go.Scatter(x=dec.decile, y=dec.avg_capped_paid, name="Actual capped paid", mode="lines+markers", line=dict(color=PAL[2], width=2)))
     lay(fig, 340, True, xt="Premium decile", yt="Per policy"); te.append(panel("Tariff test: premium versus cost by premium decile", "OBSERVED", fig, note="Model-free comparison. The tariff rises more steeply than cost does."))
     sg = seg.sort_values("rank")[["segment", "rule", "policies", "avg_premium", "avg_required", "ind_blended", "ci_low_90", "ci_high_90", "Z", "recommended_action"]]
+    rp = R["S24"]["repeats"]; e24 = R["S24"]["rules"]
+    hv = pd.DataFrame([("Validation cost slope (1.0 = calibrated)", f"mean {rp['slope_V_mean']:.2f}, range {rp['slope_V_min']:.2f} to {rp['slope_V_max']:.2f}"), ("Validation A/E, bottom three / top three predicted-cost deciles", f"{rp['ae_bottom3']:.2f} / {rp['ae_top3']:.2f}"),
+                       ("Slope adjustment as a base-case change (P1)", f"fails: improves {e24['p1_improve_share_all']:.0%} of splits, needs 70%"), ("SEG05 recovered; validation observed gap (P2)", f"{round(e24['p2a_recovered_B']*rp['n'])} of {rp['n']}; median {e24['p2b_median_B']:+.0%}, 10th percentile {e24['p2b_p10_B']:+.0%}")], columns=["Honest-split test (S24)", "Result"])
+    te.append(panel("Calibration slope and SEG05 stability on untouched validation policyholders", "MODEL", None, body=table_html(hv), wide=True, note="Models and tree fitted on 70% of policyholders, evaluated on the other 30%, repeated. One year, overlapping splits: stability, not future-year evidence. Calibration bias is not excluded."))
     te.append(panel("Technical rate adequacy by segment (conditional on synthetic loadings)", "MODEL", None, body=table_html(sg, {"ind_blended": lambda v: f"{v:+.1%}", "ci_low_90": lambda v: f"{v:+.1%}", "ci_high_90": lambda v: f"{v:+.1%}", "policies": lambda v: f"{int(v):,}", "avg_premium": lambda v: f"{v:,.0f}", "avg_required": lambda v: f"{v:,.0f}", "Z": lambda v: f"{v:.2f}"}), wide=True))
 
     # ================= COMMERCIAL =================
@@ -129,15 +135,23 @@ def run():
     mcs = mcs[["strategy", "mean", "p05", "p10", "p50", "p90", "prob_positive"]].rename(columns={"p05": "P5 (adverse)", "p10": "P10", "p50": "Median", "p90": "P90", "mean": "Mean", "prob_positive": "Share of draws above zero"})
     fmm = {c: (lambda v: f"{v/1000:+,.1f}k") for c in ["Mean", "P5 (adverse)", "P10", "Median", "P90"]}; fmm["Share of draws above zero"] = lambda v: f"{v:.0%}"
     co.append(panel("Base, adverse and P10 margin change by strategy (conditional)", "SCENARIO", None, body=table_html(mcs, fmm), note="Share of draws above zero is conditional on the assumptions, not a probability of success."))
+    S24 = R["S24"]; dcm = S24["decomposition"]; brg = dcm["bridge"]
+    gd = pd.DataFrame([("Retention", f"{dcm['retention_before']:.1%}", f"{dcm['retention_after']:.1%}"), ("Policies retained", f"{dcm['retained_before']:,.0f}", f"{dcm['retained_after']:,.0f} ({dcm['policies_lost']:,.0f} fewer)"), ("Margin (still loss-making)", f"{dcm['margin_before']:,.0f}", f"{dcm['margin_after']:,.0f}"),
+                       ("Gain from higher premium on retained policies", "", f"{brg['price']:+,.0f}"), ("Gain from fewer loss-making policies", "", f"{brg['volume']:+,.0f}"), ("Adverse selection assumption", "", f"{brg['adverse_selection']:+,.0f}"), ("Total change in margin", "", f"{dcm['delta_margin']:+,.0f}")], columns=["Targeted action on SEG05", "Before", "After"])
+    co.append(panel("What drives the Targeted gain, and the retention it assumes", "SCENARIO", None, body=table_html(gd), note="Synthetic assumptions, not empirical evidence about customer behaviour. The volume gain exists only because SEG05 is modelled as loss-making.", wide=True))
+    bt24 = T("s24_seg05_compound_downside"); bb = bt24.iloc[::-1]
+    fig = go.Figure(go.Bar(y=bb.scenario, x=bb.seg05 * 100, orientation="h", marker_color=[PAL[1] if v < 0 else PAL[0] for v in bb.seg05], error_x=dict(type="data", symmetric=False, array=(bb.boot_p95 - bb.seg05) * 100, arrayminus=(bb.seg05 - bb.boot_p5) * 100, color=INK2), hovertemplate="%{y}: %{x:.1f}%<extra></extra>"))
+    lay(fig, 380, False, xt="SEG05 blended indication, % (bars: bootstrap 5th to 95th percentile)", margin=dict(l=330, r=30, t=10, b=50)); co.append(panel("SEG05 under combined adverse assumptions", "MODEL", fig, wide=True, note="Plausible combined changes to reserving, expense and level assumptions can remove the deficiency. A stress, not a forecast; no probability attached."))
     ld = T("s23_rate_action_ladder")
     fig = go.Figure(); fig.add_trace(go.Bar(x=ld.rate_action, y=ld.incremental_margin / 1000, name="Base", marker_color=PAL[0]))
     for c_, col in [("incremental_margin__Retention 10 points worse", PAL[1]), ("incremental_margin__Severe adverse", NEUT)]:
         fig.add_trace(go.Bar(x=ld.rate_action, y=ld[c_] / 1000, name=c_.split("__")[1], marker_color=col))
-    fig.update_layout(barmode="group"); lay(fig, 340, True, yt="Incremental margin vs no change (thousand)"); co.append(panel("Rate-action ladder for the priority segment (SEG05)", "SCENARIO", fig, wide=True, note="Margin improves at every step because the segment is modelled as loss-making; retention loss is the offsetting cost. A stress, not a forecast. Full detail in the workbook Ladder sheet."))
+    fig.update_layout(barmode="group"); lay(fig, 340, True, yt="Incremental margin vs no change (thousand)"); co.append(panel("Rate-action ladder for SEG05: synthetic scenarios; +15% is a proposed first-step ceiling, not an approved rate", "SCENARIO", fig, wide=True, note="Margin improves at every step because the segment is modelled as loss-making; retention loss is the offsetting cost. A stress, not a forecast. Full detail in the workbook Ladder sheet."))
 
     # ================= REMEDIATION =================
     re_ = []
     re_.append(panel("Actions, owners and monitoring KPIs", "PROPOSED", None, body=table_html(iv[["action", "owner", "required_approval", "implementation_dependency", "monitoring_kpi"]]), wide=True))
+    re_.append(panel("Fair-value review plan: owners, evidence, decision gate", "PROPOSED", None, body=table_html(T("s16_fair_value_review_plan")), wide=True, note="Premium adequacy and customer value are assessed separately for the three credible surplus segments and for the SEG05 change. Proposed owners; nobody has been engaged."))
     re_.append(panel("Workstream progress", "PROPOSED", None, body=table_html(ws), wide=True, note="Status reflects what the case study has done. No remediation has been implemented and no stakeholder has approved anything."))
     re_.append(panel("Dependencies and exceptions", "PROPOSED", None, body=table_html(dep)))
     exc = T("s03_exception_register")[["exception_id", "issue", "records_affected", "treatment"]]
@@ -177,6 +191,7 @@ main{{max-width:1280px;margin:auto;padding:16px}}.view{{display:none}}.view.on{{
     ck.add("dashboard has four views", page.count('class="view') == 4)
     ck.add("every panel is badged", page.count('<section class="card') == page.count('class="badge"'))
     ck.add("dashboard headline numbers match key results", f"{pm['indication_model']:+.1%}" in page and f"{s14['margin_vs_no_action']['3 Targeted repricing']/1000:+.0f}k" in page)
+    ck.add("dashboard discloses retention assumption and pilot framing", "71.5%" in page and "pilot" in page.lower())
     ck.add("no realised-result claim in remediation view", "No post-implementation data exist" in page)
     save_result(STEP, dict(file="dashboard/portfolio_monitor.html", size_mb=round(size / 1e6, 2), views=[v for v, _ in views], kpis=len(kpi)))
     log_evidence("S17", "Define how the portfolio would be monitored and how decisions would be escalated.", "Static Plotly HTML report with Executive, Technical, Commercial and Remediation views; every panel badged observed, model, scenario or proposed; KPI thresholds and credibility rules.",

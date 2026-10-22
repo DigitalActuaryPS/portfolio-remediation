@@ -39,11 +39,14 @@ def build(path):
              "UNITS: currency units of the source data (unspecified). Premium is the claims-testable annual premium, not earned premium. Claims are paid-to-date capped at 30,000 plus large-loss load and development, not ultimate.",
              "CELL DATA: 'Cells' columns A to F (segment, channel, policies, premium, expected claims, large-loss part) come from the Python pipeline (S11 blended claims). They are hardcoded inputs from that step and are not re-estimated here.",
              "RECONCILIATION: 'Summary' shows the formula result next to the Python engine result and their difference. A difference other than zero means the workbook and engine disagree.",
-             "STATIC SHEETS (grey tabs): 'Segments', 'Sensitivities', 'Simulation', 'Ladder_Stress' are Python outputs pasted as values. They do NOT change when you edit assumptions here. To refresh them: edit config/assumptions.yaml and run `make phaseC phaseD phaseF` (or `make all`). Items that need a refit (claims development, model specification, credibility) can only change that way.",
+             "STATIC SHEETS (grey tabs): 'Segments', 'Sensitivities', 'Simulation', 'Ladder_Stress', 'Phase_A_Validation', 'Fair_Value_Plan' are Python outputs pasted as values. They do NOT change when you edit assumptions here. To refresh them: edit config/assumptions.yaml and run `make phaseC phaseD phaseF` (or `make all`). Items that need a refit (claims development, model specification, credibility) can only change that way.",
              "DATA TYPES: OBSERVED = policy counts, annual premium, paid claims. MODELLED = expected claims (GLM and credibility blend). SYNTHETIC = every rate, expense, retention, elasticity, adverse-selection and realisation value. HYPOTHETICAL = channel commission terms. Nothing here is a measured elasticity, an earned premium or an ultimate loss ratio.",
              "CONTROLS: the 'Checks' sheet flags cap breaches, impossible assumption values, reconciliation breaks and bridge residuals. Summary row 2 shows the overall status.",
              "NOT INCLUDED: new business, growth, multi-year phasing, reserves, tax, investment income, reinsurance.",
-             "HYPOTHETICAL: channel B commission target and success weight are placeholders, not contract terms."]
+             "HYPOTHETICAL: channel B commission target and success weight are placeholders, not contract terms.",
+             "RECOMMENDATION STATUS: SEG05 is a priority candidate for further validation and controlled pilot design. The +15% step is a proposed first-step ceiling, not an approved or implementation decision. No pilot has been run.",
+             "RETENTION: the Targeted scenario assumes SEG05 retention falls from 85% to about 71.5% (about 415 fewer policies, -16%). This is a synthetic assumption, not evidence about customer behaviour. Sheet 'Phase_A_Validation' (static) shows what drives the gain and how combined adverse assumptions can remove the SEG05 deficiency.",
+             "AUTHORSHIP: AI-assisted analytical work directed through iterative business and technical review. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks."]
     for i, t in enumerate(lines, 1):
         c = ws.cell(i, 1, t); c.font = BOLD if i == 1 else BLK; c.alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["A"].width = 130
@@ -199,11 +202,11 @@ def build(path):
     wi.column_dimensions["H"].width = 30
 
     # ---------------- Ladder (live) ----------------
-    SEGID = seg[seg.recommended_action == "Act: phased increase"].segment.iloc[0] if (seg.recommended_action == "Act: phased increase").any() else None
+    SEGID = seg[seg.recommended_action == "Priority candidate: validate, then pilot"].segment.iloc[0] if (seg.recommended_action == "Priority candidate: validate, then pilot").any() else None
     lad_static = pd.read_csv(TAB / "s23_rate_action_ladder.csv") if (TAB / "s23_rate_action_ladder.csv").exists() else None
     if SEGID is not None and lad_static is not None:
-        wl = wb.create_sheet("Ladder"); wl.cell(1, 1, f"Rate-action ladder for {SEGID} (LIVE formulas, same engine as Cells). Forecast under synthetic assumptions. The guardrail is a proposed commercial limit, not an optimum.").font = BOLD
-        steps = [("No change", 0.0), ("+5%", 0.05), ("+10%", 0.10), ("+15% (guardrail)", 0.15), ("+20%", 0.20), ("Full indicated", float(lad_static.intended_change.iloc[-1]))]
+        wl = wb.create_sheet("Ladder"); wl.cell(1, 1, f"Rate-action ladder for {SEGID} (LIVE formulas, same engine as Cells). Forecast under synthetic assumptions. The +15% step is a proposed first-step ceiling for pilot design, not an approved rate and not an optimum. The scenario assumes a large retention loss.").font = BOLD
+        steps = [("No change", 0.0), ("+5%", 0.05), ("+10%", 0.10), ("+15% (proposed first-step ceiling)", 0.15), ("+20%", 0.20), ("Full indicated", float(lad_static.intended_change.iloc[-1]))]
         hdr(wl, 3, ["Step", "Intended change (input)"]); 
         for j, (lab, pv) in enumerate(steps, 4):
             wl.cell(j, 1, lab).font = BLK; c = wl.cell(j, 2, pv); c.font = BLUE; c.fill = YEL; c.number_format = PCT
@@ -307,14 +310,45 @@ def build(path):
     wm.column_dimensions["A"].width = 34
     for cl_ in "BCDEFGHI": wm.column_dimensions[cl_].width = 18
     wm.sheet_properties.tabColor = "9A9993"
+    # ---------------- Phase A validation (static) and fair-value plan ----------------
+    S24 = get_results()["S24"]; dcm = S24["decomposition"]; brg = dcm["bridge"]; wv = wb.create_sheet("Phase_A_Validation")
+    wv.cell(1, 1, "STATIC (Python output, S24). SEG05 validation, adverse assumption bundles and what drives the Targeted gain. Synthetic scenario values; does not recalculate.").font = BOLD; wv.cell(1, 1).fill = GREY
+    r_ = 3; hdr(wv, r_, ["Targeted action on SEG05", "Before", "After"]); r_ += 1
+    for a_, b_, c_ in [("Retention", dcm["retention_before"], dcm["retention_after"]), ("Policies retained", dcm["retained_before"], dcm["retained_after"]), ("Premium", dcm["premium_before"], dcm["premium_after"]), ("Claims", dcm["claims_before"], dcm["claims_after"]), ("Margin (still loss-making)", dcm["margin_before"], dcm["margin_after"])]:
+        wv.cell(r_, 1, a_).font = BLK
+        for j, v in enumerate([b_, c_], 2): c = wv.cell(r_, j, float(v)); c.font = BLK; c.number_format = PCT if a_ == "Retention" else NUM
+        r_ += 1
+    for a_, v in [("Gain: higher premium on retained policies", brg["price"]), ("Gain: fewer loss-making policies (volume)", brg["volume"]), ("Adverse selection assumption", brg["adverse_selection"]), ("Total change in margin", dcm["delta_margin"])]:
+        wv.cell(r_, 1, a_).font = BLK; c = wv.cell(r_, 3, float(v)); c.font = BLK; c.number_format = NUM; r_ += 1
+    wv.cell(r_, 1, "Retention and adverse selection are synthetic assumptions, not evidence about customer behaviour. The volume gain exists only because SEG05 is modelled as loss-making.").font = BLK; r_ += 2
+    bt_ = pd.read_csv(TAB / "s24_seg05_compound_downside.csv"); hdr(wv, r_, ["SEG05 adverse assumption bundle", "Blended indication", "Bootstrap P5", "Bootstrap P95"]); r_ += 1
+    for x in bt_.itertuples():
+        wv.cell(r_, 1, x.scenario).font = BLK
+        for j, v in enumerate([x.seg05, x.boot_p5, x.boot_p95], 2): c = wv.cell(r_, j, float(v)); c.font = BLK; c.number_format = PCT
+        r_ += 1
+    wv.cell(r_, 1, f"Uniform cost level at which the SEG05 point indication reaches zero: {S24['breakeven_claims_level']:.2f} of modelled and observed cost. Bundles are a stress, not a forecast.").font = BLK; r_ += 2
+    ev_ = S24["rules"]; rp_ = S24["repeats"]; hdr(wv, r_, ["Honest-split validation (70/30 by policyholder)", "Result"]); r_ += 1
+    for a_, b_ in [("Repeats", rp_["n"]), ("Validation cost slope, mean", f"{rp_['slope_V_mean']:.2f}"), ("Validation A/E bottom three / top three deciles", f"{rp_['ae_bottom3']:.2f} / {rp_['ae_top3']:.2f}"), ("P1 slope adjustment as base-case change", f"fails: improves {ev_['p1_improve_share_all']:.0%} of splits (needs 70%)"),
+                   ("P2 SEG05 recovered", f"{round(ev_['p2a_recovered_B']*rp_['n'])} of {rp_['n']}"), ("Validation observed gap: median / P10 / minimum", f"{ev_['p2b_median_B']:+.0%} / {ev_['p2b_p10_B']:+.0%} / {ev_['p2b_min_B']:+.0%}"), ("Independence", "one year, overlapping splits: not future-year evidence")]:
+        wv.cell(r_, 1, a_).font = BLK; wv.cell(r_, 2, b_).font = BLK; r_ += 1
+    wv.column_dimensions["A"].width = 62
+    for cl_ in "BCD": wv.column_dimensions[cl_].width = 26
+    wv.sheet_properties.tabColor = "9A9993"
+    fvp_ = pd.read_csv(TAB / "s16_fair_value_review_plan.csv"); wf = wb.create_sheet("Fair_Value_Plan")
+    wf.cell(1, 1, "STATIC (Python output, S16). Proposed fair-value review: owners, evidence and decision gate. Premium adequacy and customer value are assessed separately. Nobody has been engaged.").font = BOLD; wf.cell(1, 1).fill = GREY
+    hdr(wf, 3, list(fvp_.columns))
+    for i, rr in enumerate(fvp_.itertuples(index=False), 4):
+        for j, v in enumerate(rr, 1): c = wf.cell(i, j, v); c.font = BLK; c.alignment = Alignment(wrap_text=True, vertical="top")
+    for cl_, w_ in zip("ABCDE", (44, 28, 70, 24, 28)): wf.column_dimensions[cl_].width = w_
+    wf.sheet_properties.tabColor = "9A9993"
     wlm = wb.create_sheet("Limitations"); lims = ["Limitations (visible by design)", "No exposure period: premium is an annual-basis figure, not earned premium.", "No reserves or ultimate claims: all claims are paid to date; development factors are synthetic.",
             "No actual commission or expense data: every loading is a synthetic assumption.", "Retention response, adverse selection and realisation are synthetic, not measured.", "One renewal cycle on the 2003 cohort; no new business or growth.",
-            "The held-out cost A/E of 0.88 is explained by split variability in S22; it is not corrected for here. Level uncertainty remains (see Simulation and S22).", "The 2004 data are partial and are used as a diagnostic only.",
+            "The original held-out cost A/E of 0.88 over-predicted; repeated splits average close to 1, so sampling variability is material. Calibration uncertainty remains and bias is not excluded: validation shows compressed risk spread (S24). Nothing is corrected for here.", "Stability of SEG05 across repeated splits is not adequacy: the splits come from one year, and combined adverse assumptions can remove the deficiency (sheet Phase_A_Validation).", "No pilot has been run and no stakeholder has approved anything.", "The 2004 data are partial and are used as a diagnostic only.",
             "French motor is a method demonstration and says nothing about Allianz travel experience."]
     for i, t_ in enumerate(lims, 1): wlm.cell(i, 1, t_).font = BOLD if i == 1 else BLK
     wlm.column_dimensions["A"].width = 130
     for nm_, col_ in (("Summary", "1BAF7A"), ("Cells", "1BAF7A"), ("Assumptions", "2A78D6"), ("Scenario_Inputs", "2A78D6")): wb[nm_].sheet_properties.tabColor = col_
-    order = ["README", "Summary", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Limitations"]
+    order = ["README", "Summary", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
     wb._sheets = [wb[n] for n in order if n in wb.sheetnames]
     wb.active = 1
     meta["checks_rows"] = (4, last_chk); meta["ladder_rows"] = (32, 37); meta["seg"] = SEGID
@@ -385,7 +419,7 @@ def run():
     mrow = [r for r in range(2, 40) if wa_["Assumptions"].cell(r, 1).value == "Target underwriting margin"][0]
     v3 = variant({("Assumptions", f"B{mrow}"): 0.68}); st3 = [v3["Checks"].cell(r, 4).value for r in range(c0, c1 + 1)]
     ck.add("an impossible expense-and-margin combination is flagged REVIEW", "REVIEW" in st3, str(st3))
-    ck.add("static sheets are labelled STATIC", all(str(wb[n].cell(1, 1).value).startswith("STATIC") for n in ("Segments", "Sensitivities", "Simulation", "Ladder_Stress")))
+    ck.add("static sheets are labelled STATIC", all(str(wb[n].cell(1, 1).value).startswith("STATIC") for n in ("Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan")))
     save_result(STEP, dict(file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst, ladder_max_diff=ld, whatif_max_diff=dd))
     log_evidence("S19", "Give underwriters an editable model that recalculates and agrees with the Python engine.", "openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.",
                  "src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx", f"{ck.summary()}. {res.get('total_formulas')} formulas, {res.get('total_errors')} errors; max difference to Python {worst:.6f}.",

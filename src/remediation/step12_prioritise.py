@@ -32,7 +32,7 @@ def run():
 
     def action(r, ce):
         if r.direction == "increase":
-            if r.reliable_decision and r.sign_stable: return "Act: phased increase", "Evidence is sufficient and the sign holds under every sensitivity."
+            if r.reliable_decision and r.sign_stable: return "Priority candidate: validate, then pilot", "Evidence is sufficient and the sign holds under every sensitivity."
             if ce and r.model_consistent_with_experience: return "Phase: partial increase with monitoring", "Gap is outside the interval but credibility is below threshold."
             if ce: return "Investigate before acting", "Model overstates cost here (observed below model); indication rests on a fixed-expense and model effect."
             return "Monitor", "Interval includes zero."
@@ -57,7 +57,7 @@ def run():
     ck.add("segment priorities cover every segment once", out.segment.nunique() == len(seg) == r11["n_segments"])
 
     # Gate G3 ---------------------------------------------------------------------------------------------------------------------------------------------
-    act = out[out.recommended_action == "Act: phased increase"]
+    act = out[out.recommended_action == "Priority candidate: validate, then pilot"]
     oos = pd.read_csv(TAB / "s22_repeated_split_ae_by_segment.csv").set_index("segment")
     crit = [
         ("Segments partition the validated cohort with no overlap", True, "S11 check"),
@@ -83,7 +83,7 @@ def run():
 
     plt = style()
     fig, ax = plt.subplots(figsize=(9, 4.8))
-    pal = {"Act: phased increase": PAL[0], "Phase: partial increase with monitoring": PAL[3], "Investigate before acting": PAL[4], "Hold: no unconditional cut": PAL[1], "Monitor": NEUT}
+    pal = {"Priority candidate: validate, then pilot": PAL[0], "Phase: partial increase with monitoring": PAL[3], "Investigate before acting": PAL[4], "Hold: no unconditional cut": PAL[1], "Monitor": NEUT}
     for a_, d in out.groupby("recommended_action"):
         ax.scatter(d.ind_blended * 100, d.priority_score, s=d.policies / 12, color=pal[a_], edgecolor=SURF, linewidth=1.5, label=a_, zorder=3)
     for r in out.itertuples(): ax.annotate(r.segment[-2:], (r.ind_blended * 100, r.priority_score), xytext=(6, 5), textcoords="offset points", fontsize=8, color=INK)

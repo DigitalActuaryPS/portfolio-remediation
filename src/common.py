@@ -143,3 +143,11 @@ def md_table(df: pd.DataFrame, floatfmt: str = ",.2f", index: bool = False) -> s
         return str(v)
     head = "| " + " | ".join(map(str, d.columns)) + " |\n|" + "|".join("---" for _ in d.columns) + "|\n"
     return head + "\n".join("| " + " | ".join(f(v) for v in r) + " |" for r in d.itertuples(index=False))
+
+
+# Plain-language labels for the priority segment and the surplus segments (definitions come from the tree rules in s11_segment_indications.csv).
+SEG05_LABEL = "Best-bonus drivers in cheaper vehicles"
+SEG05_DEF = "bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes)"
+SURPLUS_LABELS = {"SEG01": "Bonus-malus 51+ drivers, mid and higher-priced vehicles below top power",
+                  "SEG03": "Cheapest vehicles, bonus-malus 70 or worse",
+                  "SEG04": "Cheaper vehicles, bonus-malus 70 or worse"}

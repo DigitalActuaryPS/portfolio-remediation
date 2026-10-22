@@ -22,8 +22,8 @@ def scenario_defs(AS, seg):
     defs = {
         "1 No action": dict(intended={}, comm=c0, real=1.0),
         "2 Full technical repricing": dict(intended={s: float(v) for s, v in ind.items()}, comm=c0, real=impl["full_realisation"]),
-        "3 Targeted repricing": dict(intended={s: float(min(ind[s], cap)) for s in ind.index if act[s] == "Act: phased increase"}, comm=c0, real=impl["targeted_realisation"]),
-        "4 Blended remediation": dict(intended={s: float(min(ind[s] * (1.0 if act[s].startswith("Act") else ph), cap)) for s in ind.index if act[s].startswith(("Act", "Phase"))}, comm=c_bl, real=impl["blended_realisation"]),
+        "3 Targeted repricing": dict(intended={s: float(min(ind[s], cap)) for s in ind.index if act[s] == "Priority candidate: validate, then pilot"}, comm=c0, real=impl["targeted_realisation"]),
+        "4 Blended remediation": dict(intended={s: float(min(ind[s] * (1.0 if act[s].startswith("Priority") else ph), cap)) for s in ind.index if act[s].startswith(("Priority", "Phase"))}, comm=c_bl, real=impl["blended_realisation"]),
     }
     return defs
 

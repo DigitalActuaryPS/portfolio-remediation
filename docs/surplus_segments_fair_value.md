@@ -22,9 +22,23 @@ SEG01, SEG03 and SEG04 (13,006 policies) are credible and negative in every S22 
 | Renewal pricing | Not applicable | ICOBS 6B.2 renewal rule covers home and motor; travel scope unconfirmed | Confirm with Compliance |
 | Distributor remuneration | Channel codes are not contracts | Value assessment of distribution chain (PRIN 2A.4) | Needs partner terms |
 
-## Review required where evidence is missing
+## Adequacy is not customer value
 
-- Pricing: refit on earned exposure and ultimate claims for each surplus segment.
-- Claims: confirm large-loss and development patterns for the segment.
-- Compliance: fair-value assessment before any price reduction or any decision to hold.
-- Distribution: whether surplus sits in a channel whose remuneration should change instead.
+A claims stress shows the modelled surplus is fragile. It does not show that customers receive fair value, and it is not a reason to keep potentially excessive premiums. Premium adequacy and customer value are separate questions and are reviewed separately.
+
+| Segment | Plain-language description | Policies |
+|---|---|---|
+| SEG01 | Bonus-malus 51+ drivers, mid and higher-priced vehicles below top power | 5,777 |
+| SEG04 | Cheaper vehicles, bonus-malus 70 or worse | 3,131 |
+| SEG03 | Cheapest vehicles, bonus-malus 70 or worse | 4,098 |
+
+## Fair-value review plan (owners, evidence, decision gate)
+
+| review | owner | evidence_required | decision_gate | decision_by |
+|---|---|---|---|---|
+| Surplus segments (SEG01, SEG03, SEG04): premium adequacy | Pricing with Reserving | Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment | Stage 1 decision gate | Pricing Committee |
+| Surplus segments: customer value | Compliance (accountable), Product | Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover | Stage 1 decision gate | Pricing Committee with Compliance |
+| Surplus segments: distribution | Distribution | Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change | Stage 1 decision gate | Head of Underwriting |
+| Priority segment: customer outcome of the proposed increase | Compliance (accountable), Pricing | Fair-value assessment of the increase, vulnerable-customer and affordability review, renewal-price-versus-new-business-price check, communication wording | Before any pilot is released | Compliance |
+
+Proposed recommendation: do not cut on model evidence alone and do not treat the hold as final. Commission the review at Stage 1, decide at its gate, and record the reason either way. Owners and dates are proposals; nobody has been engaged.

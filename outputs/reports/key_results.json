@@ -1575,7 +1575,7 @@
         "ci_high_90": 0.4478,
         "Z": 0.6126,
         "priority_score": 0.48,
-        "recommended_action": "Act: phased increase",
+        "recommended_action": "Priority candidate: validate, then pilot",
         "shortfall_surplus": 213476.4069,
         "fairness_cycles_to_full": 3
       },
@@ -1745,7 +1745,7 @@
       "Monitor": 3,
       "Phase: partial increase with monitoring": 3,
       "Investigate before acting": 2,
-      "Act: phased increase": 1
+      "Priority candidate: validate, then pilot": 1
     }
   },
   "S13": {
@@ -2384,7 +2384,7 @@
   },
   "S17": {
     "file": "dashboard/portfolio_monitor.html",
-    "size_mb": 5.01,
+    "size_mb": 5.03,
     "views": [
       "Executive",
       "Technical",
@@ -2415,7 +2415,7 @@
   },
   "S20": {
     "file": "presentation/portfolio_remediation_deck.pptx",
-    "slides": 20,
+    "slides": 24,
     "main_slides": 9
   },
   "S21": {

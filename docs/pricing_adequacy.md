@@ -22,7 +22,7 @@ Required premium on the model is 10,036,556 against 10,629,252 written claims-te
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | SEG01 | BMBand not in (50) & VehPowerGrp not in (P15+) & VehClassGrp not in (Cheaper, Cheapest) | 5,777 | 915 | 0.92 | 462.85 | 379.13 | -0.18 | -0.27 | -0.08 | 1.18 | Hold: no unconditional cut |
 | SEG04 | VehClassGrp=Cheaper & BMBand not in (60-69, 51-59, 50) | 3,131 | 461 | 0.65 | 457.90 | 358.57 | -0.22 | -0.30 | -0.12 | 1.11 | Hold: no unconditional cut |
-| SEG05 | BMBand=50 & VehClassGrp=Cheaper | 3,072 | 406 | 0.61 | 220.60 | 290.09 | 0.32 | 0.20 | 0.45 | 0.94 | Act: phased increase |
+| SEG05 | BMBand=50 & VehClassGrp=Cheaper | 3,072 | 406 | 0.61 | 220.60 | 290.09 | 0.32 | 0.20 | 0.45 | 0.94 | Priority candidate: validate, then pilot |
 | SEG11 | VehPowerGrp=P15+ & VehClassGrp not in (Cheaper, Cheapest) | 1,412 | 213 | 0.44 | 606.81 | 364.70 | -0.40 | -0.47 | -0.32 | 1.29 | Monitor |
 | SEG03 | VehClassGrp=Cheapest & BMBand not in (60-69, 51-59, 50) | 4,098 | 520 | 0.69 | 340.03 | 299.44 | -0.12 | -0.20 | -0.03 | 0.90 | Hold: no unconditional cut |
 | SEG12 | VehPowerGrp=P8 or less & BMBand=50 & VehClassGrp=Cheapest | 1,309 | 112 | 0.32 | 114.77 | 229.70 | 1.00 | 0.88 | 1.14 | 0.68 | Investigate before acting |

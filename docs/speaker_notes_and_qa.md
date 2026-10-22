@@ -4,19 +4,19 @@
 
 One block per main slide, then the likely questions. Notes are generated from the same results as the deck.
 
-## Slide 1: Executive decision
+## Slide 1: Priority candidate and decision
 
-- Main message: Reprice one segment first: SEG05, up to +15% this cycle. Hold everything else. The book is not shown to be deteriorating.
+- Main message: Best-bonus drivers in cheaper vehicles (SEG05) is the priority candidate for further validation and a controlled pilot design. The +15% step is a proposed first-step ceiling, not an approved rate.
 
-- Spoken explanation: The modelled combined ratio with no action is 92.9%, so this is targeted rate-adequacy remediation, not a rescue. One segment of 3,072 policies is indicated at +32% (interval +20% to +45%). A +15% step adds about +43k of margin in the base case and stays positive when retention is 10 points worse (+38k).
+- Spoken explanation: The modelled combined ratio with no action is 92.9%, so this is rate-adequacy remediation, not a rescue. SEG05 (bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes)) has 3,072 policies and is indicated at +32% (interval +20% to +45%). In the scenario a +15% step adds about +43k of margin, but it assumes retention falls from 85% to 71.5%, about 415 fewer policies (-16%). Those are synthetic assumptions, not customer evidence. The segment was found consistently in repeated splits, but the splits come from one year and the gap can disappear if several assumptions turn adverse.
 
-- Business interpretation: A small, evidence-backed first step that protects profit and keeps the customer increase within a fairness guardrail. The rest of the indicated correction is a later decision.
+- Business interpretation: A decision to validate and design a pilot is a small commitment. A rate change is a larger one and needs earned exposure, ultimate claims, commercial and fair-value approval first.
 
 - Transition: First, why this is a remediation question when the book is profitable.
 
-- Likely panel challenge: If the book is profitable, why act?
+- Likely panel challenge: If the book is profitable, why act, and why not just raise the rate now?
 
-- Accurate response: Because profit is the average. Segments range -40% to +100%. The average hides cross-subsidy that a competitor can exploit. The action is narrow and conditional on synthetic loadings.
+- Accurate response: Profit is the average. Segments range -40% to +100%. The average hides cross-subsidy. Raising the rate now would rest on paid-to-date claims, synthetic loadings and an assumed retention response. The next step is validation and a pilot that measures the response.
 
 ## Slide 2: Commercial problem and scope
 
@@ -38,7 +38,7 @@ One block per main slide, then the likely questions. Notes are generated from th
 
 - Spoken explanation: Claims reconcile exactly across files. 32,111 policy-years in the validated 2003 cohort. 15 exceptions are logged with a treatment. 2004 is exploratory only.
 
-- Business interpretation: Claims occurrence dates exist. Policy exposure dates, earned premium, reserves and claim development dates do not. Everything is paid to date.
+- Business interpretation: Claims occurrence dates exist. Policy exposure dates, earned premium, reserves and claim development dates do not. Everything is paid to date. These gaps are approval blockers for a rate change.
 
 - Transition: With that, what is the claims cost made of?
 
@@ -62,59 +62,59 @@ One block per main slide, then the likely questions. Notes are generated from th
 
 ## Slide 5: Technical pricing evidence
 
-- Main message: Premium rises much faster than cost, so pricing is uneven. The 0.88 test A/E is sampling noise, not bias.
+- Main message: Premium rises much faster than cost, so pricing is uneven. The model ranks segments; it is not a precise price.
 
-- Spoken explanation: Premium rises 9x from lowest to highest decile; model cost rises 2.3x. The held-out A/E was 0.88. Across 24 repeated splits it averages 0.99 (sd 0.09); the original split sits at the 17% percentile. A train-only level factor is 1.00, so under rule R1 no recalibration was applied.
+- Spoken explanation: Premium rises 9x from lowest to highest decile; model cost rises 2.3x. The model explains 2.5% of deviance, so it separates individuals weakly. On untouched validation data its risk spread is compressed: low predicted costs are over-predicted and high ones under-predicted (slope 1.49 on average). The original held-out A/E of 0.88 and the repeated-split average of 0.99 are in appendix A3. Calibration bias has not been excluded.
 
-- Business interpretation: The model is used for ranking segments, not for pricing individuals. Level uncertainty is carried as a sensitivity (model x 0.88).
+- Business interpretation: The model is used to rank segments. Level and slope uncertainty are carried as sensitivities, and the SEG05 indication barely moves with a slope adjustment because its predicted cost is near the portfolio mean.
 
 - Transition: That leaves where to act.
 
 - Likely panel challenge: How confident are you in the GLM?
 
-- Accurate response: Moderately. It explains 2.5% of deviance, so it ranks segments but separates individuals weakly. The headline 0.88 gap is split variability. SEG05 stays positive at +14% to +38% even if cost is 12% lower.
+- Accurate response: Moderately. It ranks segments but separates individuals weakly, and the slope diagnostic shows compression. The repeated splits show the 0.88 was partly a split effect, but they reuse the same data, so they do not prove the absence of bias. SEG05 stays positive at +14% to +38% if cost is 12% lower.
 
 ## Slide 6: Remediation priorities
 
-- Main message: One increase and three decreases pass the reliability screen. SEG05 is the priority.
+- Main message: Best-bonus drivers in cheaper vehicles is the priority candidate. Consistent recovery supports prioritisation, not unconditional repricing.
 
-- Spoken explanation: SEG05 is indicated +32% (interval +20% to +45%); 0.96 out-of-sample A/E relative to portfolio. Three surplus segments (13,006 policies) are credible but lose their surplus at +35% claims, so they are held. SEG06, SEG09 and SEG12 look large but are model-inflated and need review.
+- Spoken explanation: One increase and three decreases pass the reliability screen. SEG05 (bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes)) is indicated +32% (interval +20% to +45%). The tree found it in 16 of 16 development/validation splits with models fitted on the development part only. On untouched validation policyholders the observed gap has a median of +35% (10th percentile +10%, minimum +2%). That is stability. Adequacy is a separate question: the splits come from one year and overlap, and the gap depends on assumptions. Three surplus segments (13,006 policies) are credible on the model but need a separate fair-value review. SEG06, SEG09 and SEG12 are model-inflated and need review.
 
-- Business interpretation: Decreases are a fair-value review, not an instruction to cut. Required: claims, pricing and distribution sign-off.
+- Business interpretation: Prioritisation is a ranking decision. It does not approve a price change.
 
-- Transition: Next, the options and why +15%.
+- Transition: Next, the options and what each costs in retention.
 
-- Likely panel challenge: Why 15% and not 32%?
+- Likely panel challenge: Could SEG05 be a selection artefact?
 
-- Accurate response: Because +15% is a management guardrail on a single-cycle increase, and retention is not measured. The ladder shows margin still rising above +15%, so the remaining 123k deficiency is a decision for the next cycle once renewal evidence exists.
+- Accurate response: I tested that. Models and tree were refitted on 70% of policyholders and evaluated on the other 30%, 16 times. SEG05 was recovered every time. That addresses selection within one year. It does not address a different year.
 
 ## Slide 7: Commercial options
 
-- Main message: Targeted is the recommended first step. Blended has the higher point estimate but fails the evidence test. Full loses.
+- Main message: Targeted is the recommended first step to pilot. Blended has the higher point estimate but fails the evidence test. Full loses.
 
-- Spoken explanation: Targeted +43k; Blended +125k; Full -267k. Full loses because rate cuts in surplus segments cost -589k while increases earn +323k. Blended only has 39% of its price change in reliable segments; the 50% threshold is management judgement and Blended wins only if the threshold is set below about 39%.
+- Spoken explanation: Targeted +43k; Blended +125k; Full -267k. The Targeted gain is +45.8k from higher premium on retained policies, +9.0k from fewer loss-making policies and -12.1k from adverse selection. It assumes retention falls from 85% to 71.5% (about 415 fewer policies, -16%), and SEG05 still loses money afterwards (-94.9k to -52.3k). All of these are synthetic. Full loses because rate cuts in surplus segments cost -589k while increases earn +323k. Blended has 39% of its price change in reliable segments; the 50% threshold is judgement and Blended wins only below about 39%.
 
-- Business interpretation: Choosing Targeted is a risk-appetite choice, not a modelling result. I show the threshold so the panel can disagree.
+- Business interpretation: Choosing Targeted is a risk-appetite choice, not a modelling result. Combined adverse assumptions can remove the SEG05 gap: reserving plus expense changes give -6% and all three bundles -10% (appendix A5).
 
-- Transition: Then how it is run and monitored.
+- Transition: Then how it would be run.
 
 - Likely panel challenge: Why not Blended?
 
 - Accurate response: It might be right once more segments meet the evidence test. The threshold is judgement, tested from 25% to 100%. Blended is held as a staged option.
 
-## Slide 8: Execution and monitoring
+## Slide 8: Roadmap, triggers and fair-value review
 
-- Main message: Staged execution with triggers; no stage proceeds without evidence.
+- Main message: A four-step roadmap with stop and escalation triggers. Nothing proceeds without evidence. No pilot has been run.
 
-- Spoken explanation: Stage gates on A/E, renewal rate, fair-value exceptions and data readiness. Renewal rate 10 points below plan pauses the next stage.
+- Spoken explanation: Validate data and assumptions; obtain commercial and fair-value approvals; design a controlled pilot; monitor and decide whether to expand. The timings are proposals. Do not proceed if earned exposure and ultimate claims put the gap below the first step. Pause if renewal falls 10 points below plan or A/E stays above 1.15. Stop on any fair-value or prohibited-factor exception.
 
-- Business interpretation: Roles are simulated. No stakeholder has approved anything. Reserving, Claims and Distribution inputs are needed before any decision.
+- Business interpretation: Roles are simulated. No stakeholder has approved anything. Reserving, Claims, Finance and Distribution inputs are needed before any decision.
 
 - Transition: Finally, the UK travel application.
 
 - Likely panel challenge: What if retention is worse than assumed?
 
-- Accurate response: The workbook has a what-if lever. At 10 points worse the +15% step is still +38k. Stop rules apply if renewal falls more than 10 points below plan.
+- Accurate response: At 10 points worse the +15% step is still +38k in the scenario, but that is an assumption. The pilot exists to measure the response. Stop rules apply if renewal falls more than 10 points below plan.
 
 ## Slide 9: UK travel application and final recommendation
 
@@ -122,7 +122,7 @@ One block per main slide, then the likely questions. Notes are generated from th
 
 - Spoken explanation: Hypothetical: a travel partner portfolio deteriorates. Test medical costs, cancellation claims, rate adequacy by benefit and destination, and partner remuneration under the FCA distributor value assessment. Ask Pricing for the earned premium and tariffs that are needed here, Claims for reporting delays and large medical files, Reserving for development, Distribution for contracts.
 
-- Business interpretation: Action stays a staged, evidence-gated rate and terms review. Final recommendation: +15% on SEG05 this cycle, hold the rest, and fix the data gaps first.
+- Business interpretation: Final recommendation: treat SEG05 as the priority candidate for validation and controlled pilot design (first step at most 15%), hold the rest, review the surplus segments for fair value, and close the data gaps first.
 
 - Transition: Questions.
 
@@ -142,11 +142,23 @@ Profit is the average. Segments range -40% to +100%. Cross-subsidy leaves the bo
 
 **How confident are you in the GLM?**
 
-Moderate. It explains 2.5% of deviance: good for ranking segments, weak for individuals. The 0.88 A/E is split variability (repeated-split mean 0.99); no recalibration. SEG05 survives a 12% cost reduction (+14% to +38%).
+Moderate. It explains 2.5% of deviance: good for ranking segments, weak for individuals. The original 0.88 A/E and a repeated-split mean of 0.99 show material sampling variability, but bias is not excluded and the risk spread is compressed (slope 1.49). SEG05 survives a 12% cost reduction (+14% to +38%).
 
 **Why 15% and not 32%?**
 
-+15% is a management guardrail and retention is unmeasured. Margin keeps rising above it in the model, so the remaining deficiency is a later decision.
++15% is a proposed first-step ceiling for pilot design, not an approved rate, and retention is unmeasured. Margin keeps rising above it in the model, so the remaining deficiency is a later decision.
+
+**Why a pilot and not a rate change?**
+
+Earned exposure and ultimate claims are missing, the gap is sensitive to combined assumptions (reserving plus expense gives -6%), and retention falls from 85% to 71.5% in the scenario. A pilot measures the response.
+
+**Could SEG05 be a selection artefact?**
+
+Tested by refitting on 70% of policyholders and evaluating on 30%, 16 times: recovered 16 of 16 times, validation median gap +35%. Stable within one year; not future-year evidence.
+
+**What is the retention assumption?**
+
+85% to 71.5%, about 415 fewer policies (-16%). Synthetic. It is not evidence about customer behaviour.
 
 **Why not Blended?**
 

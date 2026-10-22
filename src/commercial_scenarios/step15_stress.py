@@ -38,7 +38,7 @@ def run():
     s0, b0, defs0 = stress(AS, pol, seg); d0 = delta(s0)
     R = dict(base={k: float(v) for k, v in d0.items()}, no_action_margin=float(s0["1 No action"]["margin"]), no_action_margin_pct=float(s0["1 No action"]["margin_pct"]), no_action_premium=float(s0["1 No action"]["premium"]))
     rt, un = AS["retention"], AS["scenario_design"]["uncertainty"]
-    R0_SEG = seg[seg.recommended_action == "Act: phased increase"].segment.iloc[0] if (seg.recommended_action == "Act: phased increase").any() else "none"
+    R0_SEG = seg[seg.recommended_action == "Priority candidate: validate, then pilot"].segment.iloc[0] if (seg.recommended_action == "Priority candidate: validate, then pilot").any() else "none"
 
     # one-at-a-time sensitivities (the same shock is applied to no action) -----------------------------------------------------------------------------------
     one = [("Base", {}), ("Claims level -10%", dict(level=0.9)), ("Claims level +10%", dict(level=1.1)), ("Claims level +35% (2004 matched A/E)", dict(level=1.35)),
@@ -125,7 +125,7 @@ def run():
 
     # Gate G4 -------------------------------------------------------------------------------------------------------------------------------------------------------------
     fair = pd.read_csv(TAB / "s14_fairness_and_scope.csv").set_index("scenario")
-    act_segs = set(seg[(seg.recommended_action == "Act: phased increase")].segment); cellsb = pol_cells
+    act_segs = set(seg[(seg.recommended_action == "Priority candidate: validate, then pilot")].segment); cellsb = pol_cells
     segA = cellsb.groupby("segment").A.sum()
     gr = []
     for k in NAMES:

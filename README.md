@@ -11,10 +11,13 @@ A worked example, on public French motor data, of how I would take a portfolio f
 | Is the book failing? | Not shown to be. No-action combined ratio 92.9% on synthetic loadings; portfolio indication -5.6%. |
 | Where is the problem? | Dispersion. Premium rises about 9x from the lowest to the highest decile; cost much less. Segment indications range from -40% to +100%. |
 | What can we act on? | SEG05 (3,072 policies): indicated +32%, interval +20% to +45%. It stays positive if model cost is 12% lower (+14% to +38%). |
-| Recommendation | Phased increase of up to 15% in SEG05 after a fair value check: about +43k margin in the base case, +38k if retention is 10 points worse (conditional). Hold everything else. |
-| Why not the full +32%? | +15% is a management guardrail. Retention is not measured. Margin still rises above it in the model, so the remaining gap is a later decision. |
+| Recommendation | SEG05 (best-bonus drivers in cheaper vehicles) is a priority candidate for additional validation and controlled pilot design. A first step of at most 15% is a proposed ceiling, not an approved or implementation decision. Hold everything else; review the three credible surplus segments separately for fair value. |
+| What does the scenario assume? | SEG05 retention falls from 85% to about 71.5% (about 415 fewer policies, -16%). The +43k conditional gain is +45.8k price, +9.0k fewer loss-making policies and -12.1k adverse selection. All synthetic, not evidence about customer behaviour. |
+| Is SEG05 stable? | Recovered in 16 of 16 development/validation splits (models and tree fitted on 70% of policyholders, evaluated on the other 30%); validation observed gap median +35%. That is stability within one year, not future-year evidence. |
+| Can the gap disappear? | Yes. Reserving plus expense changes together give -6%; all three assumption bundles give -10% (appendix A5). |
+| Why not the full +32%? | +15% is a proposed first-step ceiling. Retention is not measured. Margin still rises above it in the model, so the remaining gap is a later decision. |
 | Why not Blended? | Higher point estimate, but 39% of its price change sits in credible segments against a 50% judgement threshold. Selected only below about 39%. |
-| Is the 0.88 held-out A/E a problem? | Challenged in S22: repeated-split mean 0.99, no recalibration under a pre-set rule. The G2 criteria on the single split remain failed and are reported. |
+| Is the 0.88 held-out A/E a problem? | The original holdout over-predicted; repeated splits average close to 1 (0.99), so sampling variability is material. Bias is not excluded: validation shows the model's risk spread is compressed (slope about 1.5). A slope adjustment failed its pre-set threshold as a base-case change. The G2 criteria on the single split remain failed and are reported. |
 | What breaks it? | Severe stress loses money under every option; rate does not protect against that. |
 
 Scenario results are conditional on synthetic assumptions, not observed. Numbers come from `outputs/reports/key_results.json`; the papers regenerate from it.
@@ -26,10 +29,10 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | `docs/executive_recommendation.md` | Decision paper (start here) |
 | `docs/model_challenge_and_calibration_report.md`, `scenario_sensitivity_report.md`, `surplus_segments_fair_value.md`, `speaker_notes_and_qa.md`, `change_log.md` | Model challenge, ladder and threshold stress, fair-value review, interview notes, findings revised |
 | `docs/` | Charter, evidence chronology, data quality, assumptions, claims diagnosis, model validation, pricing adequacy, remediation strategy, commercial impact, risks, governance and RACI, UK travel transfer, limitations, requirements matrix |
-| `presentation/portfolio_remediation_deck.pptx` | 9 main slides with speaker notes, plus 11 appendix slides |
+| `presentation/portfolio_remediation_deck.pptx` | 9 main slides with speaker notes, plus 15 appendix slides |
 | `excel/portfolio_remediation_model.xlsx` | Editable underwriting model with live formulas, recalculated in LibreOffice and reconciled to Python |
 | `dashboard/portfolio_monitor.html` | Static Plotly monitor, executive view first (portfolio position, priority risks, segments, financial impact, actions); technical, commercial and remediation views; every panel badged observed, model, scenario or proposed |
-| `src/` | Pipeline by step (S02 to S23) |
+| `src/` | Pipeline by step (S02 to S24) |
 | `config/` | `analysis_config.yaml` (seed, splits, caps) and `assumptions.yaml` (all synthetic loadings) |
 | `outputs/` | Tables, charts, key results, evidence log |
 | `tests/`, `sql/` | Tests for data, scenarios, consistency across outputs and wording rules; two SQL reconciliation checks |
@@ -39,7 +42,7 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 1. **Data (S02 to S05).** Lineage and hashes, 15 logged exceptions, exact claims reconciliation, cohorts (validated 2003, exploratory 2004), metric dictionary. Gate G1.
 2. **Diagnosis and models (S06 to S09).** Concentration, 2003 to 2004 review, channel and region entanglement, Poisson and Gamma GLMs validated on held-out policyholders (grouped by policyholder, not policy). Gate G2: conditional pass; about 2.5% deviance explained.
 3. **Technical pricing (S10 to S12).** Model-free tariff test, required premium under synthetic loadings, 12 premium-weighted tree segments with credibility blending and bootstrap intervals, weighted prioritisation. Gate G3.
-4. **Remediation and scenarios (S13 to S15).** Five interventions with ten fields each; four scenarios on a 36-cell engine with retention, adverse selection and stranded expense; exact profit bridge; 21 sensitivities, conditional simulation, break-evens; Gate G4 by a pre-set rule. S22 challenges the calibration; S23 adds the rate ladder and threshold stress.
+4. **Remediation and scenarios (S13 to S15).** Five interventions with ten fields each; four scenarios on a 36-cell engine with retention, adverse selection and stranded expense; exact profit bridge; 21 sensitivities, conditional simulation, break-evens; Gate G4 by a pre-set rule. S22 challenges the calibration; S23 adds the rate ladder and threshold stress; S24 refits models and tree on development policyholders only and evaluates on untouched validation policyholders, tests a slope adjustment, and stacks adverse assumption bundles.
 5. **Leadership and monitoring (S16 to S18).** Simulated operating model, dashboard with KPI thresholds and credibility rules, UK travel transfer with FCA and legislation references checked on 2026-10-22.
 6. **Deliverables (S19 to S21).** Workbook, deck, papers.
 
@@ -47,7 +50,7 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 
 ```bash
 pip install -r requirements.txt     # plus: npm install pptxgenjs, and LibreOffice for the workbook check
-make all                            # phases A to F, about 6 minutes
+make all                            # phases A to F, roughly 20 to 30 minutes (S24 repeated splits dominate)
 make test
 ```
 
@@ -58,6 +61,8 @@ Phases can run separately (`make phaseC`). Change a value in `config/assumptions
 - Paid-to-date is not ultimate, and there is no exposure or reserve data, so frequency is per policy record and every cost is a paid-basis proxy.
 - The cost model separates risk weakly, so results guide segment decisions, not individual prices.
 - Interval estimates cover claims-experience noise, not model-parameter uncertainty.
+- Stability across repeated splits is not adequacy: the splits come from one year and overlap, and the indicated gap depends on claims, expense and retention assumptions.
+- No pilot has been run. The roadmap, timings and owners are proposals.
 - The simulation is conditional on assumed ranges. It is not a probability forecast. Adverse selection and profitability are scenario conclusions. Earned exposure and ultimate claims are missing. Claims occurrence dates exist; exposure and development dates do not.
 - Age and disability rating exceptions, and whether renewal-price rules apply to travel, were not verified.
 
@@ -67,4 +72,4 @@ Raw files in `data/raw/` come from CASdatasets (Dutang and Charpentier), supplie
 
 ## How this was built
 
-Built with AI assistance (Claude) under my direction. I set the questions, reviewed the method and own the conclusions. All code, tests and generated outputs are in the repository.
+AI-assisted analytical work directed through iterative business and technical review. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks. All code, tests and generated outputs are in the repository.

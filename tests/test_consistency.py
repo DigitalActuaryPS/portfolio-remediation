@@ -92,3 +92,61 @@ def test_s24_downside_base_row_and_decomposition_reconcile(root, results):
     d = results["S24"]["decomposition"]; br = d["bridge"]
     assert abs(br["price"] + br["volume"] + br["adverse_selection"] - d["delta_margin"]) < 1.0
     assert abs(d["delta_margin"] - results["S14"]["margin_vs_no_action"]["3 Targeted repricing"]) < 1.0
+
+
+ASSERTION = "I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks."
+
+
+def _deck_text(root):
+    pr = Presentation(str(root / "presentation/portfolio_remediation_deck.pptx"))
+    body = " ".join(sh.text_frame.text for sl in pr.slides for sh in sl.shapes if sh.has_text_frame)
+    tbl = " ".join(c.text for sl in pr.slides for sh in sl.shapes if sh.has_table for r in sh.table.rows for c in r.cells)
+    notes = " ".join(sl.notes_slide.notes_text_frame.text for sl in pr.slides if sl.has_notes_slide)
+    return body, tbl, notes
+
+
+def test_recommendation_is_pilot_design_not_approved_rate_everywhere(root, results):
+    d = results["S24"]["decomposition"]; ret = (f"{d['retention_before']:.0%}", f"{d['retention_after']:.1%}", f"{d['policies_lost']:,.0f}")
+    body, tbl, notes = _deck_text(root); paper = (root / "docs/executive_recommendation.md").read_text(); html = (root / "dashboard/portfolio_monitor.html").read_text(); readme = (root / "README.md").read_text()
+    for name, txt in (("deck", body + " " + notes), ("paper", paper), ("dashboard", html), ("readme", readme)):
+        assert all(x in txt for x in ret), (name, ret)
+        assert "pilot" in txt.lower(), name
+    for name, txt in (("deck", body + notes), ("paper", paper), ("readme", readme)):
+        low = txt.lower()
+        assert "approve a phased price increase" not in low and "sampling noise, not bias" not in low and "reviewed by me" not in low, name
+    assert "approved" in paper.lower() and "not approved" in paper.lower() or "is not approved" in paper.lower()
+
+
+def test_authorship_assertion_is_exact_and_consistent(root):
+    body, tbl, notes = _deck_text(root)
+    for name, txt in (("deck", body + " " + tbl), ("paper", (root / "docs/executive_recommendation.md").read_text()), ("readme", (root / "README.md").read_text())):
+        assert ASSERTION in txt, name
+    wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); assert ASSERTION in " ".join(str(c.value) for r in wb["README"].iter_rows() for c in r if c.value)
+    for name, txt in (("deck", body + tbl + notes), ("paper", (root / "docs/executive_recommendation.md").read_text()), ("readme", (root / "README.md").read_text())):
+        assert "personally wrote" not in txt.lower() and "independently audited" not in txt.lower(), name
+
+
+def test_adverse_bundles_survive_into_main_narrative_and_appendix(root, results):
+    bt = pd.read_csv(root / "outputs/tables/s24_seg05_compound_downside.csv"); assert (bt.seg05 < 0).any()
+    body, tbl, notes = _deck_text(root); paper = (root / "docs/executive_recommendation.md").read_text()
+    allv = f"{results['S24']['bundles']['All three bundles']:+.0%}"
+    assert allv in paper and allv in notes and all(f"{v:+.1%}" in tbl for v in bt.seg05)
+    assert "remove" in paper.lower()
+
+
+def test_workbook_and_dashboard_carry_phase_a_findings(root):
+    wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); assert {"Phase_A_Validation", "Fair_Value_Plan"} <= set(wb.sheetnames)
+    h = (root / "dashboard/portfolio_monitor.html").read_text(); assert "adverse assumptions" in h and "Fair-value review plan" in h
+
+
+def test_fair_value_review_has_owners_evidence_gate(root):
+    fv = pd.read_csv(root / "outputs/tables/s16_fair_value_review_plan.csv")
+    assert {"owner", "evidence_required", "decision_gate", "decision_by"} <= set(fv.columns) and fv.notna().all().all() and len(fv) >= 3
+    t = (root / "docs/surplus_segments_fair_value.md").read_text().lower(); assert "decision gate" in t and "not customer value" in t or "customer value" in t
+
+
+def test_main_deck_slide_titles_match_phase_b_structure(root):
+    pr = Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")); sl = list(pr.slides)[:9]
+    txt = [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) for s in sl]
+    assert "Roadmap" in txt[7] and "Targeted" in txt[6] and "Blended" in txt[6] and "Full" in txt[6]
+    assert "SEG05 =" in txt[5]
