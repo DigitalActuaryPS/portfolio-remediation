@@ -5,11 +5,14 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter as L
 from openpyxl.comments import Comment
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.formatting.rule import CellIsRule, FormulaRule
 from src.common import *
 from src.commercial_scenarios.step14_scenarios import load_cells, scenario_defs
 from src.commercial_scenarios.engine import params
 
 STEP = "S19"
+meta = {}
 F = "Arial"; BLUE = Font(name=F, color="0000FF"); BLK = Font(name=F); GRN = Font(name=F, color="008000"); BOLD = Font(name=F, bold=True); HDR = Font(name=F, bold=True, color="FFFFFF")
 HFILL = PatternFill("solid", fgColor="1F3864"); YEL = PatternFill("solid", fgColor="FFFF00"); GREY = PatternFill("solid", fgColor="EDEDED")
 NUM = '#,##0;(#,##0);-'; PCT = '0.0%;(0.0%);-'; DEC = '0.000'
@@ -30,11 +33,15 @@ def build(path):
     ws = wb.active; ws.title = "README"
     lines = ["Portfolio remediation: underwriting scenario model", "",
              "WHAT THIS IS: a forecast model for one renewal cycle on the 2003 French motor book (public CASdatasets extract). Every scenario result is a FORECAST UNDER SYNTHETIC ASSUMPTIONS, not observed performance and not a fact about Allianz.",
-             "HOW TO USE: edit the BLUE cells with yellow fill on 'Assumptions' and the blue intended-change cells on 'Scenario_Inputs'. Everything else recalculates. Black = formula, blue = input, green = link to another sheet.",
+             "HOW TO USE: edit the BLUE cells with yellow fill on 'Assumptions' and the blue intended-change cells on 'Scenario_Inputs'. Summary, Cells, Ladder and Checks recalculate. Black = formula, blue = input, green = link to another sheet.",
+             "LIVE QUESTION, 'what if retention is 10 points worse?': set Assumptions 'What-if shift in base renewal rate' to -10%. Summary row 'Margin change vs no action' and the Checks sheet update immediately.",
+             "TAB COLOURS: green = live formulas; grey = STATIC Python output (does not recalculate); red = controls.",
              "UNITS: currency units of the source data (unspecified). Premium is the claims-testable annual premium, not earned premium. Claims are paid-to-date capped at 30,000 plus large-loss load and development, not ultimate.",
              "CELL DATA: 'Cells' columns A to F (segment, channel, policies, premium, expected claims, large-loss part) come from the Python pipeline (S11 blended claims). They are hardcoded inputs from that step and are not re-estimated here.",
              "RECONCILIATION: 'Summary' shows the formula result next to the Python engine result and their difference. A difference other than zero means the workbook and engine disagree.",
-             "STATIC SHEETS: 'Segments' and 'Sensitivities' are Python outputs pasted as values and do not recalculate.",
+             "STATIC SHEETS (grey tabs): 'Segments', 'Sensitivities', 'Simulation', 'Ladder_Stress' are Python outputs pasted as values. They do NOT change when you edit assumptions here. To refresh them: edit config/assumptions.yaml and run `make phaseC phaseD phaseF` (or `make all`). Items that need a refit (claims development, model specification, credibility) can only change that way.",
+             "DATA TYPES: OBSERVED = policy counts, annual premium, paid claims. MODELLED = expected claims (GLM and credibility blend). SYNTHETIC = every rate, expense, retention, elasticity, adverse-selection and realisation value. HYPOTHETICAL = channel commission terms. Nothing here is a measured elasticity, an earned premium or an ultimate loss ratio.",
+             "CONTROLS: the 'Checks' sheet flags cap breaches, impossible assumption values, reconciliation breaks and bridge residuals. Summary row 2 shows the overall status.",
              "NOT INCLUDED: new business, growth, multi-year phasing, reserves, tax, investment income, reinsurance.",
              "HYPOTHETICAL: channel B commission target and success weight are placeholders, not contract terms."]
     for i, t in enumerate(lines, 1):
@@ -42,20 +49,22 @@ def build(path):
     ws.column_dimensions["A"].width = 130
     # ---------------- Assumptions ----------------
     wa = wb.create_sheet("Assumptions"); hdr(wa, 1, ["Parameter", "Value", "Type", "Note"])
-    items = [("r0", "Base renewal rate at zero price change", P["r0"], PCT, "synthetic"), ("elasticity", "Elasticity: retention points lost per 1.0 price change", P["elasticity"], DEC, "synthetic; low 0.5, high 1.5"),
+    items = [("r0", "Base renewal rate at zero price change", P["r0"], PCT, "synthetic"), ("shift", "What-if: shift in base renewal rate (percentage points; -10% = 10 points worse)", 0.0, PCT, "what-if lever; default 0"), ("elasticity", "Elasticity: retention points lost per 1.0 price change", P["elasticity"], DEC, "synthetic; low 0.5, high 1.5"),
              ("adv", "Adverse selection: claims uplift per unit of extra lapse", P["adverse_selection"], DEC, "synthetic; low 0, high 0.5"), ("max_ret", "Maximum retention", P["max_ret"], PCT, "synthetic"),
              ("min_ret", "Minimum retention", P["min_ret"], PCT, "synthetic floor"), ("var", "Variable expense rate", P["var"], PCT, "synthetic, from brief"),
              ("margin", "Target underwriting margin", P["margin"], PCT, "synthetic, from brief"), ("fixed", "Fixed expense per policy (currency units)", P["fixed"], NUM, "synthetic"),
              ("stranded", "Share of fixed expense stranded on lapsed policies", P["stranded"], PCT, "synthetic"), ("level", "Claims level multiplier (1.00 = model)", 1.0, DEC, "stress lever"),
              ("sr", "Claims saving rate on large-loss part (base 0)", P["savings_rate"], PCT, "no saving assumed; upside sensitivity only"), ("delay", "Implementation delay (months)", P["delay_months"], '0', "synthetic"),
-             ("cap", "Fairness cap per renewal cycle (reference, not enforced by formulas)", AS["fairness"]["max_annual_increase"], PCT, "synthetic guardrail"),
+             ("cap", "Proposed commercial guardrail on price change per renewal cycle (flagged on Checks and Scenario_Inputs, not enforced)", AS["fairness"]["max_annual_increase"], PCT, "proposed guardrail, management judgement; not an actuarial optimum"),
              ("real1", "Realisation, scenario 1 No action", 1.0, PCT, "fixed at 100%"), ("real2", "Realisation, scenario 2 Full technical", AS["implementation"]["full_realisation"], PCT, "synthetic"),
              ("real3", "Realisation, scenario 3 Targeted", AS["implementation"]["targeted_realisation"], PCT, "synthetic"), ("real4", "Realisation, scenario 4 Blended", AS["implementation"]["blended_realisation"], PCT, "synthetic"),
              ("succ", "HYPOTHETICAL: probability channel commission renegotiation succeeds", AS["channels_hypothetical"]["commission_cut_success"], PCT, "hypothetical")]
     ref = {}
     for i, (k, lab, v, fmt, note) in enumerate(items, 2):
         wa.cell(i, 1, lab).font = BLK; c = wa.cell(i, 2, v); c.font = BLUE; c.fill = YEL; c.number_format = fmt; wa.cell(i, 3, "assumption").font = BLK; wa.cell(i, 4, note).font = BLK; ref[k] = f"Assumptions!$B${i}"
-    r0 = len(items) + 4; wa.cell(r0 - 1, 1, "Commission by channel (HYPOTHETICAL: channel codes are not contract evidence)").font = BOLD
+    er = len(items) + 2; wa.cell(er, 1, "Effective base renewal rate (r0 + shift), used by all formulas").font = BOLD
+    c = wa.cell(er, 2, f"={ref['r0']}+{ref['shift']}"); c.font = BLK; c.number_format = PCT; wa.cell(er, 3, "formula").font = BLK; ref["r0e"] = f"Assumptions!$B${er}"
+    r0 = len(items) + 5; wa.cell(r0 - 1, 1, "Commission by channel (HYPOTHETICAL: channel codes are not contract evidence)").font = BOLD
     hdr(wa, r0, ["Channel", "Current commission", "HYPOTHETICAL target", "Expected commission if renegotiated"])
     for j, ch in enumerate(["A", "B", "L"], r0 + 1):
         wa.cell(j, 1, ch).font = BLK
@@ -93,8 +102,8 @@ def build(path):
             f = {}
             f["p_intended"] = f"=INDEX(Scenario_Inputs!${L(2+k)}$2:${L(2+k)}$13,MATCH($A{i},Scenario_Inputs!$A$2:$A$13,0))"
             f["p_eff"] = f"={col('p_intended')}*{real}*(12-{ref['delay']})/12"
-            f["retention"] = f"=MIN({ref['max_ret']},MAX({ref['min_ret']},{ref['r0']}-{ref['elasticity']}*{col('p_eff')}))"
-            f["claims_uplift"] = f"={ref['adv']}*MAX(0,{ref['r0']}-{col('retention')})"
+            f["retention"] = f"=MIN({ref['max_ret']},MAX({ref['min_ret']},{ref['r0e']}-{ref['elasticity']}*{col('p_eff')}))"
+            f["claims_uplift"] = f"={ref['adv']}*MAX(0,{ref['r0e']}-{col('retention')})"
             f["premium"] = f"=$D{i}*(1+{col('p_eff')})*{col('retention')}"
             f["claims"] = f"=$E{i}*{col('retention')}*(1+{col('claims_uplift')})*{ref['level']}"
             f["savings"] = f"={ref['sr']}*$F{i}*{col('retention')}*{ref['level']}"
@@ -170,6 +179,145 @@ def build(path):
             c = wsn.cell(i, j, float(v) if isinstance(v, (float, np.floating)) else v); c.font = BLK; c.number_format = NUM if j > 1 else "General"
     wsn.column_dimensions["A"].width = 44
     for c_ in "BCDEF": wsn.column_dimensions[c_].width = 22
+    # ================= controls, ladder and static-sheet labelling (added after senior actuarial review) =================
+    cap_ref = ref["cap"]
+    # input validation (stops impossible values at entry)
+    def dv(ws, cell, lo, hi, msg):
+        d = DataValidation(type="decimal", operator="between", formula1=str(lo), formula2=str(hi), showErrorMessage=True, errorTitle="Invalid value", error=msg); ws.add_data_validation(d); d.add(cell)
+    lim = {"r0": (0, 1), "shift": (-0.5, 0.5), "elasticity": (0, 10), "adv": (0, 5), "max_ret": (0, 1), "min_ret": (0, 1), "var": (0, 0.5), "margin": (-0.2, 0.5), "fixed": (0, 500), "stranded": (0, 1),
+           "level": (0.5, 2.5), "sr": (0, 0.5), "delay": (0, 12), "cap": (0, 1), "real1": (0, 1), "real2": (0, 1), "real3": (0, 1), "real4": (0, 1), "succ": (0, 1)}
+    for k, (lo, hi) in lim.items(): dv(wa, ref[k].split("!")[1].replace("$", ""), lo, hi, f"{k} must be between {lo} and {hi}")
+    for j in range(r0 + 1, r0 + 4):
+        for col in "BC": dv(wa, f"{col}{j}", 0, 0.5, "Commission must be between 0% and 50%")
+    di = DataValidation(type="decimal", operator="between", formula1="-1", formula2="3", showErrorMessage=True, errorTitle="Invalid price change", error="Price change must be between -100% and +300%"); wi.add_data_validation(di); di.add("B2:E13")
+    # cap flag on every intended-change cell and a per-row status
+    red = PatternFill("solid", bgColor="FFC7CE", fgColor="FFC7CE")
+    wi.conditional_formatting.add("B2:E13", CellIsRule(operator="notBetween", formula=["-" + cap_ref, cap_ref], fill=red))
+    wi.cell(1, 8, "Guardrail status (scenarios 3 and 4)").font = HDR; wi.cell(1, 8).fill = HFILL
+    for i in range(2, 14): wi.cell(i, 8, f'=IF(MAX(MAX(D{i}:E{i}),-MIN(D{i}:E{i}))>{cap_ref},"BEYOND GUARDRAIL","within guardrail")').font = BLK
+    wi.cell(16, 1, "Red cells are beyond the proposed guardrail (an increase or a decrease larger than the guardrail). Scenario 2 (full technical repricing) is a benchmark and is expected to exceed it. The guardrail is flagged, not enforced: nothing stops you typing a larger number.").font = BLK
+    wi.column_dimensions["H"].width = 30
+
+    # ---------------- Ladder (live) ----------------
+    SEGID = seg[seg.recommended_action == "Act: phased increase"].segment.iloc[0] if (seg.recommended_action == "Act: phased increase").any() else None
+    lad_static = pd.read_csv(TAB / "s23_rate_action_ladder.csv") if (TAB / "s23_rate_action_ladder.csv").exists() else None
+    if SEGID is not None and lad_static is not None:
+        wl = wb.create_sheet("Ladder"); wl.cell(1, 1, f"Rate-action ladder for {SEGID} (LIVE formulas, same engine as Cells). Forecast under synthetic assumptions. The guardrail is a proposed commercial limit, not an optimum.").font = BOLD
+        steps = [("No change", 0.0), ("+5%", 0.05), ("+10%", 0.10), ("+15% (guardrail)", 0.15), ("+20%", 0.20), ("Full indicated", float(lad_static.intended_change.iloc[-1]))]
+        hdr(wl, 3, ["Step", "Intended change (input)"]); 
+        for j, (lab, pv) in enumerate(steps, 4):
+            wl.cell(j, 1, lab).font = BLK; c = wl.cell(j, 2, pv); c.font = BLUE; c.fill = YEL; c.number_format = PCT
+        sc3 = cells[cells.segment == SEGID].reset_index(drop=True); hdr(wl, 12, ["Step", "Channel", "Policies", "Premium", "Expected claims", "Intended", "Effective", "Retention", "Claims uplift", "Premium out", "Claims out", "Comm rate", "Commission", "Variable", "Fixed", "Margin", "Required"])
+        row = 13
+        for j, (lab, pv) in enumerate(steps):
+            for r in sc3.itertuples():
+                wl.cell(row, 1, lab).font = BLK; wl.cell(row, 2, r.Channel).font = BLK
+                for col, v in ((3, int(r.n)), (4, float(r.A)), (5, float(r.C))): c = wl.cell(row, col, v); c.font = BLUE; c.number_format = NUM
+                f = {6: f"=$B${4+j}", 7: f"=F{row}*{ref['real3']}*(12-{ref['delay']})/12", 8: f"=MIN({ref['max_ret']},MAX({ref['min_ret']},{ref['r0e']}-{ref['elasticity']}*G{row}))",
+                     9: f"={ref['adv']}*MAX(0,{ref['r0e']}-H{row})", 10: f"=D{row}*(1+G{row})*H{row}", 11: f"=E{row}*H{row}*(1+I{row})*{ref['level']}",
+                     12: f"=INDEX({comm_rng['base']},MATCH(B{row},{comm_rng['ch']},0))", 13: f"=L{row}*J{row}", 14: f"={ref['var']}*J{row}",
+                     15: f"={ref['fixed']}*C{row}*(H{row}+{ref['stranded']}*(1-H{row}))", 16: f"=J{row}-K{row}-M{row}-N{row}-O{row}",
+                     17: f"=(K{row}+O{row})/(1-L{row}-{ref['var']}-{ref['margin']})"}
+                for col, fx in f.items():
+                    c = wl.cell(row, col, fx); c.font = BLK; c.number_format = PCT if col in (6, 7, 8, 9, 12) else NUM
+                row += 1
+        last = row - 1
+        hdr(wl, 31, ["Step", "Intended", "Policies retained", "Retention", "Premium", "Claims", "Margin", "Margin change vs no change", "Residual deficiency (required - premium)", "Residual as % of premium", "Average increase per policy", "Guardrail check"])
+        for j, (lab, pv) in enumerate(steps):
+            r_ = 32 + j; rr = lambda col: f"${col}$13:${col}${last}"
+            wl.cell(r_, 1, lab).font = BLK; c = wl.cell(r_, 2, f"=B{4+j}"); c.number_format = PCT
+            wl.cell(r_, 3, f'=SUMPRODUCT(({rr("A")}=$A{r_})*{rr("C")}*{rr("H")})').number_format = NUM
+            wl.cell(r_, 4, f"=C{r_}/SUMIFS({rr('C')},{rr('A')},$A{r_})").number_format = PCT
+            for col, src in ((5, "J"), (6, "K"), (7, "P")): wl.cell(r_, col, f'=SUMIFS({rr(src)},{rr("A")},$A{r_})').number_format = NUM
+            wl.cell(r_, 8, f"=G{r_}-$G$32").number_format = NUM
+            wl.cell(r_, 9, f'=SUMIFS({rr("Q")},{rr("A")},$A{r_})-E{r_}').number_format = NUM; wl.cell(r_, 10, f"=I{r_}/E{r_}").number_format = PCT
+            wl.cell(r_, 11, f'=SUMIFS({rr("D")},{rr("A")},$A{r_})/SUMIFS({rr("C")},{rr("A")},$A{r_})*{ref["real3"]}*(12-{ref["delay"]})/12*B{r_}').number_format = NUM
+            wl.cell(r_, 12, f'=IF(B{r_}>{cap_ref},"ABOVE GUARDRAIL","within guardrail")')
+        wl.cell(39, 1, "Stress columns for this ladder (downside, severe, retention 10 points worse) are in the static sheet 'Ladder_Stress'. To test retention live, change the what-if shift on Assumptions.").font = BLK
+        wl.column_dimensions["A"].width = 22
+        for cl_ in "BCDEFGHIJKLMNOPQ": wl.column_dimensions[cl_].width = 17
+        wl.sheet_properties.tabColor = "1BAF7A"
+        wst = wb.create_sheet("Ladder_Stress"); wst.cell(1, 1, f"STATIC: Python output (S23). {SEGID} margin change vs no action under stress, same shock applied to no action. Does not recalculate.").font = BOLD
+        cols_ = [c_ for c_ in lad_static.columns if c_.startswith("incremental_margin") or c_ in ("rate_action", "intended_change", "retention", "residual_deficiency_pct_of_premium")]
+        hdr(wst, 2, cols_)
+        for i, r in enumerate(lad_static[cols_].itertuples(index=False), 3):
+            for j, v in enumerate(r, 1):
+                c = wst.cell(i, j, float(v) if isinstance(v, (float, np.floating)) else v); c.font = BLK; c.number_format = PCT if cols_[j - 1] in ("intended_change", "retention", "residual_deficiency_pct_of_premium") else NUM
+        wst.column_dimensions["A"].width = 34
+        for cl_ in "BCDEFGHI": wst.column_dimensions[cl_].width = 24
+        wst.sheet_properties.tabColor = "9A9993"; wst.cell(1, 1).fill = GREY
+
+    # ---------------- Checks (controls) ----------------
+    wk = wb.create_sheet("Checks"); wk.cell(1, 1, "Controls and exception checks. REVIEW = needs attention. INFO = expected or informational.").font = BOLD
+    hdr(wk, 3, ["Control", "Result", "Limit", "Status", "Meaning"])
+    n_tot = int(cells.n.sum()); A_tot = float(cells.A.sum())
+    chk = [
+        ("Scenario 2 segments beyond the guardrail, up or down (benchmark scenario)", f'=COUNTIF(Scenario_Inputs!C2:C13,">"&{cap_ref})+COUNTIF(Scenario_Inputs!C2:C13,"<"&-{cap_ref})', "n/a", lambda r: f'=IF(B{r}=0,"PASS","INFO")', "Full technical repricing is a benchmark and is expected to breach."),
+        ("Scenario 3 (Targeted) segments beyond the guardrail", f'=COUNTIF(Scenario_Inputs!D2:D13,">"&{cap_ref})+COUNTIF(Scenario_Inputs!D2:D13,"<"&-{cap_ref})', 0, lambda r: f'=IF(B{r}<=C{r},"PASS","REVIEW")', "A recommended scenario must not breach the proposed guardrail."),
+        ("Scenario 4 (Blended) segments beyond the guardrail", f'=COUNTIF(Scenario_Inputs!E2:E13,">"&{cap_ref})+COUNTIF(Scenario_Inputs!E2:E13,"<"&-{cap_ref})', 0, lambda r: f'=IF(B{r}<=C{r},"PASS","REVIEW")', "A recommended scenario must not breach the proposed guardrail."),
+        ("Smallest expense-and-margin denominator (1 - commission - variable - margin), base and blended commission", f"=1-MAX(MAX(Assumptions!B{r0+1}:B{r0+3}),MAX(Assumptions!D{r0+1}:D{r0+3}))-{ref['var']}-{ref['margin']}", 0.05, lambda r: f'=IF(B{r}>C{r},"PASS","REVIEW")', "Required premium divides by this. Near zero or negative is invalid."),
+        ("Effective base renewal rate between 0% and 100%", f"={ref['r0e']}", 1, lambda r: f'=IF(AND(B{r}>=0,B{r}<=C{r}),"PASS","REVIEW")', "Retention cannot be outside 0 to 100%."),
+        ("Minimum retention not above maximum retention", f"={ref['max_ret']}-{ref['min_ret']}", 0, lambda r: f'=IF(B{r}>=C{r},"PASS","REVIEW")', "Floor must not exceed ceiling."),
+        ("Elasticity, adverse selection and stranded share are non-negative", f"=MIN({ref['elasticity']},{ref['adv']},{ref['stranded']})", 0, lambda r: f'=IF(B{r}>=C{r},"PASS","REVIEW")', "Negative values reverse the direction of the response."),
+        ("Policies in Cells equal the validated 2003 cohort", f"=SUM(Cells!C{r1}:C{rN})", n_tot, lambda r: f'=IF(B{r}=C{r},"PASS","REVIEW")', "Cell data must partition the cohort."),
+        ("Premium in Cells equals the claims-testable premium total", f"=SUM(Cells!D{r1}:D{rN})", A_tot, lambda r: f'=IF(ABS(B{r}-C{r})<1,"PASS","REVIEW")', "Premium reconciliation to the Python pipeline."),
+        ("Lowest retention in any cell, any scenario", "=MIN(" + ",".join(rng(k, "retention") for k in range(4)) + ")", f"={ref['min_ret']}", lambda r: f'=IF(B{r}>=C{r}-0.000001,"PASS","REVIEW")', "Retention must respect the floor."),
+        ("Largest bridge residual (must be zero)", f"=MAX(ABS(Summary!D{rs+3}),ABS(Summary!E{rs+3}),ABS(Summary!C{rs+3}))", 0.001, lambda r: f'=IF(B{r}<C{r},"PASS","REVIEW")', "Components must add to the margin change."),
+        ("Largest difference to the Python engine (margin, premium, retained)", f"=MAX(ABS(Summary!B{pr+5}),ABS(Summary!C{pr+5}),ABS(Summary!D{pr+5}),ABS(Summary!E{pr+5}),ABS(Summary!B{pr+2}),ABS(Summary!E{pr+2}))", 1, lambda r: f'=IF(B{r}<C{r},"PASS","INFO")', "Zero at the published assumptions. A non-zero value after you edit inputs is expected: the Python results are static."),
+    ]
+    for i, (lab, f_, lim_, st, note) in enumerate(chk, 4):
+        wk.cell(i, 1, lab).font = BLK; wk.cell(i, 2, f_).font = BLK; c = wk.cell(i, 3, lim_); c.font = BLUE if not isinstance(lim_, str) else BLK; wk.cell(i, 4, st(i)).font = BOLD; wk.cell(i, 5, note).font = BLK
+        wk.cell(i, 2).number_format = '#,##0.000;(#,##0.000);0'; wk.cell(i, 3).number_format = '#,##0.000;(#,##0.000);0'
+    last_chk = 3 + len(chk)
+    wk.conditional_formatting.add(f"D4:D{last_chk}", CellIsRule(operator="equal", formula=['"REVIEW"'], fill=red))
+    wk.column_dimensions["A"].width = 78; wk.column_dimensions["B"].width = 16; wk.column_dimensions["C"].width = 14; wk.column_dimensions["D"].width = 10; wk.column_dimensions["E"].width = 90
+    wk.sheet_properties.tabColor = "E34948"
+    wsu["A2"] = f'=IF(COUNTIF(Checks!D4:D{last_chk},"REVIEW")=0,"CONTROLS: all pass (see Checks)","CONTROLS: "&COUNTIF(Checks!D4:D{last_chk},"REVIEW")&" item(s) need review (see Checks)")'; wsu["A2"].font = BOLD
+
+    # live recommendation tests on Summary
+    t0 = wsu.max_row + 2; wsu.cell(t0, 1, "Live recommendation tests (change any blue input and read these)").font = BOLD
+    tests = [("Targeted repricing beats no action?", '=IF(D15>0,"Yes","No")'), ("Blended remediation beats no action?", '=IF(E15>0,"Yes","No")'), ("Full technical repricing beats no action?", '=IF(C15>0,"Yes","No")'),
+             ("Highest point-estimate margin change among scenarios 2 to 4", '=INDEX(C3:E3,MATCH(MAX(C15:E15),C15:E15,0))'), ("Scenario 3 guardrail breaches", "=Checks!B5"), ("Scenario 4 guardrail breaches", "=Checks!B6")]
+    for i, (lab, f_) in enumerate(tests, t0 + 1): wsu.cell(i, 1, lab).font = BLK; wsu.cell(i, 2, f_).font = BOLD
+    wsu.cell(t0 + 8, 1, "Point estimates only. Selection in the pipeline uses the pre-set Gate G4 rule on simulated outcomes, not the largest point estimate; this workbook does not rerun the simulation.").font = BLK
+
+    # ---------------- static sheets: banners, tab colours, extra columns ----------------
+    for nm in ("Segments", "Sensitivities"):
+        w_ = wb[nm]; w_.cell(1, 1).value = "STATIC (Python output, does not recalculate). " + str(w_.cell(1, 1).value); w_.cell(1, 1).fill = GREY; w_.sheet_properties.tabColor = "9A9993"
+    s22s = pd.read_csv(TAB / "s22_segment_robustness.csv").set_index("segment") if (TAB / "s22_segment_robustness.csv").exists() else None
+    oos = pd.read_csv(TAB / "s22_repeated_split_ae_by_segment.csv").set_index("segment") if (TAB / "s22_repeated_split_ae_by_segment.csv").exists() else None
+    if s22s is not None:
+        wg = wb["Segments"]; base_c = wg.max_column + 1
+        for j, h in enumerate(["S22 min indication across scenarios", "S22 max indication across scenarios", "Out-of-sample model A/E relative to portfolio (24 splits)"]): 
+            c = wg.cell(2, base_c + j, h); c.font = HDR; c.fill = HFILL; c.alignment = Alignment(wrap_text=True)
+        for i in range(3, wg.max_row + 1):
+            sg_ = wg.cell(i, 2).value
+            if sg_ in s22s.index:
+                for j, v in enumerate([s22s.loc[sg_, "min"], s22s.loc[sg_, "max"], oos.loc[sg_, "relative_to_portfolio"]]):
+                    c = wg.cell(i, base_c + j, float(v)); c.font = BLK; c.number_format = PCT if j < 2 else '0.00'
+        for j in range(3): wg.column_dimensions[L(base_c + j)].width = 22
+    mcs = pd.read_csv(TAB / "s15_monte_carlo_summary.csv"); wm = wb.create_sheet("Simulation")
+    wm.cell(1, 1, "STATIC (Python output, S15). Conditional simulation: outcomes under synthetic distributions, NOT real-world probabilities of success.").font = BOLD; wm.cell(1, 1).fill = GREY
+    mcs2 = mcs.rename(columns={"prob_positive": "share_of_draws_improving (conditional)"}); hdr(wm, 3, list(mcs2.columns))
+    for i, r in enumerate(mcs2.itertuples(index=False), 4):
+        for j, v in enumerate(r, 1): c = wm.cell(i, j, float(v) if isinstance(v, (float, np.floating)) else v); c.font = BLK; c.number_format = '0.0%' if "share" in mcs2.columns[j - 1] or "prob" in mcs2.columns[j - 1] else NUM
+    nm_ = ["Risks the distributions do NOT capture:", "- model-form error beyond the segment-level cost shocks (e.g. a wrong factor structure)", "- competitor reaction and market-wide price moves", "- regulatory or fair-value intervention",
+           "- claims inflation and social-inflation shocks, correlated with lapse behaviour", "- new business, mix drift and multi-year effects", "- reserving surprises on a paid-to-date basis (no ultimate claims in the data)", "- operational failure in implementing the change"]
+    for i, t_ in enumerate(nm_, 9): wm.cell(i, 1, t_).font = BOLD if i == 9 else BLK
+    wm.column_dimensions["A"].width = 34
+    for cl_ in "BCDEFGHI": wm.column_dimensions[cl_].width = 18
+    wm.sheet_properties.tabColor = "9A9993"
+    wlm = wb.create_sheet("Limitations"); lims = ["Limitations (visible by design)", "No exposure period: premium is an annual-basis figure, not earned premium.", "No reserves or ultimate claims: all claims are paid to date; development factors are synthetic.",
+            "No actual commission or expense data: every loading is a synthetic assumption.", "Retention response, adverse selection and realisation are synthetic, not measured.", "One renewal cycle on the 2003 cohort; no new business or growth.",
+            "The held-out cost A/E of 0.88 is explained by split variability in S22; it is not corrected for here. Level uncertainty remains (see Simulation and S22).", "The 2004 data are partial and are used as a diagnostic only.",
+            "French motor is a method demonstration and says nothing about Allianz travel experience."]
+    for i, t_ in enumerate(lims, 1): wlm.cell(i, 1, t_).font = BOLD if i == 1 else BLK
+    wlm.column_dimensions["A"].width = 130
+    for nm_, col_ in (("Summary", "1BAF7A"), ("Cells", "1BAF7A"), ("Assumptions", "2A78D6"), ("Scenario_Inputs", "2A78D6")): wb[nm_].sheet_properties.tabColor = col_
+    order = ["README", "Summary", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Limitations"]
+    wb._sheets = [wb[n] for n in order if n in wb.sheetnames]
+    wb.active = 1
+    meta["checks_rows"] = (4, last_chk); meta["ladder_rows"] = (32, 37); meta["seg"] = SEGID
     wb.save(path)
 
 
@@ -211,7 +359,34 @@ def run():
         for lab, key in (("Volume", "volume"), ("Price", "price"), ("Adverse selection", "adverse_selection"), ("Commission", "commission")):
             r_ = [r for r in range(20, 40) if s.cell(r, 1).value == lab][0]; bd = max(bd, abs(s.cell(r_, 2 + k).value - br.loc[name, key]))
     ck.add("workbook bridge components equal Python bridge within 0.01", bd < 0.01, f"max abs diff {bd:.6f}")
-    save_result(STEP, dict(file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst))
+    # ---- controls, ladder and what-if tests added after review ----------------------------------------------------------------
+    import tempfile, os
+    from openpyxl import load_workbook as lw
+    c0, c1 = meta["checks_rows"]; wk = wb["Checks"]
+    stat = [wk.cell(r, 4).value for r in range(c0, c1 + 1)]
+    ck.add("no control shows REVIEW at the published assumptions", "REVIEW" not in stat, str(stat))
+    ck.add("Summary row 2 reports controls passing", str(s["A2"].value).startswith("CONTROLS: all pass"), str(s["A2"].value))
+    ladp = pd.read_csv(TAB / "s23_rate_action_ladder.csv"); wl = wb["Ladder"]; ld = 0.0
+    for j in range(len(ladp)): ld = max(ld, abs(wl.cell(32 + j, 8).value - ladp.incremental_margin.iloc[j]), abs(wl.cell(32 + j, 7).value - ladp.margin.iloc[j]))
+    ck.add("live ladder reproduces the Python ladder (margin and margin change) within 0.01", ld < 0.01, f"max abs diff {ld:.6f}")
+    sens = pd.read_csv(TAB / "s15_one_at_a_time.csv").set_index("sensitivity")
+
+    def variant(edits):
+        with tempfile.TemporaryDirectory() as td:
+            vp = os.path.join(td, "v.xlsx"); w2 = lw(path)
+            for (sh, addr), val in edits.items(): w2[sh][addr] = val
+            w2.save(vp); recalc(vp); w3 = lw(vp, data_only=True); return w3
+    wa_ = lw(path); shift_cell = [f"B{r}" for r in range(2, 40) if str(wa_["Assumptions"].cell(r, 1).value).startswith("What-if: shift")][0]
+    v = variant({("Assumptions", shift_cell): -0.10}); sv = v["Summary"]
+    row = sens.loc["Base retention 10 points worse (75%)"]; dd = max(abs(sv["C15"].value - row["delta_Full technical repricing"]), abs(sv["D15"].value - row["delta_Targeted repricing"]), abs(sv["E15"].value - row["delta_Blended remediation"]))
+    ck.add("what-if 'retention 10 points worse' in Excel equals the Python engine at base retention 75% (all three strategies) within 0.01", dd < 0.01, f"max abs diff {dd:.6f}")
+    v2 = variant({("Scenario_Inputs", "D2"): 0.30}); a2 = v2["Summary"]["A2"].value
+    ck.add("a Targeted price change above the guardrail turns the control to REVIEW", str(a2).startswith("CONTROLS: 1") or "need review" in str(a2), str(a2))
+    mrow = [r for r in range(2, 40) if wa_["Assumptions"].cell(r, 1).value == "Target underwriting margin"][0]
+    v3 = variant({("Assumptions", f"B{mrow}"): 0.68}); st3 = [v3["Checks"].cell(r, 4).value for r in range(c0, c1 + 1)]
+    ck.add("an impossible expense-and-margin combination is flagged REVIEW", "REVIEW" in st3, str(st3))
+    ck.add("static sheets are labelled STATIC", all(str(wb[n].cell(1, 1).value).startswith("STATIC") for n in ("Segments", "Sensitivities", "Simulation", "Ladder_Stress")))
+    save_result(STEP, dict(file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst, ladder_max_diff=ld, whatif_max_diff=dd))
     log_evidence("S19", "Give underwriters an editable model that recalculates and agrees with the Python engine.", "openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.",
                  "src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx", f"{ck.summary()}. {res.get('total_formulas')} formulas, {res.get('total_errors')} errors; max difference to Python {worst:.6f}.",
                  "Editable levers (retention, adverse selection, commission, expense, claims level, realisation, intended price change) flow through live formulas.", "Lets a pricing or finance reviewer test the recommendation without Python.", "Static sheets (Segments, Sensitivities) do not recalculate. Cell inputs come from the Python pipeline.", "Done", "n/a", "Deck and papers")

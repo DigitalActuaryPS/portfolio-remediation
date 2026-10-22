@@ -193,7 +193,7 @@ def run():
     ex.append(("EX-14", "prem+freq", f"Claims on a guarantee whose mapped premium component is zero: {R['zero_cover_claims_2003']} in 2003 ({R['zero_cover_pct_2003']}% of own-damage claims) but {R['zero_cover_claims_2004']} in 2004 ({R['zero_cover_pct_2004']}%).",
                R["zero_cover_claims_2003"] + R["zero_cover_claims_2004"], None, R["zero_cover_claims_2003"] + R["zero_cover_claims_2004"],
                "Keep all claims. Models carry a cover-held flag. Treat the 2004 matched cohort as exploratory because cover and claim records disagree about ten times more often than in 2003.",
-               "A mid-year change of cover or renewal date would produce this pattern; the source gives no dates to test it.", "Medium"))
+               "A mid-year change of cover or renewal date would produce this pattern; the source gives no policy inception, expiry or cover-change dates to test it (claim occurrence dates do exist).", "Medium"))
     # same IDpol in both years: median recorded premium change (descriptive only, not a tariff change)
     a3 = pu[pu.Year == 2003].set_index("IDpol"); b4 = pu[pu.Year == 2004].set_index("IDpol"); both = a3.index.intersection(b4.index)
     chg = (b4.loc[both, "PremTot"] / a3.loc[both, "PremTot"])

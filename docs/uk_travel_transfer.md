@@ -2,6 +2,22 @@
 
 This translates the motor method to UK travel insurance. It is a design for how to approach the work. It uses no Allianz data, no internal Allianz underwriting guideline and no knowledge of the actual travel portfolio. Regulatory references were checked against the sources linked below on 2026-10-22; rules change, so re-check before use.
 
+## 0. Hypothetical application: a deteriorating travel distribution partner
+
+**This is a worked scenario, not a finding. No Allianz data, partner or result is used or implied. Every figure that such a case would need is something to request, not something known.**
+
+Suppose a travel distribution partner's loss ratio has worsened over two or three accident periods. The same chain applies, with a different first question each step:
+
+| Step | Question | Evidence to request | Owner |
+|---|---|---|---|
+| Data | Is the deterioration real or a reporting or exposure artefact? | Monthly earned premium (needed; absent in the motor data), policy and trip dates, claim report and payment dates | Pricing, Reserving |
+| Medical costs | Is it frequency, severity or a few large medical and repatriation claims? | Large-claim files, assistance-network invoices, destination and age mix | Claims |
+| Cancellation claims | Is it seasonal, event-driven or a cover or terms change? | Cancellation claims by reason and booking lead time, wording changes | Claims, Product |
+| Rate adequacy | Is price below technical cost by benefit, destination and age band, on an ultimate basis? | Development triangles, benefit-level tariffs, implemented rate changes | Pricing, Reserving |
+| Distribution economics | Do partner terms and remuneration still give fair value and a sustainable margin? | Contract terms, commission and fees, volumes, retention, value-assessment evidence | Distribution, Compliance |
+
+Decision logic carried over from the motor study: act first where the indication is credible and stable under stress, phase customer price changes against a fairness guardrail agreed with Compliance, state which results are observed and which are conditional, and set stop triggers before release. Whether the right lever is rate, terms, cover, claims handling or the partner contract is a finding the data would have to support. It is not assumed here.
+
 ## 1. What carries over
 
 The sequence Data, Diagnosis, Root causes, Technical pricing, Remediation options, Commercial impact, Decision, Implementation, Monitoring is product-neutral. What changes is the unit of analysis: benefits (not one claim type), earned exposure in days, development snapshots, and partner contracts that actually exist.

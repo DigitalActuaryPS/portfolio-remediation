@@ -16,7 +16,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S03 data quality
-- **Logged (UTC):** 2026-10-22 08:06:01
+- **Logged (UTC):** 2026-10-22 14:25:38
 
 ## S03
 
@@ -30,7 +30,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S04 reconciliation
-- **Logged (UTC):** 2026-10-22 08:06:03
+- **Logged (UTC):** 2026-10-22 14:25:39
 
 ## S04
 
@@ -44,7 +44,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** G1: conditional pass (2003 validated cohort only)
 - **Next action:** S05 metric definitions
-- **Logged (UTC):** 2026-10-22 08:06:06
+- **Logged (UTC):** 2026-10-22 14:25:43
 
 ## S05
 
@@ -58,7 +58,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S06 baseline
-- **Logged (UTC):** 2026-10-22 08:06:07
+- **Logged (UTC):** 2026-10-22 14:25:44
 
 ## S06
 
@@ -72,7 +72,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S07 claims diagnosis
-- **Logged (UTC):** 2026-10-22 08:06:09
+- **Logged (UTC):** 2026-10-22 14:25:49
 
 ## S07
 
@@ -86,7 +86,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S08 channel and rating factors
-- **Logged (UTC):** 2026-10-22 08:06:16
+- **Logged (UTC):** 2026-10-22 14:25:53
 
 ## S08
 
@@ -100,7 +100,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S09 modelling
-- **Logged (UTC):** 2026-10-22 08:06:30
+- **Logged (UTC):** 2026-10-22 14:26:09
 
 ## S09
 
@@ -114,7 +114,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** G2: CONDITIONAL PASS
 - **Decision gate:** S10 premium structure
 - **Next action:** 
-- **Logged (UTC):** 2026-10-22 08:09:21
+- **Logged (UTC):** 2026-10-22 14:29:55
 
 ## S10
 
@@ -128,7 +128,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S11 conditional technical pricing
-- **Logged (UTC):** 2026-10-22 08:09:25
+- **Logged (UTC):** 2026-10-22 14:30:03
 
 ## S11
 
@@ -142,21 +142,35 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** G3 (after S12)
 - **Next action:** S12 prioritisation
-- **Logged (UTC):** 2026-10-22 08:09:27
+- **Logged (UTC):** 2026-10-22 14:30:07
+
+## S22
+
+- **Objective:** Challenge the held-out A/E of 0.88 and test whether SEG05 survives recalibration and alternative specifications.
+- **Action:** Recomputed the A/E from raw data, decomposed the gap, tested level difference between halves, repeated 24 grouped splits, derived a train-only calibration factor, and re-derived every segment indication under 24+ scenarios. Decision rules were written before results.
+- **Code / file:** `src/model_challenge/step22_model_challenge.py; outputs/tables/s22_*.csv`
+- **Validation:** 15/15 checks passed
+- **Result:** Test A/E 0.883; repeated-split mean 0.994 (sd 0.087); train-only calibration factor 1.000; SEG05 base +31.5%, range +19.6% to +43.4%.
+- **Business meaning:** Separates a calculation error from a split artefact from real bias, and tests the main recommendation against it.
+- **Limitations:** Specs fixed from the original train partition; a different selection could change results. Indications stay conditional on synthetic loadings.
+- **Status:** Done
+- **Decision gate:** G2/G3 revisit
+- **Next action:** S23 rate-action ladder
+- **Logged (UTC):** 2026-10-22 14:31:38
 
 ## S12
 
 - **Objective:** Rank segments on an explicit, weighted scorecard and decide whether the evidence supports remediation design (Gate G3).
 - **Action:** Eight-criterion weighted scorecard (weights are synthetic), action rules driven by reliability, sign stability and model-experience agreement, fairness cycles at the 15% cap, channel and region view of the same indication.
 - **Code / file:** `src/remediation/step12_prioritise.py; outputs/tables/s12_*.csv; outputs/charts/s12_priority_map.png`
-- **Validation:** 3/3 checks passed. Gate G3 criteria: 7 of 7 met.
+- **Validation:** 3/3 checks passed. Gate G3 criteria: 8 of 8 met.
 - **Result:** 1 segment(s) (3,072 policies) meet the act-now test, shortfall 213,476. Action mix: {'Hold: no unconditional cut': 3, 'Monitor': 3, 'Phase: partial increase with monitoring': 3, 'Investigate before acting': 2, 'Act: phased increase': 1}. Segment indications span 140 points; channel indications span 13.7 points.
 - **Business meaning:** The mispricing is in cheap-vehicle and bonus-malus cells, not in a channel. Reductions in over-priced segments do not survive a claims stress, so the case is for targeted increases and conditional, not unconditional, decreases.
 - **Limitations:** Scorecard weights and feasibility scores are judgement. Reliability thresholds are conventional, not calibrated to this book.
 - **Status:** Done
 - **Decision gate:** Conditional pass: proceed to targeted remediation design. Do not approve unconditional rate reductions.
 - **Next action:** S13 remediation options
-- **Logged (UTC):** 2026-10-22 08:09:27
+- **Logged (UTC):** 2026-10-22 14:31:38
 
 ## S13
 
@@ -170,7 +184,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S14 scenario model
-- **Logged (UTC):** 2026-10-22 08:09:27
+- **Logged (UTC):** 2026-10-22 14:31:39
 
 ## S14
 
@@ -184,21 +198,35 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** G4 (after S15)
 - **Next action:** S15 stress testing
-- **Logged (UTC):** 2026-10-22 08:09:28
+- **Logged (UTC):** 2026-10-22 14:31:40
 
 ## S15
 
 - **Objective:** Test whether each strategy survives adverse conditions and choose the most defensible one, not the largest point estimate.
-- **Action:** 19 one-at-a-time sensitivities, named Base/Downside/Severe scenarios, 2,000-draw Monte Carlo on synthetic distributions, break-even solves, pre-set Gate G4 rule, contingency triggers.
+- **Action:** 21 one-at-a-time sensitivities, named Base/Downside/Severe scenarios, 2,000-draw conditional simulation on synthetic distributions (common claims-level, segment cost, retention, elasticity, adverse-selection, realisation, expense, delay, large-loss, commission draws), break-even solves, pre-set Gate G4 rule, contingency triggers.
 - **Code / file:** `src/commercial_scenarios/step15_stress.py; outputs/tables/s15_*.csv; outputs/charts/s15_*.png`
 - **Validation:** 4/4 checks passed. Gate rule thresholds were written to config before S15 was executed (judgement values; the evidence threshold decides between Targeted and Blended, see docs).
-- **Result:** Selected: Targeted repricing. Largest point estimate: Blended remediation. Full technical repricing P10 -222,321, P(gain) 6%; Targeted repricing P10 16,065, P(gain) 100%; Blended remediation P10 48,067, P(gain) 100%
+- **Result:** Selected: Targeted repricing. Largest point estimate: Blended remediation. Full technical repricing P10 -235,197, share of draws above zero 9%; Targeted repricing P10 8,592, share of draws above zero 98%; Blended remediation P10 28,596, share of draws above zero 99%
 - **Business meaning:** The recommended strategy is the one that keeps its gain across assumptions and stays within the fairness cap, even where another has a higher base-case gain.
-- **Limitations:** All stress distributions and thresholds are synthetic judgement. The Monte Carlo is not a probability forecast of real outcomes.
+- **Limitations:** All stress distributions and thresholds are synthetic judgement. The simulation reports outcomes conditional on these distributions; it is not a probability forecast of real outcomes.
 - **Status:** Done
 - **Decision gate:** Recommend Targeted repricing: highest 10th-percentile outcome among strategies that meet the fairness, probability, severe-loss and evidence tests.
 - **Next action:** S16 operating model
-- **Logged (UTC):** 2026-10-22 08:11:32
+- **Logged (UTC):** 2026-10-22 14:34:18
+
+## S23
+
+- **Objective:** Separate the technical indication from the recommended action, explain why strategies rank as they do, and test the ranking against retention and decision-threshold alternatives.
+- **Action:** Rate ladder (none, 5, 10, 15, 20, full) with retention and stress cases; decomposition of Full technical repricing into increases and decreases; Blended gain by segment; 12-cell retention grid; 140-cell threshold grid; surplus-segment evidence table.
+- **Code / file:** `src/commercial_scenarios/step23_rate_ladder.py; outputs/tables/s23_*.csv; outputs/charts/s23_rate_ladder.png`
+- **Validation:** 3/3 checks passed
+- **Result:** Best base step Full indicated correction (+32%); best severe step Full indicated correction (+32%); Blended gain from reliable segments 39%; Full technical: Increases only 322,567; Decreases only -589,231; Both (Full technical repricing) -266,664
+- **Business meaning:** The 15% is a guardrail. The ladder shows what each step buys and costs; moving past 15% needs evidence listed in the scenario sensitivity report.
+- **Limitations:** Synthetic retention response and adverse selection; one renewal cycle; thresholds are judgements.
+- **Status:** Done
+- **Decision gate:** G4 context
+- **Next action:** S16 operating model
+- **Logged (UTC):** 2026-10-22 14:34:20
 
 ## S16
 
@@ -212,7 +240,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S17 monitoring
-- **Logged (UTC):** 2026-10-22 08:11:32
+- **Logged (UTC):** 2026-10-22 14:34:21
 
 ## S17
 
@@ -226,7 +254,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** S18 UK travel transfer
-- **Logged (UTC):** 2026-10-22 08:11:33
+- **Logged (UTC):** 2026-10-22 14:34:21
 
 ## S18
 
@@ -240,46 +268,186 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Deliverables
-- **Logged (UTC):** 2026-10-22 08:11:33
+- **Logged (UTC):** 2026-10-22 14:34:21
 
 ## S19
 
 - **Objective:** Give underwriters an editable model that recalculates and agrees with the Python engine.
 - **Action:** openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.
 - **Code / file:** `src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx`
-- **Validation:** 4/4 checks passed. 2399 formulas, 0 errors; max difference to Python 0.000000.
+- **Validation:** 11/11 checks passed. 2726 formulas, 0 errors; max difference to Python 0.000000.
 - **Result:** Editable levers (retention, adverse selection, commission, expense, claims level, realisation, intended price change) flow through live formulas.
 - **Business meaning:** Lets a pricing or finance reviewer test the recommendation without Python.
 - **Limitations:** Static sheets (Segments, Sensitivities) do not recalculate. Cell inputs come from the Python pipeline.
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Deck and papers
-- **Logged (UTC):** 2026-10-22 08:11:35
+- **Logged (UTC):** 2026-10-22 14:34:30
 
 ## S20
 
 - **Objective:** Package the decision for leadership.
-- **Action:** 10 main slides plus 4 appendix slides built with pptxgenjs from deck_data.json (all numbers pulled from key_results and tables).
-- **Code / file:** `src/reporting/step20_deck.py; presentation/build_deck.js; presentation/portfolio_remediation_deck.pptx`
-- **Validation:** 6/6 checks passed. Deck validated and numbers reconciled to key_results.
-- **Result:** Lead with the recommendation, show the evidence for and against, state limits and what is assumed.
-- **Business meaning:** A decision-ready narrative that does not oversell the model.
-- **Limitations:** Static images of charts; edit via config and rebuild.
+- **Action:** Nine main slides plus technical appendix built with pptxgenjs from deck_data.json; every number and speaker note generated from key_results and tables.
+- **Code / file:** `src/reporting/step20_deck.py; presentation/build_deck.js; presentation/deck_data.json`
+- **Validation:** 8/8 checks passed. Deck validated and numbers reconciled to key_results.
+- **Result:** One conclusion per slide; conditional language; technical detail in the appendix.
+- **Business meaning:** A decision narrative that does not oversell the model.
+- **Limitations:** Status: built
 - **Status:** Done
 - **Decision gate:** n/a
-- **Next action:** Executive paper and docs
-- **Logged (UTC):** 2026-10-22 08:11:36
+- **Next action:** 
+- **Logged (UTC):** 2026-10-22 14:34:32
 
 ## S21
 
 - **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
-- **Action:** 16 markdown documents generated from key_results.json and tables.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
 - **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
-- **Validation:** 18/18 checks passed.
+- **Validation:** 24/25 checks passed.
 - **Result:** Every figure in the papers is read from results, not typed.
 - **Business meaning:** Reviewers get one consistent narrative.
 - **Limitations:** Generated text; edit the generator.
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-22 08:11:36
+- **Logged (UTC):** 2026-10-22 14:34:32
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:34:41
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:34:41
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:34:46
+
+## S20
+
+- **Objective:** Package the decision for leadership.
+- **Action:** Nine main slides plus technical appendix built with pptxgenjs from deck_data.json; every number and speaker note generated from key_results and tables.
+- **Code / file:** `src/reporting/step20_deck.py; presentation/build_deck.js; presentation/deck_data.json`
+- **Validation:** 8/8 checks passed. Deck validated and numbers reconciled to key_results.
+- **Result:** One conclusion per slide; conditional language; technical detail in the appendix.
+- **Business meaning:** A decision narrative that does not oversell the model.
+- **Limitations:** Status: built
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** 
+- **Logged (UTC):** 2026-10-22 14:34:56
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:34:57
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:35:10
+
+## S18
+
+- **Objective:** Translate the method to UK travel insurance without pretending access to Allianz data or guidelines.
+- **Action:** Mapping table, 12-item data requirement list, regulatory table with verification status; sources fetched from FCA Handbook, FCA policy statements and legislation.gov.uk.
+- **Code / file:** `src/remediation/step18_uk_travel.py; docs/uk_travel_transfer.md; outputs/tables/s18_*.csv`
+- **Validation:** 3/3 checks passed. Each reference carries a URL and a verification status.
+- **Result:** Method transfers; the inputs do not. Fair value, product governance, signposting and sex-neutral pricing apply; the ICOBS 6B renewal rule is documented for motor and home and its travel scope is flagged as unconfirmed.
+- **Business meaning:** Shows what to ask for before doing the work, and which rules shape the remedy.
+- **Limitations:** Age and disability exceptions and travel-specific renewal rules not verified. No Allianz information used.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Deliverables
+- **Logged (UTC):** 2026-10-22 14:35:18
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:35:19
+
+## S18
+
+- **Objective:** Translate the method to UK travel insurance without pretending access to Allianz data or guidelines.
+- **Action:** Mapping table, 12-item data requirement list, regulatory table with verification status; sources fetched from FCA Handbook, FCA policy statements and legislation.gov.uk.
+- **Code / file:** `src/remediation/step18_uk_travel.py; docs/uk_travel_transfer.md; outputs/tables/s18_*.csv`
+- **Validation:** 3/3 checks passed. Each reference carries a URL and a verification status.
+- **Result:** Method transfers; the inputs do not. Fair value, product governance, signposting and sex-neutral pricing apply; the ICOBS 6B renewal rule is documented for motor and home and its travel scope is flagged as unconfirmed.
+- **Business meaning:** Shows what to ask for before doing the work, and which rules shape the remedy.
+- **Limitations:** Age and disability exceptions and travel-specific renewal rules not verified. No Allianz information used.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Deliverables
+- **Logged (UTC):** 2026-10-22 14:35:27
+
+## S21
+
+- **Objective:** Write the decision documents from the analysis outputs so they cannot drift.
+- **Action:** 21 markdown documents generated from key_results.json and tables.
+- **Code / file:** `src/reporting/step21_docs.py; docs/*.md`
+- **Validation:** 25/25 checks passed.
+- **Result:** Every figure in the papers is read from results, not typed.
+- **Business meaning:** Reviewers get one consistent narrative.
+- **Limitations:** Generated text; edit the generator.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Tests, CI, README
+- **Logged (UTC):** 2026-10-22 14:35:28

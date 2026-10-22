@@ -631,6 +631,18 @@
         "sev_factors": []
       }
     },
+    "train_mean_severity": {
+      "TPL": 1440.2206085753803,
+      "Windscreen": 284.8427167113494,
+      "Damage": 1960.09,
+      "Theft": 1823.2742857142857
+    },
+    "test_mean_severity": {
+      "TPL": 1292.9490445859872,
+      "Windscreen": 267.97091722595076,
+      "Damage": 1890.7837837837837,
+      "Theft": 1492.8333333333333
+    },
     "test_cost": {
       "actual": 1260059.0,
       "expected": 1426704.188205908,
@@ -1376,6 +1388,110 @@
     ],
     "breakeven_claims_level_for_zero_portfolio_change": 1.0673401846619965
   },
+  "S22": {
+    "ae_test": 0.8831956970593423,
+    "ci_s09": [
+      0.7770612100538735,
+      0.9878986537362702
+    ],
+    "gap_tpl_share": 0.4326293621779723,
+    "test_over_train_cost_per_policy": {
+      "ratio": 0.8832540007161636,
+      "lo": 0.759534743511364,
+      "hi": 1.0231068249521784
+    },
+    "tpl_severity": {
+      "train_mean": 1440.2206085753803,
+      "test_mean": 1292.9490445859872,
+      "welch_p": 0.21257558388728998,
+      "mwu_p": 0.8383886931122342,
+      "test_top5_share": 0.12896257506416478,
+      "train_top5_share": 0.06931568325315153
+    },
+    "calibration": {
+      "intercept_only_ae": 0.8831956970593421,
+      "ae_lo": 0.782090848597082,
+      "ae_hi": 0.9973708817886909,
+      "slope": 1.5631977501425272,
+      "slope_se": 0.26152872876928396,
+      "slope_lo": 1.0506014417547305,
+      "slope_hi": 2.075794058530324
+    },
+    "repeated": {
+      "n": 24,
+      "mean": 0.9937345382824442,
+      "sd": 0.08700652536135567,
+      "p05": 0.8544740889076654,
+      "p50": 0.9924386194517616,
+      "p95": 1.1288102368589714,
+      "share_below_0_90": 0.16666666666666666,
+      "share_below_1": 0.5416666666666666,
+      "original_percentile": 0.16666666666666666
+    },
+    "train_only_calibration": {
+      "factor": 1.0000671585556644,
+      "fold_ae": [
+        1.1465511847391396,
+        0.854768036967621,
+        1.1298978097891494,
+        0.9691096772763337,
+        0.9129941333861089
+      ],
+      "se": 0.058280252967341635,
+      "z": 0.0011523380947239274,
+      "applied_to_test_ae": 0.8831363868951437
+    },
+    "level_recalibration_applied": false,
+    "seg05": {
+      "segment": "SEG05",
+      "base": 0.3150082174813198,
+      "min": 0.19641183169658372,
+      "max": 0.43360460326605565,
+      "median": 0.306370224541453,
+      "share_at_least_10pct": 1.0,
+      "share_at_least_15pct": 1.0,
+      "n_scenarios": 21
+    },
+    "seg05_ci": {
+      "Base": [
+        0.19742232277787278,
+        0.44575692134822625
+      ],
+      "Model x 0.88": [
+        0.14192508971284398,
+        0.37870163196513934
+      ]
+    },
+    "seg05_oos": {
+      "pooled_ae": 0.9474107013880251,
+      "relative_to_portfolio": 0.9555542530872738,
+      "p05": 0.683375724028121,
+      "p95": 1.2890027364964811
+    },
+    "seg05_2004_relative_ae": 1.047310951255701,
+    "portfolio_2004_ae_diagnostic": 1.3487768276110486,
+    "seg05_decision": {
+      "a_interval_excludes_zero_both": true,
+      "b_at_least_10pct_in_80pct_of_scenarios": true,
+      "c_oos_ae_not_materially_below_portfolio": true,
+      "remains_candidate": true,
+      "calibrated_indication": 0.2615982092560951
+    },
+    "segments_robust": {
+      "SEG01": true,
+      "SEG02": false,
+      "SEG03": true,
+      "SEG04": true,
+      "SEG05": true,
+      "SEG06": true,
+      "SEG07": true,
+      "SEG08": false,
+      "SEG09": true,
+      "SEG10": true,
+      "SEG11": true,
+      "SEG12": true
+    }
+  },
   "S12": {
     "gate_G3": "Conditional pass: proceed to targeted remediation design. Do not approve unconditional rate reductions.",
     "gate_G3_criteria": [
@@ -1393,6 +1509,11 @@
         "criterion": "At least one actionable segment is robust to every one-at-a-time sensitivity",
         "met": true,
         "evidence": "1 segment(s): SEG05"
+      },
+      {
+        "criterion": "Out-of-sample model A/E in the actionable segments is not materially below the portfolio level (S22 repeated splits)",
+        "met": true,
+        "evidence": "SEG05 0.96"
       },
       {
         "criterion": "Model agrees with observed experience in the actionable segments",
@@ -1889,33 +2010,36 @@
     "mc": [
       {
         "strategy": "2 Full technical repricing",
-        "mean": -104916.7144,
-        "p10": -222321.2145,
-        "p50": -91056.6752,
-        "p90": -13748.5354,
-        "prob_positive": 0.0575,
-        "worst": -355286.3197,
-        "prob_margin_negative": 0.1305
+        "mean": -112277.6583,
+        "p05": -275302.132,
+        "p10": -235196.6256,
+        "p50": -101856.4067,
+        "p90": -5600.6936,
+        "prob_positive": 0.09,
+        "worst": -450773.4592,
+        "prob_margin_negative": 0.3005
       },
       {
         "strategy": "3 Targeted repricing",
-        "mean": 28450.9307,
-        "p10": 16065.1957,
-        "p50": 27662.3352,
-        "p90": 41944.8401,
-        "prob_positive": 1.0,
-        "worst": 5799.5852,
-        "prob_margin_negative": 0.0815
+        "mean": 24390.8336,
+        "p05": 4885.8927,
+        "p10": 8592.0131,
+        "p50": 23620.1844,
+        "p90": 41965.084,
+        "prob_positive": 0.9805,
+        "worst": -11030.341,
+        "prob_margin_negative": 0.2305
       },
       {
         "strategy": "4 Blended remediation",
-        "mean": 81200.7149,
-        "p10": 48067.4625,
-        "p50": 79457.143,
-        "p90": 118538.5053,
-        "prob_positive": 1.0,
-        "worst": 15793.3827,
-        "prob_margin_negative": 0.065
+        "mean": 70627.3221,
+        "p05": 19207.718,
+        "p10": 28596.0009,
+        "p50": 67726.7426,
+        "p90": 116991.2771,
+        "prob_positive": 0.9905,
+        "worst": -20553.2726,
+        "prob_margin_negative": 0.214
       }
     ],
     "mc_draws": 2000,
@@ -1934,8 +2058,8 @@
       {
         "strategy": "2 Full technical repricing",
         "base_delta": -266663.7423,
-        "mc_p10": -222321.2145,
-        "mc_prob_positive": 0.0575,
+        "mc_p10": -235196.6256,
+        "mc_prob_positive": 0.09,
         "severe_delta": -37275.1296,
         "severe_delta_pct_premium": -0.0041,
         "cap_breaches": 9,
@@ -1952,8 +2076,8 @@
       {
         "strategy": "3 Targeted repricing",
         "base_delta": 42638.8061,
-        "mc_p10": 16065.1957,
-        "mc_prob_positive": 1.0,
+        "mc_p10": 8592.0131,
+        "mc_prob_positive": 0.9805,
         "severe_delta": 14262.2327,
         "severe_delta_pct_premium": 0.0016,
         "cap_breaches": 0,
@@ -1970,8 +2094,8 @@
       {
         "strategy": "4 Blended remediation",
         "base_delta": 124684.1895,
-        "mc_p10": 48067.4625,
-        "mc_prob_positive": 1.0,
+        "mc_p10": 28596.0009,
+        "mc_prob_positive": 0.9905,
         "severe_delta": 38116.3963,
         "severe_delta_pct_premium": 0.0042,
         "cap_breaches": 0,
@@ -1990,6 +2114,241 @@
     "largest_point_estimate_strategy": "4 Blended remediation",
     "selection_differs_from_max_point_estimate": true,
     "gate_G4": "Recommend Targeted repricing: highest 10th-percentile outcome among strategies that meet the fairness, probability, severe-loss and evidence tests."
+  },
+  "S23": {
+    "segment": "SEG05",
+    "ladder": [
+      {
+        "rate_action": "No change",
+        "intended_change": 0.0,
+        "effective_change": 0.0,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.85,
+        "policies_retained": 2611.2,
+        "premium": 576032.42,
+        "claims": 427086.7878,
+        "margin": -94904.0938,
+        "margin_pct": -0.1648,
+        "incremental_margin": 0.0,
+        "required_premium": 766348.9043,
+        "residual_deficiency": 190316.4843,
+        "residual_deficiency_pct_of_premium": 0.3304,
+        "avg_increase_per_policy": 0.0,
+        "incremental_margin__Retention 10 points worse": 0.0,
+        "incremental_margin__High elasticity (1.5)": 0.0,
+        "incremental_margin__Downside": 0.0,
+        "incremental_margin__Severe adverse": 0.0,
+        "marginal_vs_previous": NaN
+      },
+      {
+        "rate_action": "+5%",
+        "intended_change": 0.05,
+        "effective_change": 0.045,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.805,
+        "policies_retained": 2472.96,
+        "premium": 570085.7324,
+        "claims": 409026.6693,
+        "margin": -79278.6566,
+        "margin_pct": -0.1391,
+        "incremental_margin": 15625.4372,
+        "required_premium": 735905.6451,
+        "residual_deficiency": 165819.9127,
+        "residual_deficiency_pct_of_premium": 0.2909,
+        "avg_increase_per_policy": 9.927,
+        "incremental_margin__Retention 10 points worse": 14055.9907,
+        "incremental_margin__High elasticity (1.5)": 14556.421,
+        "incremental_margin__Downside": 6657.4808,
+        "incremental_margin__Severe adverse": 4720.9497,
+        "marginal_vs_previous": 15625.4372
+      },
+      {
+        "rate_action": "+10%",
+        "intended_change": 0.1,
+        "effective_change": 0.09,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.76,
+        "policies_retained": 2334.72,
+        "premium": 561394.4197,
+        "claims": 390457.8151,
+        "margin": -65065.7213,
+        "margin_pct": -0.1159,
+        "incremental_margin": 29838.3725,
+        "required_premium": 704679.7155,
+        "residual_deficiency": 143285.2958,
+        "residual_deficiency_pct_of_premium": 0.2552,
+        "avg_increase_per_policy": 19.8541,
+        "incremental_margin__Retention 10 points worse": 26699.4796,
+        "incremental_margin__High elasticity (1.5)": 27375.6411,
+        "incremental_margin__Downside": 13184.0603,
+        "incremental_margin__Severe adverse": 9475.0273,
+        "marginal_vs_previous": 14212.9354
+      },
+      {
+        "rate_action": "+15% (proposed guardrail)",
+        "intended_change": 0.15,
+        "effective_change": 0.135,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.715,
+        "policies_retained": 2196.48,
+        "premium": 549958.4819,
+        "claims": 371380.2251,
+        "margin": -52265.2877,
+        "margin_pct": -0.095,
+        "incremental_margin": 42638.8061,
+        "required_premium": 672671.1155,
+        "residual_deficiency": 122712.6336,
+        "residual_deficiency_pct_of_premium": 0.2231,
+        "avg_increase_per_policy": 29.7811,
+        "incremental_margin__Retention 10 points worse": 37930.4667,
+        "incremental_margin__High elasticity (1.5)": 38457.6603,
+        "incremental_margin__Downside": 19579.7387,
+        "incremental_margin__Severe adverse": 14262.2327,
+        "marginal_vs_previous": 12800.4335
+      },
+      {
+        "rate_action": "+20%",
+        "intended_change": 0.2,
+        "effective_change": 0.18,
+        "above_guardrail": true,
+        "policies": 3072,
+        "retention": 0.67,
+        "policies_retained": 2058.24,
+        "premium": 535777.9191,
+        "claims": 351793.8994,
+        "margin": -40877.356,
+        "margin_pct": -0.0763,
+        "incremental_margin": 54026.7378,
+        "required_premium": 639879.8452,
+        "residual_deficiency": 104101.9261,
+        "residual_deficiency_pct_of_premium": 0.1943,
+        "avg_increase_per_policy": 39.7081,
+        "incremental_margin__Retention 10 points worse": 47748.952,
+        "incremental_margin__High elasticity (1.5)": 47802.4786,
+        "incremental_margin__Downside": 25844.5158,
+        "incremental_margin__Severe adverse": 19082.5659,
+        "marginal_vs_previous": 11387.9317
+      },
+      {
+        "rate_action": "Full indicated correction (+32%)",
+        "intended_change": 0.315,
+        "effective_change": 0.2835,
+        "above_guardrail": true,
+        "policies": 3072,
+        "retention": 0.5665,
+        "policies_retained": 1740.2653,
+        "premium": 492743.1789,
+        "claims": 304811.245,
+        "margin": -20044.3358,
+        "margin_pct": -0.0407,
+        "incremental_margin": 74859.758,
+        "required_premium": 561483.9401,
+        "residual_deficiency": 68740.7611,
+        "residual_deficiency_pct_of_premium": 0.1395,
+        "avg_increase_per_policy": 62.5419,
+        "incremental_margin__Retention 10 points worse": 64971.9874,
+        "incremental_margin__High elasticity (1.5)": 62703.6196,
+        "incremental_margin__Downside": 39757.7026,
+        "incremental_margin__Severe adverse": 30295.8599,
+        "marginal_vs_previous": 20833.0202
+      }
+    ],
+    "best_step_base": "Full indicated correction (+32%)",
+    "best_step_severe": "Full indicated correction (+32%)",
+    "full_decomposition": {
+      "Increases only": {
+        "segments": 7.0,
+        "margin_vs_no_action": 322567.09,
+        "premium_vs_no_action": -391398.87,
+        "policies_retained_vs_no_action": -4151.07
+      },
+      "Decreases only": {
+        "segments": 5.0,
+        "margin_vs_no_action": -589230.83,
+        "premium_vs_no_action": -271356.39,
+        "policies_retained_vs_no_action": 1868.43
+      },
+      "Both (Full technical repricing)": {
+        "segments": 12.0,
+        "margin_vs_no_action": -266663.74,
+        "premium_vs_no_action": -662755.26,
+        "policies_retained_vs_no_action": -2282.64
+      }
+    },
+    "blended_gain_from_reliable_segments_share": 0.38780741857918016,
+    "blended_commission_component": 11451.555017403289,
+    "ranking_grid": {
+      "cells": 12,
+      "targeted_positive": 12,
+      "blended_positive": 12,
+      "full_positive": 0,
+      "blended_best": 12,
+      "targeted_best": 0,
+      "full_best": 0
+    },
+    "threshold_selection_counts": {
+      "Targeted repricing": 80,
+      "Blended remediation": 32,
+      "No action": 28
+    },
+    "threshold_cells": 140,
+    "blended_evidence_share": 0.3888537564479814,
+    "selection_by_evidence_threshold": {
+      "0.25": "Blended remediation",
+      "0.35": "Blended remediation",
+      "0.4": "Targeted repricing",
+      "0.5": "Targeted repricing",
+      "0.7": "Targeted repricing",
+      "0.9": "Targeted repricing",
+      "1.0": "Targeted repricing"
+    },
+    "surplus_segments": [
+      {
+        "segment": "SEG01",
+        "policies": 5777,
+        "ind_blended": -0.1809,
+        "Z": 0.9196,
+        "status": "Credible surplus under every S22 scenario; flips only at +35% claims",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG04",
+        "policies": 3131,
+        "ind_blended": -0.2169,
+        "Z": 0.6527,
+        "status": "Credible surplus under every S22 scenario; flips only at +35% claims",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG11",
+        "policies": 1412,
+        "ind_blended": -0.399,
+        "Z": 0.4437,
+        "status": "Not credible enough for a decision",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG03",
+        "policies": 4098,
+        "ind_blended": -0.1194,
+        "Z": 0.6932,
+        "status": "Credible surplus under every S22 scenario; flips only at +35% claims",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG02",
+        "policies": 4464,
+        "ind_blended": -0.0668,
+        "Z": 0.7703,
+        "status": "Not credible enough for a decision",
+        "share_scenarios_negative": 0.8095
+      }
+    ],
+    "surplus_credible_policies": 13006
   },
   "S16": {
     "n_risks": 14,
@@ -2025,7 +2384,7 @@
   },
   "S17": {
     "file": "dashboard/portfolio_monitor.html",
-    "size_mb": 5.0,
+    "size_mb": 5.01,
     "views": [
       "Executive",
       "Technical",
@@ -2049,14 +2408,17 @@
   },
   "S19": {
     "file": "excel/portfolio_remediation_model.xlsx",
-    "formulas": 2399,
-    "max_diff": 5.587935447692871e-09
+    "formulas": 2726,
+    "max_diff": 5.587935447692871e-09,
+    "ladder_max_diff": 6.002665031701326e-11,
+    "whatif_max_diff": 4.94765117764473e-10
   },
   "S20": {
     "file": "presentation/portfolio_remediation_deck.pptx",
-    "slides": 14
+    "slides": 20,
+    "main_slides": 9
   },
   "S21": {
-    "docs": 16
+    "docs": 21
   }
 }

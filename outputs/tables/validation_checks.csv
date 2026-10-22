@@ -112,6 +112,21 @@ S11,"blended claims plus fixed expense, grossed up, equals blended required prem
 S11,policy-level blended required sums to segment table,True,
 S11,break-even claims multiplier reproduces portfolio adequacy,True,
 S11,base scenario in sensitivity table equals base indication,True,
+S22,test actual cost recomputed from raw policy table equals the S09 figure,True,"1,260,059"
+S22,test expected cost rebuilt from components equals the S09 figure,True,"1,426,704"
+S22,actual rebuilt from guarantees equals total capped payments,True,
+S22,"A/E numerator and denominator are on the same basis (capped at 30,000, no large-loss load, same policies)",True,both sides capped; load excluded from both
+S22,train and test share no policyholder stem,True,
+S22,A/E reproduces,True,0.8832
+S22,component expected sums to total expected,True,
+S22,component actual sums to total actual,True,
+S22,two-half level comparison computed,True,
+S22,calibration factor estimated without the test partition (train-only folds),True,1.000
+S22,2004 matched cohort fully mapped to 2003 segments,True,
+S22,SEG05 identified by its rule,True,SEG05
+S22,base scenario reproduces S11 blended indication for every segment,True,
+S22,scenario table has every segment and at least 20 scenarios,True,"(21, 12)"
+S22,repeated splits all produced finite A/E,True,24 splits
 S12,weights sum to 1,True,
 S12,channel indications reconcile to portfolio,True,
 S12,segment priorities cover every segment once,True,
@@ -143,6 +158,9 @@ S15,base sensitivity row equals S14 result,True,
 S15,Monte Carlo has requested draws,True,
 S15,selection is eligible under the pre-set rule,True,
 S15,selection ignores point-estimate rank (rule uses P10 among eligible),True,
+S23,no-change row has zero incremental margin,True,
+S23,ladder row at the guardrail equals the Targeted scenario for this segment,True,
+S23,+15% ladder row reconciles to S14 Targeted margin change,True,"42,639 vs 42,639"
 S16,every RACI row has exactly one Accountable,True,
 S16,every RACI row has at least one Responsible,True,
 S16,all eleven roles present,True,
@@ -153,19 +171,28 @@ S17,dashboard has four views,True,
 S17,every panel is badged,True,
 S17,dashboard headline numbers match key results,True,
 S17,no realised-result claim in remediation view,True,
-S18,six mapping rows,True,
-S18,twelve data requirement rows (as listed in the brief),True,
-S18,every regulatory row has a URL and a verification status,True,
-S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2399, 'total_errors': 0}"
+S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2726, 'total_errors': 0}"
 S19,"workbook reproduces Python engine (premium, claims, commission, fixed, margin, retained) within 0.01",True,max abs diff 0.000000
 S19,workbook bridge residual is zero for scenarios 2 to 4,True,
 S19,workbook bridge components equal Python bridge within 0.01,True,max abs diff 0.000000
+S19,no control shows REVIEW at the published assumptions,True,"['INFO', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
+S19,Summary row 2 reports controls passing,True,CONTROLS: all pass (see Checks)
+S19,live ladder reproduces the Python ladder (margin and margin change) within 0.01,True,max abs diff 0.000000
+S19,what-if 'retention 10 points worse' in Excel equals the Python engine at base retention 75% (all three strategies) within 0.01,True,max abs diff 0.000000
+S19,a Targeted price change above the guardrail turns the control to REVIEW,True,CONTROLS: 1 item(s) need review (see Checks)
+S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO', 'PASS', 'PASS', 'REVIEW', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
+S19,static sheets are labelled STATIC,True,
 S20,deck built,True,
 S20,deck passes package validation,True,
-S20,deck has 10 main slides plus 4 appendix slides,True,14
+S20,deck has at most 9 main slides,True,"9 main, 20 total"
+S20,every main slide has six-part speaker notes,True,
 S20,deck states synthetic assumptions,True,
 S20,deck headline matches key results,True,
 S20,no em dashes in deck,True,
+S20,no forbidden wording,True,
+S18,six mapping rows,True,
+S18,twelve data requirement rows (as listed in the brief),True,
+S18,every regulatory row has a URL and a verification status,True,
 S21,docs/project_charter.md exists and is non-trivial,True,
 S21,docs/chronology_and_evidence.md exists and is non-trivial,True,
 S21,docs/data_quality_report.md exists and is non-trivial,True,
@@ -182,5 +209,12 @@ S21,docs/limitations.md exists and is non-trivial,True,
 S21,docs/executive_recommendation.md exists and is non-trivial,True,
 S21,docs/metric_dictionary.md exists and is non-trivial,True,
 S21,docs/requirements_evidence_matrix.md exists and is non-trivial,True,
+S21,docs/model_challenge_and_calibration_report.md exists and is non-trivial,True,
+S21,docs/scenario_sensitivity_report.md exists and is non-trivial,True,
+S21,docs/surplus_segments_fair_value.md exists and is non-trivial,True,
+S21,docs/speaker_notes_and_qa.md exists and is non-trivial,True,
+S21,docs/change_log.md exists and is non-trivial,True,
 S21,no em dashes in main docs,True,
 S21,exec paper names the selected strategy and its gain,True,
+S21,no forbidden wording in docs,True,
+S21,no stale no-dates wording,True,

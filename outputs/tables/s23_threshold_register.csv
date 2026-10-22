@@ -1,0 +1,8 @@
+parameter,type,source,tested
+Price-change guardrail 15% per renewal cycle,Management judgement,Consumer-Duty-style caution on single-cycle increases; not a regulatory limit,Ladder at 5/10/15/20% and full
+Minimum conditional probability of improvement 60%,Management judgement,Chosen before results,50% to 100% in S23 grid
+Severe-case loss below 2% of no-action premium,Management judgement,Risk appetite proxy,0.5% to 3% in S23 grid
+Minimum evidence share 50%,Management judgement,"Share of price-change premium sitting in credible, sign-stable segments; this is the threshold that separates Targeted from Blended",25% to 100% in S23 grid
+Minimum credibility Z 0.5 (about 271 claims),Derived rule with judgement cut-off,"Limited-fluctuation: full credibility 1,082 claims = (1.645/0.05)^2 for 90% probability within 5% of the mean, Poisson frequency",Z reported for every segment
+Prioritisation weights,Management judgement,Eight-criterion scorecard,Not stress-tested; judgement
+"Target margin 5%, commission 20%, variable expense 10%, fixed expense 25 per policy",Synthetic assumption,Master brief and illustration,S11 and S22 scenarios

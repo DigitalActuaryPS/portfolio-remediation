@@ -12,8 +12,8 @@ Everything here is an assumption or a decision, not a fact about the source insu
 | A04 | Fixed expense per policy | 25.00 | synthetic |
 | A05 | Development factors | {'Windscreen': 1.0, 'Damage': 1.02, 'Fire': 1.02, 'Theft': 1.02, 'Other': 1.05, 'TPL': 1.15} | synthetic; payments are not ultimates |
 | A06 | Base retention at zero change | 0.85 | synthetic |
-| A07 | Elasticity low/base/high | 0.5 / 1.0 / 1.5 | synthetic; not measured |
-| A08 | Adverse selection low/base/high | 0 / 0.25 / 0.5 | synthetic |
+| A07 | Elasticity: base 1.0, simulated range | 0.25 to 2.0 | synthetic; not measured |
+| A08 | Adverse selection: base 0.25, simulated range | 0 to 0.75 | synthetic |
 | A09 | Implementation realisation (full/targeted/blended) | 0.80 / 0.90 / 0.90 | synthetic |
 | A10 | Fixed expense stranded on lapses | 0.50 | synthetic |
 | A11 | Fairness cap per cycle | 0.15 | synthetic guardrail, not a regulatory number |
@@ -23,4 +23,4 @@ Everything here is an assumption or a decision, not a fact about the source insu
 | A15 | Full-credibility claims | 1,082 | conventional standard, not calibrated |
 | A16 | Claims-testable premium basis excludes Legal, Service, Acc1, Acc2 | yes | decision D03; sensitivity bases in S10 |
 | A17 | Gate G4 thresholds | {'max_cap_breaches': 0, 'min_prob_positive': 0.6, 'max_severe_loss_pct_of_premium': 0.02, 'min_evidence_coverage': 0.5} | judgement, written before S15 ran |
-| A18 | Monte Carlo distributions | {'claims_level_sd': 0.06, 'realisation_range': [0.5, 1.0]}; elasticity U(0.5,1.5); adverse U(0,0.5); fixed U(15,35); delay {0,3,6} | synthetic |
+| A18 | Conditional simulation ranges | {'claims_level_sd': 0.09, 'segment_shock_from_bootstrap': True, 'realisation_range': [0.5, 1.0], 'elasticity_range': [0.25, 2.0], 'adverse_selection_range': [0.0, 0.75], 'base_retention_range': [0.75, 0.9], 'large_loss_mult': [1.0, 2.0, 3.0], 'large_loss_mult_probs': [0.75, 0.17, 0.08]} | synthetic ranges; segment cost shocks derived from bootstrap intervals |

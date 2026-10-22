@@ -6,12 +6,12 @@ These change how every result should be read.
 
 1. **Paid-to-date, not ultimate.** No reserves or development data. Development factors are assumed. Paid divided by premium is never called an ultimate loss ratio.
 2. **No exposure.** Frequency is per policy record. Part-year policies are not adjusted; no offset is used.
-3. **Annual premium is not earned premium.** No inception or expiry dates.
+3. **Annual premium is not earned premium.** Claims occurrence dates exist. Policy inception, expiry and exposure dates, and claim reporting and development dates, do not.
 4. **Weak risk separation.** About 2.5% deviance explained; severity not differentiable. Results are for segment decisions, not individual prices.
 5. **Heavy tails.** Eight claims above the cap carry about 10% of payments; the load rests on few events.
 6. **2004 data are inconsistent.** Own-damage claims are inconsistent with cover held, and 2004 premium exists for a selected subset. 2004 is exploratory and used only as a stress.
 7. **Synthetic commercial inputs.** Commission, expense, margin, development, retention, adverse selection, realisation and channel terms are assumptions. Channel codes are not evidence of distributors or contracts.
-8. **Uncertainty is partial.** Segment intervals reflect claims-experience noise, not model-parameter uncertainty. Monte Carlo distributions are synthetic.
+8. **Uncertainty is partial.** Segment intervals reflect claims-experience noise, not model-parameter uncertainty. The simulation ranges are assumed and its results are conditional. Adverse selection and profitability are scenario conclusions, not observed findings. Earned exposure and ultimate claims are missing.
 9. **No measured elasticity.** Retention responses are assumptions. No remediation has been implemented and no realised result exists.
 10. **Simulated governance.** Roles, owners and approvals are proposals; no stakeholder took part and nothing is approved.
 11. **Public data licence.** The raw files come from CASdatasets (anonymised public data); check its licence before redistributing. The repository is private.

@@ -58,10 +58,13 @@ def run():
 
     # Gate G3 ---------------------------------------------------------------------------------------------------------------------------------------------
     act = out[out.recommended_action == "Act: phased increase"]
+    oos = pd.read_csv(TAB / "s22_repeated_split_ae_by_segment.csv").set_index("segment")
     crit = [
         ("Segments partition the validated cohort with no overlap", True, "S11 check"),
         ("At least one segment passes the reliability screen (Z >= threshold and 90% interval excludes zero)", int(out.reliable_decision.sum()) >= 1, f"{int(out.reliable_decision.sum())} of {len(out)}"),
         ("At least one actionable segment is robust to every one-at-a-time sensitivity", len(act) >= 1, f"{len(act)} segment(s): {', '.join(act.segment)}"),
+        ("Out-of-sample model A/E in the actionable segments is not materially below the portfolio level (S22 repeated splits)", bool(oos.loc[list(act.segment), "relative_to_portfolio"].min() >= 0.90) if len(act) else False,
+         ", ".join(f"{k} {v:.2f}" for k, v in oos.loc[list(act.segment), "relative_to_portfolio"].items()) if len(act) else "none"),
         ("Model agrees with observed experience in the actionable segments", bool(act.model_consistent_with_experience.all()) if len(act) else False, "observed/model interval contains 1"),
         ("Portfolio-level adequacy is shown with the break-even claims level", True, f"break-even {r11['breakeven_claims_level_for_zero_portfolio_change']:.2f}x model claims"),
         ("Every loading is labelled synthetic and sensitivity tested", True, "config/assumptions.yaml; s11_sensitivities_portfolio.csv"),

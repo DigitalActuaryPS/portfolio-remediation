@@ -107,7 +107,7 @@ def run():
 
     # ---- guarantee-level models: select on train, evaluate on test ------------------------------------------------------
     specs, perf, specrows, shr_rows = {}, [], [], []
-    mu_te = pd.DataFrame(index=te.index); cost_te = pd.Series(0.0, index=te.index); mu_f_te = {}
+    mu_te = pd.DataFrame(index=te.index); cost_te = pd.Series(0.0, index=te.index); mu_f_te = {}; mu_s_te = {}
     for g in MODELLED:
         extra = (COVER[g],) if COVER[g] else ()
         yF = f"PayN_{g}"
@@ -132,7 +132,7 @@ def run():
         perf.append(dict(guarantee=g, component="severity", chosen_set=chS, n_params=len(rS.params), test_events=len(teg),
                          test_dev=gamma_dev(teg.cap, sev_te) / max(len(teg), 1), null_dev=gamma_dev(teg.cap, np.full(len(teg), trg.cap.mean())) / max(len(teg), 1),
                          actual=float(teg.cap.sum()), expected=float(sev_te.sum()), gini=np.nan, calib_slope=np.nan, calib_se=np.nan))
-        mu_te[g] = mF * mS; cost_te += mF * mS; mu_f_te[g] = mF
+        mu_te[g] = mF * mS; cost_te += mF * mS; mu_f_te[g] = mF; mu_s_te[g] = mS
     pf = pd.DataFrame(perf); pf["dev_explained_pct"] = (1 - pf.test_dev / pf.null_dev) * 100; pf["ae"] = pf.actual / pf.expected
     pf.to_csv(TAB / "s09_test_performance_by_model.csv", index=False)
     pd.concat(specrows).to_csv(TAB / "s09_model_selection_cv.csv", index=False)
@@ -142,6 +142,14 @@ def run():
     flat_rate = (tr.PaidCap_Fire.sum() + tr.PaidCap_Other.sum()) / len(tr)
     te["exp_cost"] = cost_te + flat_rate; te["mu_total"] = te.exp_cost
     te["act_cost"] = te.Paid_capped
+    # saved for the S22 model challenge (read-only diagnostics; nothing in S22 tunes a parameter on these rows)
+    keep = te[["IDpol", "stem", "exp_cost", "act_cost"]].copy()
+    for g in MODELLED:
+        keep[f"expN_{g}"] = mu_f_te[g]; keep[f"expS_{g}"] = mu_s_te[g]; keep[f"actN_{g}"] = te[f"PayN_{g}"].values; keep[f"actC_{g}"] = te[f"PaidCap_{g}"].values
+    keep["flat_fire_other"] = flat_rate; keep["actC_FireOther"] = (te.PaidCap_Fire + te.PaidCap_Other).values
+    keep.to_parquet(PROC / "s09_test_predictions.parquet")
+    R["train_mean_severity"] = {g: float(ctr[ctr.Guarantee == g].cap.mean()) for g in MODELLED}
+    R["test_mean_severity"] = {g: float(cte[cte.Guarantee == g].cap.mean()) for g in MODELLED}
     R["test_cost"] = dict(actual=float(te.act_cost.sum()), expected=float(te.exp_cost.sum()), ae=float(te.act_cost.sum() / te.exp_cost.sum()),
                           ci=boot_ratio(te, "act_cost", "exp_cost"), gini=gini(te.act_cost, te.exp_cost))
     dec = decile_ae(te.act_cost.values, te.exp_cost.values)

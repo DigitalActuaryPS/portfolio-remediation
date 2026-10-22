@@ -38,6 +38,7 @@ def run():
     s0, b0, defs0 = stress(AS, pol, seg); d0 = delta(s0)
     R = dict(base={k: float(v) for k, v in d0.items()}, no_action_margin=float(s0["1 No action"]["margin"]), no_action_margin_pct=float(s0["1 No action"]["margin_pct"]), no_action_premium=float(s0["1 No action"]["premium"]))
     rt, un = AS["retention"], AS["scenario_design"]["uncertainty"]
+    R0_SEG = seg[seg.recommended_action == "Act: phased increase"].segment.iloc[0] if (seg.recommended_action == "Act: phased increase").any() else "none"
 
     # one-at-a-time sensitivities (the same shock is applied to no action) -----------------------------------------------------------------------------------
     one = [("Base", {}), ("Claims level -10%", dict(level=0.9)), ("Claims level +10%", dict(level=1.1)), ("Claims level +35% (2004 matched A/E)", dict(level=1.35)),
@@ -47,7 +48,8 @@ def run():
            ("Adverse selection: none", dict(adverse_selection=rt["adverse_selection"]["low"])), ("Adverse selection: high (0.5)", dict(adverse_selection=rt["adverse_selection"]["high"])),
            ("Implementation at 75% of plan", dict(realisation_mult=0.75)), ("Implementation at 50% of plan", dict(realisation_mult=0.5)),
            ("Commission negotiation fails", dict(comm_fail=True)), ("Fixed expense 35 per policy", dict(fixed=35.0)), ("Fixed expense 15 per policy", dict(fixed=15.0)),
-           ("Delay 3 months", dict(delay_months=3)), ("Delay 6 months", dict(delay_months=6))]
+           ("Delay 3 months", dict(delay_months=3)), ("Delay 6 months", dict(delay_months=6)),
+           ("Base retention 10 points worse (75%)", dict(r0=0.75)), ("Base retention 5 points better (90%)", dict(r0=0.90))]
     rows = []
     for name, kw in one:
         kw = dict(kw); cells = kw.pop("cells", None); cf = kw.pop("comm_fail", False)
@@ -72,21 +74,29 @@ def run():
     R["named_no_action_margin_pct"] = {n: float(s["1 No action"]["margin_pct"]) for n, (s, d) in scen_summ.items()}
     R["named_combined"] = {n: {k: float(s[k]["combined_ratio"]) for k in ["1 No action"] + NAMES} for n, (s, d) in scen_summ.items()}
 
-    # Monte Carlo -------------------------------------------------------------------------------------------------------------------------------------------------
+    # Conditional simulation ---------------------------------------------------------------------------------------------------------------------------------
+    # Draws come from SYNTHETIC distributions fixed in config. They describe uncertainty under these assumptions only. Not modelled: model-form error beyond the
+    # segment shocks, competitor reaction, regulatory change, claims inflation, correlated lapse behaviour, new business, reserving surprises.
     rng = np.random.default_rng(SEED); N = CFG["modelling"]["param_draws"]; draws = []
+    s11 = pd.read_csv(TAB / "s11_segment_indications.csv").set_index("segment")
+    seg_sd = ((s11.ci_high_90 - s11.ci_low_90) / (2 * 1.645) / (1 + s11.ind_blended).clip(lower=0.2)).to_dict()    # log-scale sd of each segment's required premium
+    llv, llp = un["large_loss_mult"], un["large_loss_mult_probs"]
     for i in range(N):
-        lvl = float(np.exp(rng.normal(0, un["claims_level_sd"]))); kw = dict(level=lvl, elasticity=float(rng.uniform(rt["elasticity"]["low"], rt["elasticity"]["high"])),
-                                                                   adverse_selection=float(rng.uniform(rt["adverse_selection"]["low"], rt["adverse_selection"]["high"])),
-                                                                   realisation_mult=float(rng.uniform(*un["realisation_range"])), fixed=float(rng.uniform(15, 35)), delay_months=int(rng.choice([0, 3, 6], p=[.5, .3, .2])))
-        cf = bool(rng.random() > AS["channels_hypothetical"]["commission_cut_success"]); ll = float(rng.choice([1.0, 2.0], p=[.85, .15])); kw["_ll"] = ll
-        s, b, _ = stress(AS, pol, seg, cells=cells_variant(pol, ll_mult=ll), comm_fail=cf, **{k: v for k, v in kw.items() if k != "_ll"}); d = delta(s)
-        draws.append(dict(draw=i, **{k_: v_ for k_, v_ in kw.items()}, comm_fail=cf, no_action_margin=s["1 No action"]["margin"], **{f"delta_{k[2:]}": v for k, v in d.items()},
+        lvl = float(np.exp(rng.normal(0, un["claims_level_sd"])))
+        kw = dict(level=lvl, elasticity=float(rng.uniform(*un["elasticity_range"])), adverse_selection=float(rng.uniform(*un["adverse_selection_range"])),
+                  realisation_mult=float(rng.uniform(*un["realisation_range"])), fixed=float(rng.uniform(15, 35)), delay_months=int(rng.choice([0, 3, 6], p=[.5, .3, .2])),
+                  r0=float(rng.uniform(*un["base_retention_range"])))
+        cf = bool(rng.random() > AS["channels_hypothetical"]["commission_cut_success"]); ll = float(rng.choice(llv, p=llp))
+        shock = {sg: float(np.exp(rng.normal(0, v))) for sg, v in seg_sd.items()}
+        cells = cells_variant(pol, ll_mult=ll); cells["C"] = cells.C * cells.segment.map(shock); cells["LL"] = cells.LL * cells.segment.map(shock)
+        s, b, _ = stress(AS, pol, seg, cells=cells, comm_fail=cf, **kw); d = delta(s)
+        draws.append(dict(draw=i, **kw, large_loss_mult=ll, comm_fail=cf, shock_seg05=shock.get(R0_SEG, 1.0), no_action_margin=s["1 No action"]["margin"], **{f"delta_{k[2:]}": v for k, v in d.items()},
                           **{f"margin_{k[2:]}": s[k]["margin"] for k in NAMES}))
     mc = pd.DataFrame(draws); mc.to_csv(TAB / "s15_monte_carlo_draws.csv", index=False)
     mrows = []
     for k in NAMES:
         x = mc[f"delta_{k[2:]}"]
-        mrows.append(dict(strategy=k, mean=x.mean(), p10=x.quantile(.1), p50=x.median(), p90=x.quantile(.9), prob_positive=(x > 0).mean(), worst=x.min(),
+        mrows.append(dict(strategy=k, mean=x.mean(), p05=x.quantile(.05), p10=x.quantile(.1), p50=x.median(), p90=x.quantile(.9), prob_positive=(x > 0).mean(), worst=x.min(),
                           prob_margin_negative=(mc[f"margin_{k[2:]}"] < 0).mean()))
     mcs = pd.DataFrame(mrows); mcs.to_csv(TAB / "s15_monte_carlo_summary.csv", index=False)
     R["mc"] = mcs.round(4).to_dict("records"); R["mc_draws"] = N
@@ -161,16 +171,16 @@ def run():
     parts = ax.boxplot(bp, vert=False, whis=(10, 90), showfliers=False, patch_artist=True, widths=0.5, medianprops=dict(color=INK, lw=1.5))
     for p_, c_ in zip(parts["boxes"], [PAL[1], PAL[0], PAL[2]]): p_.set_facecolor(c_); p_.set_alpha(0.85)
     ax.set_yticklabels([k[2:] for k in NAMES]); ax.axvline(0, color=INK2, lw=1); ax.set_xlabel("Margin change versus no action (thousand). Box = 25th to 75th, whiskers = 10th to 90th percentile")
-    for i, k in enumerate(NAMES, 1): ax.text(ax.get_xlim()[1], i + 0.33, f"P(gain) = {mcs.set_index('strategy').loc[k].prob_positive:.0%}", ha="right", fontsize=8, color=INK2)
+    for i, k in enumerate(NAMES, 1): ax.text(ax.get_xlim()[1], i + 0.33, f"Draws above zero = {mcs.set_index('strategy').loc[k].prob_positive:.0%}", ha="right", fontsize=8, color=INK2)
     ax.set_title(f"{N:,} synthetic-assumption draws", loc="left", fontsize=10); fig.tight_layout(); savefig(fig, "s15_monte_carlo")
 
     log_evidence("S15", "Test whether each strategy survives adverse conditions and choose the most defensible one, not the largest point estimate.",
-                 f"19 one-at-a-time sensitivities, named Base/Downside/Severe scenarios, {N:,}-draw Monte Carlo on synthetic distributions, break-even solves, pre-set Gate G4 rule, contingency triggers.",
+                 f"21 one-at-a-time sensitivities, named Base/Downside/Severe scenarios, {N:,}-draw conditional simulation on synthetic distributions (common claims-level, segment cost, retention, elasticity, adverse-selection, realisation, expense, delay, large-loss, commission draws), break-even solves, pre-set Gate G4 rule, contingency triggers.",
                  "src/commercial_scenarios/step15_stress.py; outputs/tables/s15_*.csv; outputs/charts/s15_*.png",
                  f"{ck.summary()}. Gate rule thresholds were written to config before S15 was executed (judgement values; the evidence threshold decides between Targeted and Blended, see docs).",
-                 f"Selected: {choice[2:]}. Largest point estimate: {R['largest_point_estimate_strategy'][2:]}. " + "; ".join(f"{r['strategy'][2:]} P10 {r['p10']:,.0f}, P(gain) {r['prob_positive']:.0%}" for r in R["mc"]),
+                 f"Selected: {choice[2:]}. Largest point estimate: {R['largest_point_estimate_strategy'][2:]}. " + "; ".join(f"{r['strategy'][2:]} P10 {r['p10']:,.0f}, share of draws above zero {r['prob_positive']:.0%}" for r in R["mc"]),
                  "The recommended strategy is the one that keeps its gain across assumptions and stays within the fairness cap, even where another has a higher base-case gain.",
-                 "All stress distributions and thresholds are synthetic judgement. The Monte Carlo is not a probability forecast of real outcomes.", "Done", R["gate_G4"], "S16 operating model")
+                 "All stress distributions and thresholds are synthetic judgement. The simulation reports outcomes conditional on these distributions; it is not a probability forecast of real outcomes.", "Done", R["gate_G4"], "S16 operating model")
     save_result(STEP, R); ck.finish()
     print("S15 done", ck.summary()); print(sens.round(0).to_string()); print(ss.round(3).to_string()); print(mcs.round(3).to_string()); print(bed.round(3).to_string()); print(g.round(3).T.to_string()); print(R["gate_G4"])
 

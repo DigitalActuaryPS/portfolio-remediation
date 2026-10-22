@@ -11,6 +11,7 @@
 | Segments partition the validated cohort with no overlap | 1 | S11 check |
 | At least one segment passes the reliability screen (Z >= threshold and 90% interval excludes zero) | 1 | 4 of 12 |
 | At least one actionable segment is robust to every one-at-a-time sensitivity | 1 | 1 segment(s): SEG05 |
+| Out-of-sample model A/E in the actionable segments is not materially below the portfolio level (S22 repeated splits) | 1 | SEG05 0.96 |
 | Model agrees with observed experience in the actionable segments | 1 | observed/model interval contains 1 |
 | Portfolio-level adequacy is shown with the break-even claims level | 1 | break-even 1.07x model claims |
 | Every loading is labelled synthetic and sensitivity tested | 1 | config/assumptions.yaml; s11_sensitivities_portfolio.csv |
@@ -108,8 +109,8 @@ Priority score is a weighted scorecard (weights are judgement, in `config/assump
 
 | strategy | base_delta | mc_p10 | mc_prob_positive | severe_delta | severe_delta_pct_premium | cap_breaches | segments_changed | policies_changed | evidence_coverage | pass_fairness | pass_probability | pass_severe | pass_evidence | eligible | largest_point_estimate |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2 Full technical repricing | -266,663.74 | -222,321.21 | 0.06 | -37,275.13 | -0.00 | 9 | 12 | 32,111 | 0.09 | 0 | 0 | 1 | 0 | 0 | 0 |
-| 3 Targeted repricing | 42,638.81 | 16,065.20 | 1.00 | 14,262.23 | 0.00 | 0 | 1 | 3,072 | 1.00 | 1 | 1 | 1 | 1 | 1 | 0 |
-| 4 Blended remediation | 124,684.19 | 48,067.46 | 1.00 | 38,116.40 | 0.00 | 0 | 4 | 8,778 | 0.39 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 2 Full technical repricing | -266,663.74 | -235,196.63 | 0.09 | -37,275.13 | -0.00 | 9 | 12 | 32,111 | 0.09 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 3 Targeted repricing | 42,638.81 | 8,592.01 | 0.98 | 14,262.23 | 0.00 | 0 | 1 | 3,072 | 1.00 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 4 Blended remediation | 124,684.19 | 28,596.00 | 0.99 | 38,116.40 | 0.00 | 0 | 4 | 8,778 | 0.39 | 1 | 1 | 1 | 0 | 0 | 1 |
 
 Largest point estimate: Blended remediation. Selected: Targeted repricing. The rule (set in config before S15 ran) requires no cap breach, a minimum probability of gain, a bounded severe-case loss and an evidence share. The evidence threshold is a judgement and is what separates Targeted from Blended: Blended has 39% of its price change in reliable segments. Lowering the threshold below that would make Blended eligible, and it would then win on P10. This is stated so the choice is not mistaken for a mechanical result.

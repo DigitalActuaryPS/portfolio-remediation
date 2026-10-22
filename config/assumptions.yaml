@@ -58,9 +58,15 @@ scenario_design:
   fixed_expense_stranded_share: 0.50   # synthetic: share of fixed expense that does not fall when policies lapse
   min_retention: 0.0                   # floor; linear elasticity is extrapolated far beyond observed range for large changes
   phase_fraction: 0.5                  # blended scenario applies this share of the indication in segments with partial evidence
-  uncertainty:                         # synthetic distributions for the Monte Carlo (S15)
-    claims_level_sd: 0.06              # roughly the bootstrap spread of test-sample A/E (S09)
+  uncertainty:                         # synthetic distributions for the conditional simulation (S15). They are assumptions, not estimates of real-world risk.
+    claims_level_sd: 0.09              # common claims-level shock (lognormal). Set from the spread of held-out A/E over 24 random policyholder splits (S22: sd 0.087), not the narrower S09 interval
+    segment_shock_from_bootstrap: true # independent segment-level cost shock, sd taken from each segment's own 90% bootstrap interval (S11)
     realisation_range: [0.5, 1.0]      # uniform multiplier on planned realisation
+    elasticity_range: [0.25, 2.0]      # wider than the one-at-a-time low/high (0.5, 1.5)
+    adverse_selection_range: [0.0, 0.75]
+    base_retention_range: [0.75, 0.90] # common to all strategies, including no action
+    large_loss_mult: [1.0, 2.0, 3.0]   # large-loss load multiplier
+    large_loss_mult_probs: [0.75, 0.17, 0.08]
 gate_g4:                              # decision rule fixed before looking at results; synthetic judgement thresholds
   max_cap_breaches: 0                 # segments with intended change above the fairness cap
   min_prob_positive: 0.60             # Monte Carlo probability margin beats no action

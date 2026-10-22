@@ -61,11 +61,12 @@ def run():
     # ================= EXECUTIVE =================
     ex = []
     tiles = [("Policies (2003 validated cohort)", f"{n:,}", "OBSERVED"), ("Premium, claims-testable basis", f"{pm['basis_premium']/1e6:.2f}m", "OBSERVED"),
-             ("Paid / claims-testable premium (paid basis, not ultimate)", f"{port['paid_to_premium_claims_basis']:.0%}", "OBSERVED"),
+             ("Paid-to-date claims / claims-testable premium (not an ultimate loss ratio)", f"{port['paid_to_premium_claims_basis']:.0%}", "OBSERVED"),
              ("Modelled combined ratio, no action (synthetic loadings)", f"{s14['summary']['1 No action']['combined_ratio']:.0%}", "SCENARIO"),
              ("Portfolio indication (average)", f"{pm['indication_model']:+.1%}", "MODEL"), ("Segment indication range", f"{s11['spread_indication'][0]:+.0%} to {s11['spread_indication'][1]:+.0%}", "MODEL"),
-             (f"Recommended: {sel}, margin vs no action", f"{s14['margin_vs_no_action']['3 Targeted repricing']/1000:+.0f}k", "SCENARIO")]
-    tl = "".join(f'<div class="tile"><div class="tv">{v}</div><div class="tl">{l}</div><span class="badge sm" style="background:{BADGE[b]}">{b}</span></div>' for l, v, b in tiles)
+             (f"Recommended: {sel}, margin vs no action (illustrative, one renewal cycle)", f"{s14['margin_vs_no_action']['3 Targeted repricing']/1000:+.0f}k", "SCENARIO")]
+    DEF = {"OBSERVED": "Observed in the 2003 extract: counts, annual-basis premium, paid claims. No exposure period, no reserves.", "MODEL": "Fitted or estimated from the data. Conditional on the model and the synthetic loadings.", "SCENARIO": "Forecast under synthetic assumptions. Not observed, not a probability of success."}
+    tl = "".join(f'<div class="tile" title="{html.escape(DEF[b])}"><div class="tv">{v}</div><div class="tl">{l}</div><span class="badge sm" style="background:{BADGE[b]}">{b}</span></div>' for l, v, b in tiles)
     ex.append(f'<div class="tiles">{tl}</div>')
     o = seg.sort_values("ind_blended"); fig = go.Figure(go.Bar(y=[f"{s} ({v*100:+.0f}%)" for s, v in zip(o.segment, o.ind_blended)], x=o.ind_blended * 100, orientation="h", marker_color=[PAL[0] if r else NEUT for r in o.reliable_decision],
         error_x=dict(type="data", symmetric=False, array=(o.ci_high_90 - o.ind_blended) * 100, arrayminus=(o.ind_blended - o.ci_low_90) * 100, color=INK2), hovertemplate="%{y}: %{x:.1f}%<extra></extra>"))
@@ -75,6 +76,7 @@ def run():
     st = ["1 No action", "2 Full technical repricing", "3 Targeted repricing", "4 Blended remediation"]
     fig = go.Figure(go.Bar(x=[s[2:] for s in st[1:]], y=[s14["margin_vs_no_action"][s] / 1000 for s in st[1:]], marker_color=[PAL[1], PAL[0], PAL[2]], text=[f"{s14['margin_vs_no_action'][s]/1000:+.0f}k" for s in st[1:]], textposition="outside"))
     lay(fig, 330, False, yt="Margin change vs no action (thousand)", margin=dict(l=60, r=20, t=10, b=50)); ex.append(panel("Modelled profitability: change versus no action", "SCENARIO", fig, note="One renewal cycle on the 2003 book, synthetic retention, adverse-selection and expense assumptions. A forecast, not a result."))
+    ex.append(panel("What this dashboard cannot tell you", "OBSERVED", None, wide=True, body="<ul><li>Paid claims are not ultimate claims. No reserves or development exist in the extract.</li><li>Premium is annual basis. Earned premium and exposure periods are not in the data, so frequencies are per policy record.</li><li>Claims occurrence dates exist. Policy exposure dates and claim development dates do not.</li><li>Adverse selection and profitability results are conditional scenarios under synthetic assumptions, not observations.</li><li>Commission, expenses, margin and retention are assumptions. Elasticity is not measured.</li></ul>"))
 
     # ================= TECHNICAL =================
     te = []
@@ -122,7 +124,16 @@ def run():
     fig = go.Figure()
     for k, col in zip(["2 Full technical repricing", "3 Targeted repricing", "4 Blended remediation"], [PAL[1], PAL[0], PAL[2]]):
         fig.add_trace(go.Box(x=mcd[f"delta_{k[2:]}"] / 1000, name=k[2:], marker_color=col, boxpoints=False, orientation="h"))
-    lay(fig, 320, True, xt="Margin change vs no action (thousand)"); co.append(panel(f"Uncertainty: {s15['mc_draws']:,} draws on synthetic distributions", "SCENARIO", fig, note="Not a probability forecast of real outcomes."))
+    lay(fig, 320, True, xt="Margin change vs no action (thousand)"); co.append(panel(f"Conditional outcomes: {s15['mc_draws']:,} draws from assumed ranges", "SCENARIO", fig, note="Outcomes conditional on the assumed ranges for elasticity, adverse selection, base retention, realisation, claims level and segment cost shocks. They are not probabilities of real-world success. Unmodelled: reserve development, competitor response, regulatory action, claims-inflation trend."))
+    mcs = T("s15_monte_carlo_summary").copy(); mcs["strategy"] = mcs.strategy.str[2:]
+    mcs = mcs[["strategy", "mean", "p05", "p10", "p50", "p90", "prob_positive"]].rename(columns={"p05": "P5 (adverse)", "p10": "P10", "p50": "Median", "p90": "P90", "mean": "Mean", "prob_positive": "Share of draws above zero"})
+    fmm = {c: (lambda v: f"{v/1000:+,.1f}k") for c in ["Mean", "P5 (adverse)", "P10", "Median", "P90"]}; fmm["Share of draws above zero"] = lambda v: f"{v:.0%}"
+    co.append(panel("Base, adverse and P10 margin change by strategy (conditional)", "SCENARIO", None, body=table_html(mcs, fmm), note="Share of draws above zero is conditional on the assumptions, not a probability of success."))
+    ld = T("s23_rate_action_ladder")
+    fig = go.Figure(); fig.add_trace(go.Bar(x=ld.rate_action, y=ld.incremental_margin / 1000, name="Base", marker_color=PAL[0]))
+    for c_, col in [("incremental_margin__Retention 10 points worse", PAL[1]), ("incremental_margin__Severe adverse", NEUT)]:
+        fig.add_trace(go.Bar(x=ld.rate_action, y=ld[c_] / 1000, name=c_.split("__")[1], marker_color=col))
+    fig.update_layout(barmode="group"); lay(fig, 340, True, yt="Incremental margin vs no change (thousand)"); co.append(panel("Rate-action ladder for the priority segment (SEG05)", "SCENARIO", fig, wide=True, note="Margin improves at every step because the segment is modelled as loss-making; retention loss is the offsetting cost. A stress, not a forecast. Full detail in the workbook Ladder sheet."))
 
     # ================= REMEDIATION =================
     re_ = []

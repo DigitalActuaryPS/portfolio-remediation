@@ -73,18 +73,20 @@ Severe adverse (claims +35%, large-loss load x2, elasticity 1.5, adverse selecti
 | Fixed expense 15 per policy | 940,628.00 | 0.00 | -278,077.00 | 40,565.00 | 119,094.00 |
 | Delay 3 months | 643,601.00 | 0.00 | -142,967.00 | 33,171.00 | 99,306.00 |
 | Delay 6 months | 643,601.00 | 0.00 | -55,964.00 | 22,908.00 | 71,990.00 |
+| Base retention 10 points worse (75%) | 520,661.00 | 0.00 | -204,189.00 | 37,930.00 | 111,249.00 |
+| Base retention 5 points better (90%) | 705,071.00 | 0.00 | -314,548.00 | 44,993.00 | 131,402.00 |
 
 Delay of 3 months equals 75% implementation by construction (delay scales realised change).
 
-## Monte Carlo (synthetic distributions)
+## Conditional simulation (assumed ranges, not probabilities of real outcomes)
 
-| strategy | mean | p10 | p50 | p90 | prob_positive | worst | prob_margin_negative |
-|---|---|---|---|---|---|---|---|
-| 2 Full technical repricing | -104,916.71 | -222,321.21 | -91,056.68 | -13,748.53 | 0.06 | -355,286.32 | 0.13 |
-| 3 Targeted repricing | 28,450.93 | 16,065.20 | 27,662.33 | 41,944.84 | 1.00 | 5,799.59 | 0.08 |
-| 4 Blended remediation | 81,200.71 | 48,067.46 | 79,457.14 | 118,538.51 | 1.00 | 15,793.38 | 0.07 |
+| strategy | mean | p05 | p10 | p50 | p90 | prob_positive | worst | prob_margin_negative |
+|---|---|---|---|---|---|---|---|---|
+| 2 Full technical repricing | -112,277.66 | -275,302.13 | -235,196.63 | -101,856.41 | -5,600.69 | 0.09 | -450,773.46 | 0.30 |
+| 3 Targeted repricing | 24,390.83 | 4,885.89 | 8,592.01 | 23,620.18 | 41,965.08 | 0.98 | -11,030.34 | 0.23 |
+| 4 Blended remediation | 70,627.32 | 19,207.72 | 28,596.00 | 67,726.74 | 116,991.28 | 0.99 | -20,553.27 | 0.21 |
 
-Targeted and blended gain in all draws because the targeted segment loses money per policy before any change, so lost policies improve the result. This is a property of the assumption set, not a forecast probability.
+Outcomes are conditional on the assumed ranges, including segment cost shocks drawn from each segment's own bootstrap interval. Share of draws above zero is not a probability of success. Targeted improves in most draws because the modelled segment loses money per policy before any change, so lost policies help the result: a property of the assumption set. Not modelled: reserve development, competitor response, regulatory action, claims-inflation trend, correlated shocks across segments.
 
 ## Break-evens
 

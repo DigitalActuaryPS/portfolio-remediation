@@ -28,7 +28,7 @@ Frequency (Poisson) and capped severity (Gamma) per guarantee for TPL, Windscree
 | gradient boosting not materially better than the GLM | 1 |
 | no interaction improves test deviance by 0.2% or more | 1 |
 
-The test A/E of 0.88 is below 1 with an interval that touches 0.99. It is explained as sampling noise in heavy-tailed severity (the same models are calibrated in-sample), but it is a miss against the pre-set 0.90 to 1.10 criterion and is reported as such.
+Gate G2 criteria on the single held-out partition are recorded as they failed: A/E 0.88 is outside 0.90 to 1.10 and the interval (0.78 to 0.99) does not include 1 at the top end. The gate is not rewritten. Supplementary evidence (S22, `model_challenge_and_calibration_report.md`): across 24 repeated policyholder-grouped splits the mean A/E is 0.99 (sd 0.09); the original split sits at the 17% percentile. This supports split variability, not systematic over-prediction, and it is not independent confirmation, because the same data were reused.
 
 ## Performance by model
 
