@@ -196,9 +196,14 @@ S19,what-if 'retention 10 points worse' in Excel equals the Python engine at bas
 S19,a Targeted price change above the guardrail turns the control to REVIEW,True,CONTROLS: 1 item(s) need review (see Checks)
 S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO', 'PASS', 'PASS', 'REVIEW', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
 S19,static sheets are labelled STATIC,True,
+S20,premium reconciles: total less exclusions equals claims-testable,True,"13,544,253 - 2,915,001 = 10,629,252"
+S20,no-action scenario premium equals claims-testable premium times base renewal rate,True,"10,629,252 x 85% = 9,034,864"
+S20,credibility formula reproduces the SEG05 blended indication,True,"Z 0.6126, blend 0.3150"
+S20,"full-credibility benchmark equals (1.645 / 0.05) squared, rounded",True,1082.4 vs 1082
+S20,credibility threshold of 0.5 corresponds to about 270 claims,True,
 S20,deck built,True,
 S20,deck passes package validation,True,
-S20,deck has at most 9 main slides,True,"9 main, 24 total"
+S20,deck has at most 9 main slides,True,"9 main, 27 total"
 S20,every main slide has six-part speaker notes,True,
 S20,deck states synthetic assumptions,True,
 S20,deck discloses the retention assumption and the pilot framing,True,"85% to 71.5%, 415 fewer"

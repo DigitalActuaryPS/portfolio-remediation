@@ -4,6 +4,14 @@
 
 **Status:** case study on public French motor data. All commercial values are synthetic assumptions. Results are conditional scenarios, not observed findings. No stakeholder has approved this and no pilot has been run.
 
+## Case context
+
+- **Situation.** A self-directed, simulated underwriting portfolio review on anonymised public French motor data (CASdatasets fremotor1, 2003 cohort). It is not an Allianz portfolio and was not assigned by Allianz. The book is not claimed to be deteriorating or loss-making.
+- **Business question.** Does the portfolio contain material technical pricing imbalances needing targeted remediation? A book can look adequate overall while some segments have deficiencies and others surpluses.
+- **Remit within the case.** Data quality and a reliable population; claims experience and cost drivers; technical risk cost and adequacy; priority segments, validated; pricing options and commercial consequences; a defensible recommendation; governance, controls and monitoring.
+- **Approach.** Data validation, portfolio diagnosis, actuarial modelling, segment prioritisation, commercial evaluation, management decision and monitoring.
+- **Intended output.** An evidence-based recommendation on where to focus remediation, the potential financial and commercial outcomes, and what to validate before implementation. The decision sought is a candidate segment for validation and controlled pilot design, not an approved price rise.
+
 ## Recommendation
 
 **SEG05 (best-bonus drivers in cheaper vehicles) is a priority candidate for additional validation and controlled pilot design.** The segment is bonus-malus 50 (maximum no-claims discount) and vehicle price class 'Cheaper' (second-lowest of nine classes); 3,072 policies. Management is asked to approve that work, not a rate change. A first step of at most 15% is the proposed ceiling for the pilot design. It is not approved and is not an implementation decision. Do not approve unconditional rate reductions. Hold the other segments as staged options and review the three credible surplus segments separately for fair value.
@@ -23,7 +31,7 @@ The book is not shown to be deteriorating or loss-making. On the synthetic loadi
 
 - **Stability.** Models and the 12-segment tree were refitted on 70% of policyholders and evaluated on the other 30%, 16 times (`honest_validation_report.md`). SEG05 was recovered in 16 of 16 repeats. On untouched validation policyholders its observed-only gap has a median of +35% (10th percentile +10%, minimum +2%). This supports prioritising it.
 - **Limit of that evidence.** The splits come from one year and overlap. They are not independent future-year evidence. They address selection within the data, not a different year.
-- **Adequacy is sensitive.** The indicated gap depends on claims, expense and retention assumptions. Individually plausible changes keep it positive; combined changes remove it (table below and appendix A5).
+- **Adequacy is sensitive.** The technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection. Individually plausible changes keep it positive; combined changes remove it (table below and appendix A7).
 
 | Adverse bundle | SEG05 indication | Bootstrap 5th percentile |
 |---|---|---|
@@ -78,10 +86,10 @@ A claims stress alone does not show that customers receive fair value. The three
 
 | review | owner | evidence_required | decision_gate | decision_by |
 |---|---|---|---|---|
-| Surplus segments (SEG01, SEG03, SEG04): premium adequacy | Pricing with Reserving | Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment | Stage 1 decision gate | Pricing Committee |
-| Surplus segments: customer value | Compliance (accountable), Product | Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover | Stage 1 decision gate | Pricing Committee with Compliance |
-| Surplus segments: distribution | Distribution | Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change | Stage 1 decision gate | Head of Underwriting |
-| Priority segment: customer outcome of the proposed increase | Compliance (accountable), Pricing | Fair-value assessment of the increase, vulnerable-customer and affordability review, renewal-price-versus-new-business-price check, communication wording | Before any pilot is released | Compliance |
+| Surplus segments (SEG01, SEG03, SEG04): premium adequacy | Pricing with Reserving | Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment | Stage 2 decision gate | Pricing Committee |
+| Surplus segments: customer value | Compliance (accountable), Product | Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover | Stage 2 decision gate | Pricing Committee with Compliance |
+| Surplus segments: distribution | Distribution | Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change | Stage 2 decision gate | Head of Underwriting |
+| Priority segment: customer outcome of the proposed increase | Compliance (accountable), Pricing | Fair-value assessment of the increase, vulnerable-customer and affordability review, check of any applicable renewal-pricing rules for the product, communication wording | Stage 2, before any pilot is released | Compliance |
 
 Outcome is not pre-judged: if the review finds the surplus persists on an earned and ultimate basis and value is poor, the premium is reduced or rebalanced; otherwise it is held with the reason recorded. UK requirements (Consumer Duty, PRIN 2A) are distinct from the French historical data and are not claimed as met (`surplus_segments_fair_value.md`).
 
@@ -95,10 +103,10 @@ Outcome is not pre-judged: if the review finds the surplus persists on an earned
 
 ## Proposed next steps (none started)
 
-1. Validate data and assumptions: request exposure, dates, development and ultimate claims; independent model review.
-2. Obtain commercial and fair-value approvals: Finance review of retention and adverse selection; fair-value review of the SEG05 change and, separately, the surplus segments.
-3. Design a controlled pilot in SEG05: test and control cells, first step, duration, sample size, stop rules, customer wording.
-4. Monitor and decide whether to expand. Release further segments only when credibility, evidence and triggers are met.
+1. Validate missing exposure, ultimate claims and assumptions; independent model review.
+2. Specify the pilot design in SEG05 (test and control cells, first step, duration, sample size, stop rules, customer wording), then obtain the required pricing, commercial and fair-value approvals, including Finance review of retention and adverse selection and a separate fair-value review of the surplus segments.
+3. Run a controlled pilot only if authorised.
+4. Monitor results, review the stop triggers and decide whether to extend remediation. Release further segments only when credibility, evidence and triggers are met.
 
 Stop and escalation triggers are in `governance_and_raci.md`. Timings and roles are proposals. No pilot has been conducted.
 

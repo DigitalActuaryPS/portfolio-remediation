@@ -150,3 +150,44 @@ def test_main_deck_slide_titles_match_phase_b_structure(root):
     txt = [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) for s in sl]
     assert "Roadmap" in txt[7] and "Targeted" in txt[6] and "Blended" in txt[6] and "Full" in txt[6]
     assert "SEG05 =" in txt[5]
+
+
+def _deck_texts(root):
+    pr = Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")); sl = list(pr.slides)
+    return pr, [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) + " " + " ".join(c.text for sh in s.shapes if sh.has_table for r in sh.table.rows for c in r.cells) for s in sl]
+
+
+def test_context_slide_is_slide_two_and_framed_as_simulated(root):
+    pr, txt = _deck_texts(root); t = txt[1]
+    assert "Case Context: The Business Question, My Remit and Analytical Approach" in t
+    for w in ["simulated", "Not an Allianz portfolio", "Data validation", "Portfolio diagnosis", "Actuarial modelling", "Segment prioritisation", "Commercial evaluation", "Decision and monitoring", "not an approved price rise", "AI-assisted"]:
+        assert w in t, w
+    for w in ["GLM", "bootstrap", "nested", "Gamma"]:
+        assert w not in t, w
+    assert "Main message" in pr.slides[1].notes_slide.notes_text_frame.text
+
+
+def test_premium_reconciliation_and_credibility_in_appendix(root):
+    import json
+    _, txt = _deck_texts(root); app = " ".join(txt[9:])
+    pc = pd.read_csv(root / "outputs/tables/s10_premium_components.csv").set_index("component").premium
+    total = float(pc.sum()) if "Total" not in pc.index else float(pc["Total"])
+    assert "13,544,253" in app and "10,629,252" in app and "9,034,864" in app and "not earned premium" in app
+    assert "Z = min(1, sqrt(claims / 1,082))" in app and "(1.645 / 0.05)^2" in app and "Z = sqrt(406 / 1,082) = 0.613" in app and "not the probability" in app
+
+
+def test_retention_wording_and_regulatory_scope(root):
+    pr, txt = _deck_texts(root); main = " ".join(txt[:9]); notes = " ".join(s.notes_slide.notes_text_frame.text for s in list(pr.slides)[:9])
+    assert "additionally sensitive to retention and adverse selection" in main
+    assert "ENBP" not in main and "equivalent new business" not in main.lower() and "ICOBS" not in main
+    assert "Any breach of applicable pricing, fair-value, product-governance or other regulatory requirements" in main
+    assert "home and motor" in notes
+    doc = (root / "docs/executive_recommendation.md").read_text(); assert "additionally sensitive to retention and adverse selection" in doc and "Case context" in doc
+    assert "additionally sensitive to retention and adverse selection" in (root / "README.md").read_text()
+    assert "retention assumptions. Individually" not in doc
+
+
+def test_roadmap_has_four_stages_with_design_before_approval(root):
+    plan = pd.read_csv(root / "outputs/tables/s16_implementation_plan.csv")
+    assert len(plan) == 4 and plan.stage[1].startswith("Stage 2: Design the pilot") and plan.stage[2].startswith("Stage 3: Run a controlled pilot, only if authorised")
+    assert "then" in plan.activities[1].lower()

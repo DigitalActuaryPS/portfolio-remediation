@@ -4,6 +4,16 @@ A worked example, on public French motor data, of how I would take a portfolio f
 
 **Read this first.** The data are real but anonymised and public. Every commercial value (commission, expenses, margin, development, retention, adverse selection, channel terms) is a synthetic assumption, labelled as such, and nothing here is a fact about Allianz. Scenario results are forecasts, not observed performance. No remediation was implemented, no elasticity was measured, and no stakeholder took part or approved anything.
 
+## Case context
+
+This is a self-directed, simulated underwriting portfolio review. It uses anonymised public French motor data (CASdatasets fremotor1, 2003 cohort). It is not an Allianz portfolio and was not assigned by Allianz. It was built in response to an interview brief to present a case showing how I approach a complex scenario.
+
+- Business question: does the portfolio contain material technical pricing imbalances needing targeted remediation? A book can look adequate overall while some segments have deficiencies and others surpluses. The book is not claimed to be deteriorating or loss-making.
+- Remit within the case: data quality; claims and cost drivers; technical risk cost and adequacy; priority segments, validated; pricing options and commercial consequences; a defensible recommendation; governance, controls and monitoring.
+- Approach: data validation, portfolio diagnosis, actuarial modelling, segment prioritisation, commercial evaluation, management decision and monitoring.
+- Intended output: an evidence-based recommendation on where to focus remediation, the potential outcomes, and what to validate before implementation. The decision sought is a candidate segment for validation and controlled pilot design, not an approved price rise.
+- Wording note: the technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection.
+
 ## The answer in brief
 
 | Question | Result |
@@ -14,7 +24,7 @@ A worked example, on public French motor data, of how I would take a portfolio f
 | Recommendation | SEG05 (best-bonus drivers in cheaper vehicles) is a priority candidate for additional validation and controlled pilot design. A first step of at most 15% is a proposed ceiling, not an approved or implementation decision. Hold everything else; review the three credible surplus segments separately for fair value. |
 | What does the scenario assume? | SEG05 retention falls from 85% to about 71.5% (about 415 fewer policies, -16%). The +43k conditional gain is +45.8k price, +9.0k fewer loss-making policies and -12.1k adverse selection. All synthetic, not evidence about customer behaviour. |
 | Is SEG05 stable? | Recovered in 16 of 16 development/validation splits (models and tree fitted on 70% of policyholders, evaluated on the other 30%); validation observed gap median +35%. That is stability within one year, not future-year evidence. |
-| Can the gap disappear? | Yes. Reserving plus expense changes together give -6%; all three assumption bundles give -10% (appendix A5). |
+| Can the gap disappear? | Yes. Reserving plus expense changes together give -6%; all three assumption bundles give -10% (appendix A7). |
 | Why not the full +32%? | +15% is a proposed first-step ceiling. Retention is not measured. Margin still rises above it in the model, so the remaining gap is a later decision. |
 | Why not Blended? | Higher point estimate, but 39% of its price change sits in credible segments against a 50% judgement threshold. Selected only below about 39%. |
 | Is the 0.88 held-out A/E a problem? | The original holdout over-predicted; repeated splits average close to 1 (0.99), so sampling variability is material. Bias is not excluded: validation shows the model's risk spread is compressed (slope about 1.5). A slope adjustment failed its pre-set threshold as a base-case change. The G2 criteria on the single split remain failed and are reported. |
@@ -29,7 +39,7 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | `docs/executive_recommendation.md` | Decision paper (start here) |
 | `docs/model_challenge_and_calibration_report.md`, `scenario_sensitivity_report.md`, `surplus_segments_fair_value.md`, `speaker_notes_and_qa.md`, `change_log.md` | Model challenge, ladder and threshold stress, fair-value review, interview notes, findings revised |
 | `docs/` | Charter, evidence chronology, data quality, assumptions, claims diagnosis, model validation, pricing adequacy, remediation strategy, commercial impact, risks, governance and RACI, UK travel transfer, limitations, requirements matrix |
-| `presentation/portfolio_remediation_deck.pptx` | 9 main slides with speaker notes, plus 15 appendix slides |
+| `presentation/portfolio_remediation_deck.pptx` | 9 main slides with speaker notes, plus 18 appendix slides |
 | `excel/portfolio_remediation_model.xlsx` | Editable underwriting model with live formulas, recalculated in LibreOffice and reconciled to Python |
 | `dashboard/portfolio_monitor.html` | Static Plotly monitor, executive view first (portfolio position, priority risks, segments, financial impact, actions); technical, commercial and remediation views; every panel badged observed, model, scenario or proposed |
 | `src/` | Pipeline by step (S02 to S24) |
@@ -61,7 +71,7 @@ Phases can run separately (`make phaseC`). Change a value in `config/assumptions
 - Paid-to-date is not ultimate, and there is no exposure or reserve data, so frequency is per policy record and every cost is a paid-basis proxy.
 - The cost model separates risk weakly, so results guide segment decisions, not individual prices.
 - Interval estimates cover claims-experience noise, not model-parameter uncertainty.
-- Stability across repeated splits is not adequacy: the splits come from one year and overlap, and the indicated gap depends on claims, expense and retention assumptions.
+- Stability across repeated splits is not adequacy: the splits come from one year and overlap, and the technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection.
 - No pilot has been run. The roadmap, timings and owners are proposals.
 - The simulation is conditional on assumed ranges. It is not a probability forecast. Adverse selection and profitability are scenario conclusions. Earned exposure and ultimate claims are missing. Claims occurrence dates exist; exposure and development dates do not.
 - Age and disability rating exceptions, and whether renewal-price rules apply to travel, were not verified.

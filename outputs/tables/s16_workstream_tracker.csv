@@ -3,7 +3,7 @@ W1,Data validation and lineage,BI/Data,Complete (case study),S02 to S05 outputs,
 W2,Technical modelling and validation,Actuarial / Portfolio Monitoring,Complete (case study); independent validation not done,S09 gate G2,Independent model review needed
 W3,Rate adequacy and prioritisation,Pricing,Complete (case study),"S11, S12, gate G3",Real loadings and development factors
 W4,Strategy and scenarios,Portfolio Remediation Specialist,Complete (case study); recommendation not approved,"S14, S15, gate G4",Finance review of assumptions
-W5,"Fair value and customer outcome: priority-segment change, and the three surplus segments assessed separately",Compliance,Not started,Stage 0 evidence pack,"Fair value assessment, value metrics and ENBP check"
+W5,"Fair value and customer outcome: priority-segment change, and the three surplus segments assessed separately",Compliance,Not started,Stage 1 evidence pack,Fair value assessment and value metrics
 W6,"Controlled pilot design and, only if approved, tariff change",Pricing,Not started,Fair value sign-off,Pilot design and rating engine change
 W7,Claims-cost investigation,Claims,Not started,Claim file attributes,"Data feed for claim cause, injury, litigation, dates"
 W8,Monitoring and reporting,BI/Data,Prototype built (static dashboard),Data feeds,"Policy-year exposure, reserves, post-change data"

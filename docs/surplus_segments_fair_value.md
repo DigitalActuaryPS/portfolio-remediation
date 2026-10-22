@@ -36,9 +36,9 @@ A claims stress shows the modelled surplus is fragile. It does not show that cus
 
 | review | owner | evidence_required | decision_gate | decision_by |
 |---|---|---|---|---|
-| Surplus segments (SEG01, SEG03, SEG04): premium adequacy | Pricing with Reserving | Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment | Stage 1 decision gate | Pricing Committee |
-| Surplus segments: customer value | Compliance (accountable), Product | Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover | Stage 1 decision gate | Pricing Committee with Compliance |
-| Surplus segments: distribution | Distribution | Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change | Stage 1 decision gate | Head of Underwriting |
-| Priority segment: customer outcome of the proposed increase | Compliance (accountable), Pricing | Fair-value assessment of the increase, vulnerable-customer and affordability review, renewal-price-versus-new-business-price check, communication wording | Before any pilot is released | Compliance |
+| Surplus segments (SEG01, SEG03, SEG04): premium adequacy | Pricing with Reserving | Refit on earned exposure and ultimate claims; confirm whether the surplus persists on that basis; out-of-sample A/E per segment | Stage 2 decision gate | Pricing Committee |
+| Surplus segments: customer value | Compliance (accountable), Product | Price-to-expected-benefit ratio, commission and expense load taken from each segment, add-on and cover content, claims acceptance and complaints, comparison with market prices for equivalent cover | Stage 2 decision gate | Pricing Committee with Compliance |
+| Surplus segments: distribution | Distribution | Whether the surplus sits in a channel or partner whose remuneration, not the customer price, should change | Stage 2 decision gate | Head of Underwriting |
+| Priority segment: customer outcome of the proposed increase | Compliance (accountable), Pricing | Fair-value assessment of the increase, vulnerable-customer and affordability review, check of any applicable renewal-pricing rules for the product, communication wording | Stage 2, before any pilot is released | Compliance |
 
-Proposed recommendation: do not cut on model evidence alone and do not treat the hold as final. Commission the review at Stage 1, decide at its gate, and record the reason either way. Owners and dates are proposals; nobody has been engaged.
+Proposed recommendation: do not cut on model evidence alone and do not treat the hold as final. Commission the review in Stage 2 (it needs Stage 1 evidence), decide at its gate, and record the reason either way. Owners and dates are proposals; nobody has been engaged.
