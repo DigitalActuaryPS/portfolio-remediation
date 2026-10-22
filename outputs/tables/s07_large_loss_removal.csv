@@ -1,0 +1,4 @@
+scenario,claims_removed,change_in_total_paid_pct,share_of_paid_removed_pct
+top 1% of claims removed,45,-31.11757613155848,31.11757613155848
+top 5% of claims removed,227,-49.474925285595674,49.474925285595674
+largest single claim removed,1,-11.51356793207556,11.513567932075565

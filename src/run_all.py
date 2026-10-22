@@ -4,7 +4,7 @@ from src.common import EVD, REP, TAB
 
 PHASES = {
     "A": ["src.data_validation.step02_inventory", "src.data_validation.step03_quality", "src.data_preparation.step04_reconcile", "src.data_preparation.step05_metrics"],
-    "B": [],
+    "B": ["src.portfolio_analysis.step06_baseline", "src.claims_analysis.step07_claims", "src.portfolio_analysis.step08_channel_factors", "src.glm_modelling.step09_models"],
     "C": [],
     "D": [],
     "E": [],

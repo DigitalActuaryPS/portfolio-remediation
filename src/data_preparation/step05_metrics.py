@@ -39,12 +39,16 @@ def run():
     capg = claims.pivot_table(index=["IDpol", "Year"], columns="Guarantee", values="Paid_capped", aggfunc="sum", fill_value=0)
     capg.columns = [f"PaidCap_{c}" for c in capg.columns]
     capg = capg.reset_index()
+    pn = claims[claims.Payment > 0].pivot_table(index=["IDpol", "Year"], columns="Guarantee", values="Payment", aggfunc="size", fill_value=0)
+    pn.columns = [f"PayN_{c}" for c in pn.columns]; pn = pn.reset_index()
 
     out = {}
     for name, d in [("analysis_2003", c1), ("analysis_2004_matched", c2)]:
-        d = d.merge(cap, on=["IDpol", "Year"], how="left", validate="one_to_one").merge(capg, on=["IDpol", "Year"], how="left", validate="one_to_one")
-        for c in ["Paid_capped"] + [f"PaidCap_{g}" for g in G]:
+        d = d.merge(cap, on=["IDpol", "Year"], how="left", validate="one_to_one").merge(capg, on=["IDpol", "Year"], how="left", validate="one_to_one").merge(pn, on=["IDpol", "Year"], how="left", validate="one_to_one")
+        for c in ["Paid_capped"] + [f"PaidCap_{g}" for g in G] + [f"PayN_{g}" for g in G]:
             d[c] = d[c].fillna(0.0)
+        d["PayClaims"] = d[[f"PayN_{g}" for g in G]].sum(axis=1)
+        ck.add(f"{name}: paying-claim counts never exceed claim counts", bool((d.PayClaims <= d.Claims).all()))
         d = add_features(d)
         ck.add(f"{name}: capped payments never exceed uncapped", bool((d.Paid_capped <= d.Paid + 1e-9).all()))
         ck.add(f"{name}: rows preserved through feature build", len(d) == len(c1 if name == "analysis_2003" else c2))

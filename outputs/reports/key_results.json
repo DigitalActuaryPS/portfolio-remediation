@@ -330,5 +330,543 @@
     },
     "damage_lift_acc_components_max": 1.1093256341513715,
     "damage_lift_damall": 16.240973312401884
+  },
+  "S06": {
+    "pct_policy_years_with_claim": 12.87,
+    "premium_quantiles": {
+      "0.01": 127.0,
+      "0.05": 166.1,
+      "0.25": 265.1,
+      "0.5": 374.9,
+      "0.75": 522.2,
+      "0.95": 840.8,
+      "0.99": 1167.1
+    },
+    "tpl_pct_claims": 48.125275694750776,
+    "tpl_pct_paid": 68.75076861056313,
+    "windscreen_pct_claims": 34.73753859726511,
+    "windscreen_pct_paid": 7.977577310397872,
+    "top1pct_claims_share_paid": 31.1,
+    "top5pct_claims_share_paid": 49.5,
+    "top10pct_claims_share_paid": 60.8,
+    "top20pct_claims_share_paid": 74.0,
+    "largest_claim_share_of_2003_paid": 11.5,
+    "paid_ex_largest_claim": 4864039.0,
+    "top1pct_policyyears_share_paid": 55.5,
+    "lfl": {
+      "policies": {
+        "y2003": 19826.0,
+        "y2004": 19826.0,
+        "change_pct": 0.0
+      },
+      "premium per policy-year": {
+        "y2003": 421.08691112680316,
+        "y2004": 439.89787148189254,
+        "change_pct": 4.467239388835997
+      },
+      "claims per policy-year": {
+        "y2003": 0.16912135579542015,
+        "y2004": 0.17139110259255522,
+        "change_pct": 1.342081717864585
+      },
+      "paid per policy-year": {
+        "y2003": 206.58352668213456,
+        "y2004": 194.42187027136083,
+        "change_pct": -5.887040755910123
+      },
+      "capped paid per policy-year": {
+        "y2003": 165.55094320589126,
+        "y2004": 193.6976192878039,
+        "change_pct": 17.001821636804195
+      },
+      "avg paid per claim": {
+        "y2003": 1221.510587533552,
+        "y2004": 1134.3755150088286,
+        "change_pct": -7.133386596399848
+      }
+    },
+    "a4": {
+      "policies": 19826,
+      "premium": 8721415.2,
+      "claims": 3398,
+      "paid": 3854608.0,
+      "freq": 0.17139110259255522,
+      "paid_per_py": 194.42187027136083,
+      "avg_premium": 439.8978714818924
+    }
+  },
+  "S07": {
+    "tpl_median": 837.5,
+    "tpl_p99": 13964.980000000036,
+    "tpl_mean": 1731.9812098991752,
+    "windscreen_mean": 278.4266666666667,
+    "tpl_severity_index": 1.4285792157666966,
+    "windscreen_severity_index": 0.2296529239704378,
+    "remove_top1pct_paid_change": -31.11757613155848,
+    "remove_top5pct_paid_change": -49.474925285595674,
+    "remove_largest_paid_change": -11.51356793207556,
+    "cap": 30000,
+    "claims_above_cap_all": 8,
+    "excess_pct_of_paid_all": 10.063612026084641,
+    "excess_load_on_capped_pct_all": 11.189700023313627,
+    "non_tpl_above_cap": 0,
+    "factors_freq_dominant": 6,
+    "factors_tested_spread": 14,
+    "decomp_median_pct_freq": 56.65278679550626,
+    "decomp_median_pct_sev": 39.69996539359819,
+    "tpl_payment_differences_top": [
+      {
+        "variable": "VehAgeBand",
+        "epsilon_squared": 0.0058,
+        "p_value": 0.0031
+      },
+      {
+        "variable": "VehClassGrp",
+        "epsilon_squared": 0.0055,
+        "p_value": 0.0059
+      },
+      {
+        "variable": "BMBand",
+        "epsilon_squared": 0.0038,
+        "p_value": 0.0243
+      }
+    ],
+    "max_epsilon_sq_all": 0.007811336666673033,
+    "tpl_share_min": 50.46970654749631,
+    "tpl_share_max": 83.66459344597419,
+    "lfl_capped_pay_change": 17.001821636804195,
+    "lfl_capped_pay_ci": [
+      6.5542937570959765,
+      28.155239469217193
+    ],
+    "lfl_claims_change": 1.3420817178646072,
+    "lfl_claims_ci": [
+      -2.35565259501759,
+      5.181750940756075
+    ],
+    "lfl_capped_sev_change": 15.452356665157296,
+    "lfl_capped_sev_ci": [
+      5.89125904013962,
+      25.252537995414247
+    ],
+    "lfl_by_guarantee_capped": [
+      {
+        "guarantee": "Fire",
+        "change_pct": 1161.3,
+        "ci95_low": 439.8,
+        "ci95_high": 7684.9
+      },
+      {
+        "guarantee": "Other",
+        "change_pct": 115.9,
+        "ci95_low": 35.5,
+        "ci95_high": 253.7
+      },
+      {
+        "guarantee": "Theft",
+        "change_pct": 54.9,
+        "ci95_low": 16.3,
+        "ci95_high": 108.2
+      },
+      {
+        "guarantee": "Damage",
+        "change_pct": 49.0,
+        "ci95_low": 18.9,
+        "ci95_high": 85.4
+      },
+      {
+        "guarantee": "TPL",
+        "change_pct": -2.5,
+        "ci95_low": -13.4,
+        "ci95_high": 9.8
+      },
+      {
+        "guarantee": "Windscreen",
+        "change_pct": -3.3,
+        "ci95_low": -15.4,
+        "ci95_high": 8.1
+      }
+    ]
+  },
+  "S08": {
+    "overdispersion_pearson": 1.0343617386091177,
+    "channel_adjusted": [
+      {
+        "model": "frequency of paying claims",
+        "level": "B",
+        "relativity": 0.939,
+        "ci_low": 0.817,
+        "ci_high": 1.08,
+        "p_value": 0.381
+      },
+      {
+        "model": "frequency of paying claims",
+        "level": "L",
+        "relativity": 0.932,
+        "ci_low": 0.866,
+        "ci_high": 1.002,
+        "p_value": 0.056
+      },
+      {
+        "model": "capped severity",
+        "level": "B",
+        "relativity": 0.794,
+        "ci_low": 0.612,
+        "ci_high": 1.03,
+        "p_value": 0.083
+      },
+      {
+        "model": "capped severity",
+        "level": "L",
+        "relativity": 1.061,
+        "ci_low": 0.925,
+        "ci_high": 1.216,
+        "p_value": 0.397
+      }
+    ],
+    "channel_wald_p_freq": 0.11455255741079837,
+    "channel_wald_p_sev": 0.14842891744501246,
+    "ae_channel": [
+      {
+        "channel": "A",
+        "ae_claims": 1.025,
+        "ae_cost": 1.029,
+        "ae_cost_lo": 0.942,
+        "ae_cost_hi": 1.117
+      },
+      {
+        "channel": "B",
+        "ae_claims": 0.98,
+        "ae_cost": 0.862,
+        "ae_cost_lo": 0.721,
+        "ae_cost_hi": 1.03
+      },
+      {
+        "channel": "L",
+        "ae_claims": 0.96,
+        "ae_cost": 1.003,
+        "ae_cost_lo": 0.875,
+        "ae_cost_hi": 1.144
+      }
+    ],
+    "channels_ae_ci_include_1": true,
+    "gender_diag": {
+      "freq_rr": 1.0267999682946327,
+      "freq_p": 0.4364502202481473,
+      "sev_rr": 0.8916015690747201,
+      "sev_p": 0.07015196435424147
+    },
+    "significant_levels": [
+      "AgeBand=40-49",
+      "AgeBand=50-59",
+      "BMBand=60-69",
+      "BMBand=80-99",
+      "BMBand=100+",
+      "VehAgeBand=0-2",
+      "VehAgeBand=3-5",
+      "VehAgeBand=10-14",
+      "VehAgeBand=15+",
+      "VehClassGrp=Cheaper",
+      "VehClassGrp=Medium",
+      "VehClassGrp=Medium high+",
+      "VehPowerGrp=P8 or less",
+      "VehGas=Diesel",
+      "UsageGrp=Professional"
+    ]
+  },
+  "S09": {
+    "split": {
+      "train_policies": 22525,
+      "test_policies": 9586,
+      "train_stems": 12008,
+      "test_stems": 5147,
+      "train_paying_claims": 3098,
+      "test_paying_claims": 1267
+    },
+    "specs": {
+      "TPL": {
+        "freq_set": "AIC",
+        "freq_factors": [
+          "BMBand",
+          "VehAgeBand",
+          "PayFreq",
+          "UsageGrp",
+          "Region"
+        ],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      },
+      "Windscreen": {
+        "freq_set": "AIC",
+        "freq_factors": [
+          "VehAgeBand",
+          "VehPowerGrp",
+          "VehGas",
+          "UsageGrp",
+          "AreaGrp",
+          "Region"
+        ],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      },
+      "Damage": {
+        "freq_set": "intercept-only",
+        "freq_factors": [],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      },
+      "Theft": {
+        "freq_set": "AIC",
+        "freq_factors": [
+          "AgeBand",
+          "LicenceGrp",
+          "Garage",
+          "AreaGrp",
+          "Region",
+          "Channel"
+        ],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      }
+    },
+    "test_cost": {
+      "actual": 1260059.0,
+      "expected": 1426704.188205908,
+      "ae": 0.8831956970593423,
+      "ci": [
+        0.7770612100538735,
+        0.9878986537362702
+      ],
+      "gini": 0.252461144805868
+    },
+    "test_decile_top_over_bottom_actual": 4.07133611691023,
+    "test_decile_top_over_bottom_expected": 2.7444668782756043,
+    "test_decile_ae_within_ci": 7,
+    "test_lift_top3_vs_bottom3": 3.0183203989707295,
+    "total_freq_selected": {
+      "set": "AIC",
+      "factors": [
+        "BMBand",
+        "VehAgeBand",
+        "VehPowerGrp",
+        "PayFreq",
+        "VehGas",
+        "UsageGrp",
+        "Region"
+      ],
+      "dev_expl": 2.5357138998520323,
+      "gini": 0.2032872071796694,
+      "ae": 0.9612187477054147,
+      "calib_slope": 0.9329403442116477
+    },
+    "gbm_vs_glm": {
+      "gbm_dev_expl": 2.8013497761226525,
+      "glm_dev_expl": 2.5357138998520323,
+      "gbm_gini": 0.21470622167040165,
+      "glm_gini": 0.2032872071796694
+    },
+    "gbm_materially_better": false,
+    "dispersion": {
+      "pearson_over_df_test": 1.005940319191034,
+      "nb_alpha": 0.21503048240031225,
+      "nb_lr_stat": 9.879812460898393,
+      "nb_lr_p": 0.0008355098481803396,
+      "zeros_observed": 8423.0,
+      "zeros_expected": 8363.566506399333,
+      "zero_z": 1.8335679065835866
+    },
+    "interactions_significant": [],
+    "interactions_improve_test": [],
+    "shrinkage": [
+      {
+        "guarantee": "TPL",
+        "oof_slope": 0.872,
+        "oof_slope_se": 0.086,
+        "applied_slope": 0.872
+      },
+      {
+        "guarantee": "Windscreen",
+        "oof_slope": 0.869,
+        "oof_slope_se": 0.082,
+        "applied_slope": 0.869
+      },
+      {
+        "guarantee": "Damage",
+        "oof_slope": 1.0,
+        "oof_slope_se": 0.0,
+        "applied_slope": 1.0
+      },
+      {
+        "guarantee": "Theft",
+        "oof_slope": 0.666,
+        "oof_slope_se": 0.096,
+        "applied_slope": 0.666
+      }
+    ],
+    "shrink_test_dev_improves": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "stability": {
+      "terms": 61,
+      "sign_flip_terms": 3,
+      "max_fold_sd": 0.42644991274775007,
+      "unstable": [
+        {
+          "guarantee": "Theft",
+          "component": "frequency",
+          "term": "AgeBand=18-24"
+        },
+        {
+          "guarantee": "Theft",
+          "component": "frequency",
+          "term": "AreaGrp=A4"
+        },
+        {
+          "guarantee": "Theft",
+          "component": "frequency",
+          "term": "AreaGrp=A6"
+        }
+      ]
+    },
+    "large_loss_load_tpl": 0.19451557291304894,
+    "large_loss_load_all_models": {
+      "TPL": 0.19451557291304894,
+      "Windscreen": 0.0,
+      "Damage": 0.0,
+      "Theft": 0.0
+    },
+    "large_loss_influence": [
+      {
+        "scenario": "cap 30,000 (base)",
+        "claims": 2074,
+        "mean_severity": 1395.6272902603664,
+        "max_abs_change_log_relativity_vs_base": 0.0,
+        "portfolio_expected_severity": 1349.0656771733843
+      },
+      {
+        "scenario": "cap 15,000",
+        "claims": 2074,
+        "mean_severity": 1318.874638379942,
+        "max_abs_change_log_relativity_vs_base": 0.11101842971860942,
+        "portfolio_expected_severity": 1278.3816346858341
+      },
+      {
+        "scenario": "cap 50,000",
+        "claims": 2074,
+        "mean_severity": 1434.2000964320155,
+        "max_abs_change_log_relativity_vs_base": 0.13939982442737897,
+        "portfolio_expected_severity": 1386.1791982943373
+      },
+      {
+        "scenario": "cap 100,000",
+        "claims": 2074,
+        "mean_severity": 1525.092574734812,
+        "max_abs_change_log_relativity_vs_base": 0.4063869128582332,
+        "portfolio_expected_severity": 1476.1007101523712
+      },
+      {
+        "scenario": "no cap",
+        "claims": 2074,
+        "mean_severity": 1822.1711668273867,
+        "max_abs_change_log_relativity_vs_base": 0.7850791563240592,
+        "portfolio_expected_severity": 1775.661475183329
+      },
+      {
+        "scenario": "no cap, 5 largest claims removed",
+        "claims": 2069,
+        "mean_severity": 1327.4591590140164,
+        "max_abs_change_log_relativity_vs_base": 0.25976803548259825,
+        "portfolio_expected_severity": 1290.726174344162
+      }
+    ],
+    "missing_data": {
+      "subset_policies": 10528,
+      "subset_pct": 32.786272616860266,
+      "lr_stat": 4.141973836509351,
+      "df": 10,
+      "p": 0.9407150630278295,
+      "max_abs_coef_change": 0.008185981560964228,
+      "subset_claims": 1442
+    },
+    "gender_tpl": {
+      "rr": 0.9953128536663626,
+      "ci": [
+        0.9085383577827657,
+        1.0903751813969587
+      ],
+      "p": 0.919593845598994,
+      "dev_gain_pct": 8.881591634368746e-05
+    },
+    "scored_2003": {
+      "expected_capped": 4612280.0,
+      "expected_with_ll": 5175311.35577958,
+      "actual_capped": 4612280.0,
+      "actual_paid": 5496932.0,
+      "ae_paid_vs_with_ll": 1.062145177770077
+    },
+    "later_year_check": [
+      {
+        "guarantee": "TPL",
+        "actual": 2029027.0,
+        "expected": 1782262.348,
+        "ae": 1.138,
+        "lo": 1.019,
+        "hi": 1.267
+      },
+      {
+        "guarantee": "Windscreen",
+        "actual": 329449.0,
+        "expected": 273594.593,
+        "ae": 1.204,
+        "lo": 1.123,
+        "hi": 1.286
+      },
+      {
+        "guarantee": "Damage",
+        "actual": 726770.0,
+        "expected": 493407.144,
+        "ae": 1.473,
+        "lo": 1.203,
+        "hi": 1.793
+      },
+      {
+        "guarantee": "Theft",
+        "actual": 501394.0,
+        "expected": 258600.621,
+        "ae": 1.939,
+        "lo": 1.57,
+        "hi": 2.435
+      },
+      {
+        "guarantee": "ALL",
+        "actual": 3840249.0,
+        "expected": 2847208.613,
+        "ae": 1.349,
+        "lo": 1.252,
+        "hi": 1.463
+      }
+    ],
+    "test_factor_levels_outside_ci": 9,
+    "test_factor_levels_total": 59,
+    "tweedie_vs_product": {
+      "tweedie_dev": 43.81712245567027,
+      "product_dev": 43.91829238847962,
+      "tweedie_gini": 0.2356620236257821,
+      "product_gini": 0.252461144805868,
+      "tweedie_ae": 0.8836173497141883,
+      "product_ae": 0.8831956970593423
+    },
+    "gate_G2_criteria": {
+      "test total cost A/E inside 0.90-1.10": false,
+      "test cost A/E interval includes 1": false,
+      "frequency calibration slope within 0.8-1.2": true,
+      "model ranks risk (test Gini above 0.05)": true,
+      "gradient boosting not materially better than the GLM": true,
+      "no interaction improves test deviance by 0.2% or more": true
+    },
+    "gate_G2": "CONDITIONAL PASS. The models rank segments and give relative cost indications for segment-level decisions. They are not individual-risk prices, they are paid-basis (not ultimate), and they carry no exposure offset."
   }
 }

@@ -1,0 +1,5 @@
+set,factors,n_params,cv_dev,cv_sd,chosen,guarantee,component
+intercept-only,(none),8,0.5692702692286196,0.013447960639318577,False,TOTAL,frequency
+BIC,"VehGas,UsageGrp",10,0.5675601280817358,0.013871900809423354,False,TOTAL,frequency
+AIC,"BMBand,VehAgeBand,VehPowerGrp,PayFreq,VehGas,UsageGrp,Region",29,0.564467833620155,0.013136282869577347,True,TOTAL,frequency
+full,"AgeBand,BMBand,VehAgeBand,VehClassGrp,VehPowerGrp,LicenceGrp,PayFreq,VehGas,UsageGrp,Garage,AreaGrp,Region,Channel",53,0.5655786448938634,0.013915975354282215,False,TOTAL,frequency

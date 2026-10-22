@@ -1,0 +1,7 @@
+criterion,met
+test total cost A/E inside 0.90-1.10,False
+test cost A/E interval includes 1,False
+frequency calibration slope within 0.8-1.2,True
+model ranks risk (test Gini above 0.05),True
+gradient boosting not materially better than the GLM,True
+no interaction improves test deviance by 0.2% or more,True
