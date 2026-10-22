@@ -205,7 +205,12 @@ def run():
     base = build_formula(tr, y, fsT, ex)
     f0 = smf.glm(base, tr, family=sm.families.Poisson()).fit(maxiter=200); mu0 = f0.predict(te).values
     for a_, b_ in [("AgeBand", "BMBand"), ("VehAgeBand", "VehClassGrp"), ("Region", "Channel"), ("UsageGrp", "VehPowerGrp"), ("Garage", "AreaGrp")]:
-        f1 = smf.glm(base + f" + C({a_}):C({b_})", tr, family=sm.families.Poisson()).fit(maxiter=200)
+        m1 = smf.glm(base + f" + C({a_}):C({b_})", tr, family=sm.families.Poisson())
+        try:
+            f1 = m1.fit(maxiter=200)
+        except ValueError:
+            # sparse interaction cells can push IRLS weights to NaN on some BLAS builds; fall back to a quasi-Newton fit
+            f1 = m1.fit(method="lbfgs", maxiter=5000)
         dfx = len(f1.params) - len(f0.params); lrs = 2 * (f1.llf - f0.llf)
         inter.append(dict(interaction=f"{a_} x {b_}", extra_params=dfx, lr_stat=lrs, p_value=float(stats.chi2.sf(lrs, dfx)),
                           delta_aic=float(f1.aic - f0.aic), delta_bic=float(f1.bic - f0.bic), test_dev_change_pct=float((poisson_dev(te[y], f1.predict(te).values) / poisson_dev(te[y], mu0) - 1) * 100)))
