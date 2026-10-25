@@ -1,0 +1,6 @@
+level,trigger,action,decision_owner
+Amber,"Segment A/E on cost 1.10 to 1.15, or renewal rate 5 points below plan",Programme owner reviews within 2 weeks,Portfolio Remediation Specialist
+Red,"A/E above 1.15 for two quarters, renewal rate 10 points below plan, or realised change below 75% of plan",Pause next stage; Pricing Committee within 1 week,Head of Underwriting
+Red,"Any breach of applicable pricing, fair-value, product-governance or other regulatory requirements",Stop release; Compliance owns,Compliance
+Gate,"Earned exposure and ultimate claims put the segment indication below the first step (+10%) or below zero, or independent review rejects the model slope",Do not proceed to pilot design; revisit the segment choice,Pricing Committee
+Data,"Credibility below threshold (fewer than 270 claims, about Z=0.5) in a segment being judged",Report as insufficient evidence; do not act on the point estimate,Actuarial / Portfolio Monitoring

@@ -1,0 +1,74 @@
+# ILLUSTRATIVE COMMERCIAL ASSUMPTIONS. Nothing here is a fact about the source insurer.
+# Every value is a synthetic assumption (type: synthetic) unless stated otherwise.
+# Change a value, re-run `make phaseC phaseD phaseF`, and the Excel model, dashboard and deck refresh.
+pricing:
+  commission_rate: 0.20              # synthetic, from master brief
+  variable_expense_rate: 0.10        # synthetic, from master brief
+  target_margin: 0.05                # synthetic, from master brief
+  fixed_expense_per_policy: 25.0     # synthetic, currency units per policy-year
+  # Illustrative allowance for claims not yet paid in the extract (payments are not ultimates).
+  # Not derived from data. TPL carries bodily injury, so a longer tail is assumed.
+  claims_development_factor:
+    Windscreen: 1.00
+    Damage: 1.02
+    Fire: 1.02
+    Theft: 1.02
+    Other: 1.05
+    TPL: 1.15
+  claims_trend_base: 0.00            # forward claims inflation, base case
+premium_basis:
+  # Headline basis = premium for components whose claims can be observed ("claims-testable premium").
+  # Legal and service have no matching claim guarantee. Acc1 and Acc2 show no claim linkage (S05 cover-holding test, lift near 1).
+  # Premium with no observable claims is removed so it cannot flatter the adequacy test. Sensitivity bases A and B are shown in S10.
+  exclude_components: [PremLegal, PremServ, PremAcc1, PremAcc2]
+retention:
+  base_retention: 0.85               # synthetic, renewal rate at zero price change
+  elasticity: {low: 0.5, base: 1.0, high: 1.5}   # synthetic, retention loss per 1.0 of price change
+  adverse_selection: {low: 0.0, base: 0.25, high: 0.50}  # synthetic, claims-cost uplift per unit of lapse share
+  max_retention: 0.97
+fairness:
+  max_annual_increase: 0.15          # synthetic phasing cap per renewal cycle (Consumer Duty style guardrail)
+  max_decrease: 0.15
+implementation:
+  targeted_realisation: 0.90         # synthetic, share of intended rate change actually implemented
+  full_realisation: 0.80
+  blended_realisation: 0.90
+  delay_months_base: 0
+channels_hypothetical:
+  # HYPOTHETICAL commission terms by observed channel code. Codes A, B, L are not proof of distinct contracts.
+  commission: {A: 0.20, B: 0.20, L: 0.20}
+  renegotiated_commission: {A: 0.20, B: 0.18, L: 0.20}   # HYPOTHETICAL target for channel B only, used in the blended scenario
+  commission_cut_success: 0.50       # synthetic probability-weight of a negotiation succeeding
+claims_interventions:
+  # Savings are NOT assumed realisable from the data. Base case is zero. Used only as a labelled upside sensitivity.
+  large_loss_saving_rate_base: 0.00
+  large_loss_saving_rate_upside: 0.05
+prioritisation:
+  weights:
+    technical_gap: 0.20
+    financial_opportunity: 0.20
+    volume: 0.10
+    reliability: 0.20
+    claims_concentration: 0.10
+    feasibility: 0.10
+    fairness: 0.05
+    execution_risk: 0.05
+  min_credibility: 0.5
+scenario_design:
+  fixed_expense_stranded_share: 0.50   # synthetic: share of fixed expense that does not fall when policies lapse
+  min_retention: 0.0                   # floor; linear elasticity is extrapolated far beyond observed range for large changes
+  phase_fraction: 0.5                  # blended scenario applies this share of the indication in segments with partial evidence
+  uncertainty:                         # synthetic distributions for the conditional simulation (S15). They are assumptions, not estimates of real-world risk.
+    claims_level_sd: 0.09              # common claims-level shock (lognormal). Set from the spread of held-out A/E over 24 random policyholder splits (S22: sd 0.087), not the narrower S09 interval
+    segment_shock_from_bootstrap: true # independent segment-level cost shock, sd taken from each segment's own 90% bootstrap interval (S11)
+    realisation_range: [0.5, 1.0]      # uniform multiplier on planned realisation
+    elasticity_range: [0.25, 2.0]      # wider than the one-at-a-time low/high (0.5, 1.5)
+    adverse_selection_range: [0.0, 0.75]
+    base_retention_range: [0.75, 0.90] # common to all strategies, including no action
+    large_loss_mult: [1.0, 2.0, 3.0]   # large-loss load multiplier
+    large_loss_mult_probs: [0.75, 0.17, 0.08]
+gate_g4:                              # decision rule fixed before looking at results; synthetic judgement thresholds
+  max_cap_breaches: 0                 # segments with intended change above the fairness cap
+  min_prob_positive: 0.60             # Monte Carlo probability margin beats no action
+  max_severe_loss_pct_of_premium: 0.02  # severe adverse scenario: margin shortfall vs no action as share of no-action premium
+  min_evidence_coverage: 0.50         # share of price-change premium dollars sitting in reliable, sign-stable segments

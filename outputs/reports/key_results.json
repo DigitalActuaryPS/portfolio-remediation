@@ -1,0 +1,2727 @@
+{
+  "S02": {
+    "grain": {
+      "prem": {
+        "expected_key": "IDpol+Year",
+        "rows": 51949,
+        "unique_keys": 51943,
+        "duplicate_key_rows": 12
+      },
+      "freq": {
+        "expected_key": "IDpol+Year",
+        "rows": 64234,
+        "unique_keys": 64234,
+        "duplicate_key_rows": 0
+      },
+      "sev": {
+        "expected_key": "claim row (IDclaim is not unique)",
+        "rows": 9246,
+        "unique_keys": 8968,
+        "duplicate_key_rows": 510
+      }
+    },
+    "lineage": {
+      "fremotor1prem0304a.csv": {
+        "sha256": "730bf7cce9bc1552384a5bfdf59c9e833c5e33aa7a48364b2445f16359a8a416",
+        "bytes": 9810754,
+        "rows": 51949,
+        "cols": 30,
+        "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+      },
+      "fremotor1freq0304a.csv": {
+        "sha256": "fba161235af6033b83ef5911138888f6fa7935c62441b6e4e31702c44f42e289",
+        "bytes": 2756234,
+        "rows": 64234,
+        "cols": 8,
+        "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+      },
+      "fremotor1sev0304a.csv": {
+        "sha256": "bf85bf1eb3937f39e539df5542e7385364ae6e8ce84cd8ce5f11979af65ed398",
+        "bytes": 395514,
+        "rows": 9246,
+        "cols": 5,
+        "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+      }
+    },
+    "premium_by_year": [
+      {
+        "Year": 2003,
+        "count": 32117,
+        "sum": 13546766.4
+      },
+      {
+        "Year": 2004,
+        "count": 19832,
+        "sum": 8723131.6
+      }
+    ],
+    "records": {
+      "prem": 51949,
+      "freq": 64234,
+      "sev": 9246
+    },
+    "unique_idpol": 32117,
+    "unique_stems": 17155
+  },
+  "S03": {
+    "vehage_over_30": 59,
+    "age_over_90": 3,
+    "thin_levels": [
+      {
+        "variable": "JobCode",
+        "level": "Retailer",
+        "records": 26
+      },
+      {
+        "variable": "VehClass",
+        "level": "Most expensive",
+        "records": 81
+      },
+      {
+        "variable": "VehPower",
+        "level": "P17",
+        "records": 58
+      },
+      {
+        "variable": "VehPower",
+        "level": "P4",
+        "records": 46
+      },
+      {
+        "variable": "VehPower",
+        "level": "P2",
+        "records": 15
+      },
+      {
+        "variable": "VehPower",
+        "level": "P6",
+        "records": 2
+      },
+      {
+        "variable": "Area",
+        "level": "A10",
+        "records": 72
+      },
+      {
+        "variable": "Area",
+        "level": "A12",
+        "records": 34
+      }
+    ],
+    "dup_keys": 6,
+    "dup_ratio_min": 1.0822,
+    "dup_ratio_max": 1.0924,
+    "dup_premium_share_pct": 0.019,
+    "full_dup_claims": 0,
+    "near_dup_claims": 1,
+    "shared_idclaim_ids": 232,
+    "shared_idclaim_rows": 510,
+    "shared_all_same_payment": true,
+    "shared_all_same_guarantee": true,
+    "shared_all_different_policies": true,
+    "zero_payment_claims": 328,
+    "zero_payment_pct": 3.55,
+    "top_payment": 632893,
+    "top_payment_share_pct": 5.7,
+    "top10_share_pct": 12.74,
+    "unparseable_dates": 0,
+    "date_min": "2003-01-01",
+    "date_max": "2004-12-30",
+    "premium_component_max_abs_diff": 0.0,
+    "premium_extreme_n": 289,
+    "premium_extreme_max": 3163.3,
+    "premium_extreme_share_pct": 2.03,
+    "stems": 17155,
+    "multi_vehicle_stems": 9123,
+    "multi_vehicle_stem_pct": 53.2,
+    "policy_ids_in_multi_stems_pct": 75.0,
+    "premium_in_multi_stems_pct": 70.5,
+    "marketing_equals_garage": true,
+    "channel_B_only_hq": true,
+    "channel_L_no_hq": true,
+    "marital_missing_pct": 67.27,
+    "marital_job_joint": true,
+    "missingness_rr": [
+      {
+        "region": "Center",
+        "n_missing": 9909,
+        "n_recorded": 7066,
+        "freq_missing": 0.132,
+        "freq_recorded": 0.135,
+        "rate_ratio": 0.981,
+        "ci_low": 0.903,
+        "ci_high": 1.067
+      },
+      {
+        "region": "Headquarters",
+        "n_missing": 4433,
+        "n_recorded": 1647,
+        "freq_missing": 0.152,
+        "freq_recorded": 0.169,
+        "rate_ratio": 0.899,
+        "ci_low": 0.782,
+        "ci_high": 1.033
+      },
+      {
+        "region": "Paris area",
+        "n_missing": 3109,
+        "n_recorded": 1751,
+        "freq_missing": 0.151,
+        "freq_recorded": 0.15,
+        "rate_ratio": 1.004,
+        "ci_low": 0.864,
+        "ci_high": 1.168
+      }
+    ],
+    "zero_cover_claims_2003": 23,
+    "zero_cover_claims_2004": 192,
+    "zero_cover_pct_2003": 1.01,
+    "zero_cover_pct_2004": 10.45,
+    "continuing_policies": 19826,
+    "median_premium_ratio_2004_to_2003": 1.0892,
+    "p25_premium_ratio": 1.0035,
+    "p75_premium_ratio": 1.0915
+  },
+  "S04": {
+    "claim_cells": 8959,
+    "claim_cell_mismatches": 0,
+    "claims_freq": 9246,
+    "claims_sev": 9246,
+    "cohorts": {
+      "C1_validated_2003": {
+        "policy_years": 32111.0,
+        "premium": 13544252.7,
+        "claims": 4534.0,
+        "paid": 5496932.0,
+        "claim_freq_per_policy_year": 0.14119772040733705,
+        "paid_per_policy_year": 171.18532590078166
+      },
+      "C2_matched_2004": {
+        "policy_years": 19826.0,
+        "premium": 8721415.2,
+        "claims": 3398.0,
+        "paid": 3854608.0,
+        "claim_freq_per_policy_year": 0.17139110259255522,
+        "paid_per_policy_year": 194.42187027136083
+      },
+      "C3_unmatched_2004": {
+        "policy_years": 12288.0,
+        "premium": 0.0,
+        "claims": 1314.0,
+        "paid": 1751392.0,
+        "claim_freq_per_policy_year": 0.10693359375,
+        "paid_per_policy_year": 142.52864583333334
+      },
+      "X_dup_premium_key": {
+        "policy_years": 6.0,
+        "premium": 4230.1,
+        "claims": 0.0,
+        "paid": 0.0,
+        "claim_freq_per_policy_year": 0.0,
+        "paid_per_policy_year": 0.0
+      },
+      "X_no_premium_2003": {
+        "policy_years": 3.0,
+        "premium": 0.0,
+        "claims": 0.0,
+        "paid": 0.0,
+        "claim_freq_per_policy_year": 0.0,
+        "paid_per_policy_year": 0.0
+      },
+      "TOTAL": {
+        "policy_years": 64234.0,
+        "premium": 22269898.0,
+        "claims": 9246.0,
+        "paid": 11102932.0,
+        "claim_freq_per_policy_year": null,
+        "paid_per_policy_year": null
+      }
+    },
+    "unmatched_2004_n": 12288,
+    "unmatched_2004_pct_of_grid": 38.3,
+    "unmatched_2004_claims": 1314,
+    "unmatched_2004_claim_share_pct": 27.9,
+    "unmatched_2004_paid": 1751392.0,
+    "unmatched_2004_paid_share_pct": 31.2,
+    "unmatched_2004_all_have_2003_premium": false,
+    "continuation_rate_pct": 61.7,
+    "smd_2003_attrs": {
+      "DrivAge": 0.037,
+      "BonusMalus": -0.093,
+      "VehAge": 0.044,
+      "LicenceNb": 0.024,
+      "PremTot": -0.008,
+      "claims_2003_per_policy": 0.196
+    },
+    "cramers_v_2003_attrs": {
+      "DrivGender": 0.008,
+      "PayFreq": 0.033,
+      "VehClass": 0.018,
+      "VehGas": 0.008,
+      "VehUsage": 0.004,
+      "Garage": 0.019,
+      "Area": 0.015,
+      "Region": 0.008,
+      "Channel": 0.003
+    },
+    "freq_2003_continuing": 0.1691,
+    "freq_2003_not": 0.0961,
+    "freq_2004_matched": 0.1714,
+    "freq_2004_unmatched": 0.1069,
+    "h1_share_no_prem_2004": 41.9,
+    "h1_share_has_prem_2004": 45.2,
+    "mean_paid_per_claim_2004_matched": 1134.3755150088286,
+    "mean_paid_per_claim_2004_unmatched": 1332.8706240487063,
+    "validated_2003_pct_of_2003_policy_years": 99.981,
+    "raw_2003_premium": 13546766.399999999,
+    "validated_2003_premium": 13544252.7,
+    "validated_2003_premium_pct_of_raw": 99.981,
+    "validated_2003_claims_pct_of_2003": 100.0,
+    "validated_2003_paid_pct_of_2003": 100.0,
+    "matched_2004_premium_pct_of_raw_2004": 99.98,
+    "unmatched_2004_claims_pct_of_total_claims": 14.2,
+    "dup_sens_2003_premium_delta_pct": 0.0186,
+    "gate_G1": "CONDITIONAL PASS. Portfolio-level technical pricing conclusions are authorised on the validated 2003 cohort only. The matched 2004 cohort is exploratory (selective, and cover records disagree with claims). The 2004 policy years without premium are excluded from every premium-versus-claims metric."
+  },
+  "S05": {
+    "portfolio_2003": {
+      "policy_years": 32111.0,
+      "premium_total": 13544252.7,
+      "premium_per_policy_year": 421.79479617576527,
+      "claims": 4534.0,
+      "claims_per_policy_year": 0.14119772040733705,
+      "observed_paid": 5496932.0,
+      "avg_paid_per_claim": 1212.3802382002646,
+      "median_paid_per_claim": 412.0,
+      "paid_per_policy_year": 171.18532590078166,
+      "paid_to_premium": 0.4058497815830031,
+      "premium_claims_basis": 10629251.700000001,
+      "paid_to_premium_claims_basis": 0.5171513625930977,
+      "legal_service_share_of_premium": 0.14923185832172195,
+      "acc_share_of_premium": 0.06598865362280194,
+      "capped_paid": 4612280.0,
+      "excess_over_cap": 884652.0,
+      "cap": 30000.0,
+      "zero_pay_claims": 169.0
+    },
+    "decided_mapping": {
+      "Damage": [
+        "PremDamAll"
+      ],
+      "Fire": [
+        "PremFire"
+      ],
+      "Theft": [
+        "PremTheft"
+      ],
+      "Windscreen": [
+        "PremWindscreen"
+      ],
+      "TPL": [
+        "PremTPLM",
+        "PremTPLV"
+      ],
+      "Other": []
+    },
+    "mapping_lifts": {
+      "Damage<-PremDamAll": 16.240973312401884,
+      "Theft<-PremTheft": 13.603910809162965,
+      "Windscreen<-PremWindscreen": 28.145947901591896,
+      "Fire<-PremFire": 4.30022524473707
+    },
+    "damage_lift_acc_components_max": 1.1093256341513715,
+    "damage_lift_damall": 16.240973312401884,
+    "acc_components_max_lift_any_guarantee": 1.404783278541361
+  },
+  "S06": {
+    "pct_policy_years_with_claim": 12.87,
+    "premium_quantiles": {
+      "0.01": 127.0,
+      "0.05": 166.1,
+      "0.25": 265.1,
+      "0.5": 374.9,
+      "0.75": 522.2,
+      "0.95": 840.8,
+      "0.99": 1167.1
+    },
+    "tpl_pct_claims": 48.125275694750776,
+    "tpl_pct_paid": 68.75076861056313,
+    "windscreen_pct_claims": 34.73753859726511,
+    "windscreen_pct_paid": 7.977577310397872,
+    "top1pct_claims_share_paid": 31.1,
+    "top5pct_claims_share_paid": 49.5,
+    "top10pct_claims_share_paid": 60.8,
+    "top20pct_claims_share_paid": 74.0,
+    "largest_claim_share_of_2003_paid": 11.5,
+    "paid_ex_largest_claim": 4864039.0,
+    "top1pct_policyyears_share_paid": 55.5,
+    "lfl": {
+      "policies": {
+        "y2003": 19826.0,
+        "y2004": 19826.0,
+        "change_pct": 0.0
+      },
+      "premium per policy-year": {
+        "y2003": 421.08691112680316,
+        "y2004": 439.89787148189254,
+        "change_pct": 4.467239388835997
+      },
+      "claims per policy-year": {
+        "y2003": 0.16912135579542015,
+        "y2004": 0.17139110259255522,
+        "change_pct": 1.342081717864585
+      },
+      "paid per policy-year": {
+        "y2003": 206.58352668213456,
+        "y2004": 194.42187027136083,
+        "change_pct": -5.887040755910123
+      },
+      "capped paid per policy-year": {
+        "y2003": 165.55094320589126,
+        "y2004": 193.6976192878039,
+        "change_pct": 17.001821636804195
+      },
+      "avg paid per claim": {
+        "y2003": 1221.510587533552,
+        "y2004": 1134.3755150088286,
+        "change_pct": -7.133386596399848
+      }
+    },
+    "a4": {
+      "policies": 19826,
+      "premium": 8721415.2,
+      "claims": 3398,
+      "paid": 3854608.0,
+      "freq": 0.17139110259255522,
+      "paid_per_py": 194.42187027136083,
+      "avg_premium": 439.8978714818924
+    }
+  },
+  "S07": {
+    "tpl_median": 837.5,
+    "tpl_p99": 13964.980000000036,
+    "tpl_mean": 1731.9812098991752,
+    "windscreen_mean": 278.4266666666667,
+    "tpl_severity_index": 1.4285792157666966,
+    "windscreen_severity_index": 0.2296529239704378,
+    "remove_top1pct_paid_change": -31.11757613155848,
+    "remove_top5pct_paid_change": -49.474925285595674,
+    "remove_largest_paid_change": -11.51356793207556,
+    "cap": 30000,
+    "claims_above_cap_all": 8,
+    "excess_pct_of_paid_all": 10.063612026084641,
+    "excess_load_on_capped_pct_all": 11.189700023313627,
+    "non_tpl_above_cap": 0,
+    "factors_freq_dominant": 6,
+    "factors_tested_spread": 14,
+    "decomp_median_pct_freq": 56.65278679550626,
+    "decomp_median_pct_sev": 39.69996539359819,
+    "tpl_payment_differences_top": [
+      {
+        "variable": "VehAgeBand",
+        "epsilon_squared": 0.0058,
+        "p_value": 0.0031
+      },
+      {
+        "variable": "VehClassGrp",
+        "epsilon_squared": 0.0055,
+        "p_value": 0.0059
+      },
+      {
+        "variable": "BMBand",
+        "epsilon_squared": 0.0038,
+        "p_value": 0.0243
+      }
+    ],
+    "max_epsilon_sq_all": 0.007811336666673033,
+    "tpl_share_min": 50.46970654749631,
+    "tpl_share_max": 83.66459344597419,
+    "lfl_capped_pay_change": 17.001821636804195,
+    "lfl_capped_pay_ci": [
+      6.5542937570959765,
+      28.155239469217193
+    ],
+    "lfl_claims_change": 1.3420817178646072,
+    "lfl_claims_ci": [
+      -2.35565259501759,
+      5.181750940756075
+    ],
+    "lfl_capped_sev_change": 15.452356665157296,
+    "lfl_capped_sev_ci": [
+      5.89125904013962,
+      25.252537995414247
+    ],
+    "lfl_by_guarantee_capped": [
+      {
+        "guarantee": "Fire",
+        "change_pct": 1161.3,
+        "ci95_low": 439.8,
+        "ci95_high": 7684.9
+      },
+      {
+        "guarantee": "Other",
+        "change_pct": 115.9,
+        "ci95_low": 35.5,
+        "ci95_high": 253.7
+      },
+      {
+        "guarantee": "Theft",
+        "change_pct": 54.9,
+        "ci95_low": 16.3,
+        "ci95_high": 108.2
+      },
+      {
+        "guarantee": "Damage",
+        "change_pct": 49.0,
+        "ci95_low": 18.9,
+        "ci95_high": 85.4
+      },
+      {
+        "guarantee": "TPL",
+        "change_pct": -2.5,
+        "ci95_low": -13.4,
+        "ci95_high": 9.8
+      },
+      {
+        "guarantee": "Windscreen",
+        "change_pct": -3.3,
+        "ci95_low": -15.4,
+        "ci95_high": 8.1
+      }
+    ]
+  },
+  "S08": {
+    "overdispersion_pearson": 1.0343617386091177,
+    "channel_adjusted": [
+      {
+        "model": "frequency of paying claims",
+        "level": "B",
+        "relativity": 0.939,
+        "ci_low": 0.817,
+        "ci_high": 1.08,
+        "p_value": 0.381
+      },
+      {
+        "model": "frequency of paying claims",
+        "level": "L",
+        "relativity": 0.932,
+        "ci_low": 0.866,
+        "ci_high": 1.002,
+        "p_value": 0.056
+      },
+      {
+        "model": "capped severity",
+        "level": "B",
+        "relativity": 0.794,
+        "ci_low": 0.612,
+        "ci_high": 1.03,
+        "p_value": 0.083
+      },
+      {
+        "model": "capped severity",
+        "level": "L",
+        "relativity": 1.061,
+        "ci_low": 0.925,
+        "ci_high": 1.216,
+        "p_value": 0.397
+      }
+    ],
+    "channel_wald_p_freq": 0.11455255741079837,
+    "channel_wald_p_sev": 0.14842891744501246,
+    "ae_channel": [
+      {
+        "channel": "A",
+        "ae_claims": 1.025,
+        "ae_cost": 1.029,
+        "ae_cost_lo": 0.942,
+        "ae_cost_hi": 1.117
+      },
+      {
+        "channel": "B",
+        "ae_claims": 0.98,
+        "ae_cost": 0.862,
+        "ae_cost_lo": 0.721,
+        "ae_cost_hi": 1.03
+      },
+      {
+        "channel": "L",
+        "ae_claims": 0.96,
+        "ae_cost": 1.003,
+        "ae_cost_lo": 0.875,
+        "ae_cost_hi": 1.144
+      }
+    ],
+    "channels_ae_ci_include_1": true,
+    "gender_diag": {
+      "freq_rr": 1.0267999682946327,
+      "freq_p": 0.4364502202481473,
+      "sev_rr": 0.8916015690747201,
+      "sev_p": 0.07015196435424147
+    },
+    "significant_levels": [
+      "AgeBand=40-49",
+      "AgeBand=50-59",
+      "BMBand=60-69",
+      "BMBand=80-99",
+      "BMBand=100+",
+      "VehAgeBand=0-2",
+      "VehAgeBand=3-5",
+      "VehAgeBand=10-14",
+      "VehAgeBand=15+",
+      "VehClassGrp=Cheaper",
+      "VehClassGrp=Medium",
+      "VehClassGrp=Medium high+",
+      "VehPowerGrp=P8 or less",
+      "VehGas=Diesel",
+      "UsageGrp=Professional"
+    ]
+  },
+  "S09": {
+    "split": {
+      "train_policies": 22525,
+      "test_policies": 9586,
+      "train_stems": 12008,
+      "test_stems": 5147,
+      "train_paying_claims": 3098,
+      "test_paying_claims": 1267
+    },
+    "specs": {
+      "TPL": {
+        "freq_set": "AIC",
+        "freq_factors": [
+          "BMBand",
+          "VehAgeBand",
+          "PayFreq",
+          "UsageGrp",
+          "Region"
+        ],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      },
+      "Windscreen": {
+        "freq_set": "AIC",
+        "freq_factors": [
+          "VehAgeBand",
+          "VehPowerGrp",
+          "VehGas",
+          "UsageGrp",
+          "AreaGrp",
+          "Region"
+        ],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      },
+      "Damage": {
+        "freq_set": "intercept-only",
+        "freq_factors": [],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      },
+      "Theft": {
+        "freq_set": "AIC",
+        "freq_factors": [
+          "AgeBand",
+          "LicenceGrp",
+          "Garage",
+          "AreaGrp",
+          "Region",
+          "Channel"
+        ],
+        "sev_set": "intercept-only",
+        "sev_factors": []
+      }
+    },
+    "train_mean_severity": {
+      "TPL": 1440.2206085753803,
+      "Windscreen": 284.8427167113494,
+      "Damage": 1960.09,
+      "Theft": 1823.2742857142857
+    },
+    "test_mean_severity": {
+      "TPL": 1292.9490445859872,
+      "Windscreen": 267.97091722595076,
+      "Damage": 1890.7837837837837,
+      "Theft": 1492.8333333333333
+    },
+    "test_cost": {
+      "actual": 1260059.0,
+      "expected": 1426704.188205908,
+      "ae": 0.8831956970593423,
+      "ci": [
+        0.7770612100538735,
+        0.9878986537362702
+      ],
+      "gini": 0.252461144805868
+    },
+    "test_decile_top_over_bottom_actual": 4.07133611691023,
+    "test_decile_top_over_bottom_expected": 2.7444668782756043,
+    "test_decile_ae_within_ci": 7,
+    "test_lift_top3_vs_bottom3": 3.0183203989707295,
+    "total_freq_selected": {
+      "set": "AIC",
+      "factors": [
+        "BMBand",
+        "VehAgeBand",
+        "VehPowerGrp",
+        "PayFreq",
+        "VehGas",
+        "UsageGrp",
+        "Region"
+      ],
+      "dev_expl": 2.5357138998520323,
+      "gini": 0.2032872071796694,
+      "ae": 0.9612187477054147,
+      "calib_slope": 0.9329403442116477
+    },
+    "gbm_vs_glm": {
+      "gbm_dev_expl": 2.8013497761226525,
+      "glm_dev_expl": 2.5357138998520323,
+      "gbm_gini": 0.21470622167040165,
+      "glm_gini": 0.2032872071796694
+    },
+    "gbm_materially_better": false,
+    "dispersion": {
+      "pearson_over_df_test": 1.005940319191034,
+      "nb_alpha": 0.21503048240031225,
+      "nb_lr_stat": 9.879812460898393,
+      "nb_lr_p": 0.0008355098481803396,
+      "zeros_observed": 8423.0,
+      "zeros_expected": 8363.566506399333,
+      "zero_z": 1.8335679065835866
+    },
+    "interactions_significant": [],
+    "interactions_improve_test": [],
+    "shrinkage": [
+      {
+        "guarantee": "TPL",
+        "oof_slope": 0.872,
+        "oof_slope_se": 0.086,
+        "applied_slope": 0.872
+      },
+      {
+        "guarantee": "Windscreen",
+        "oof_slope": 0.869,
+        "oof_slope_se": 0.082,
+        "applied_slope": 0.869
+      },
+      {
+        "guarantee": "Damage",
+        "oof_slope": 1.0,
+        "oof_slope_se": 0.0,
+        "applied_slope": 1.0
+      },
+      {
+        "guarantee": "Theft",
+        "oof_slope": 0.666,
+        "oof_slope_se": 0.096,
+        "applied_slope": 0.666
+      }
+    ],
+    "shrink_test_dev_improves": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "stability": {
+      "terms": 61,
+      "sign_flip_terms": 3,
+      "max_fold_sd": 0.42644991274775007,
+      "unstable": [
+        {
+          "guarantee": "Theft",
+          "component": "frequency",
+          "term": "AgeBand=18-24"
+        },
+        {
+          "guarantee": "Theft",
+          "component": "frequency",
+          "term": "AreaGrp=A4"
+        },
+        {
+          "guarantee": "Theft",
+          "component": "frequency",
+          "term": "AreaGrp=A6"
+        }
+      ]
+    },
+    "large_loss_load_tpl": 0.19451557291304894,
+    "large_loss_load_all_models": {
+      "TPL": 0.19451557291304894,
+      "Windscreen": 0.0,
+      "Damage": 0.0,
+      "Theft": 0.0
+    },
+    "large_loss_influence": [
+      {
+        "scenario": "cap 30,000 (base)",
+        "claims": 2074,
+        "mean_severity": 1395.6272902603664,
+        "max_abs_change_log_relativity_vs_base": 0.0,
+        "portfolio_expected_severity": 1349.0656771733843
+      },
+      {
+        "scenario": "cap 15,000",
+        "claims": 2074,
+        "mean_severity": 1318.874638379942,
+        "max_abs_change_log_relativity_vs_base": 0.11101842971860942,
+        "portfolio_expected_severity": 1278.3816346858341
+      },
+      {
+        "scenario": "cap 50,000",
+        "claims": 2074,
+        "mean_severity": 1434.2000964320155,
+        "max_abs_change_log_relativity_vs_base": 0.13939982442737897,
+        "portfolio_expected_severity": 1386.1791982943373
+      },
+      {
+        "scenario": "cap 100,000",
+        "claims": 2074,
+        "mean_severity": 1525.092574734812,
+        "max_abs_change_log_relativity_vs_base": 0.4063869128582332,
+        "portfolio_expected_severity": 1476.1007101523712
+      },
+      {
+        "scenario": "no cap",
+        "claims": 2074,
+        "mean_severity": 1822.1711668273867,
+        "max_abs_change_log_relativity_vs_base": 0.7850791563240592,
+        "portfolio_expected_severity": 1775.661475183329
+      },
+      {
+        "scenario": "no cap, 5 largest claims removed",
+        "claims": 2069,
+        "mean_severity": 1327.4591590140164,
+        "max_abs_change_log_relativity_vs_base": 0.25976803548259825,
+        "portfolio_expected_severity": 1290.726174344162
+      }
+    ],
+    "missing_data": {
+      "subset_policies": 10528,
+      "subset_pct": 32.786272616860266,
+      "lr_stat": 4.141973836509351,
+      "df": 10,
+      "p": 0.9407150630278295,
+      "max_abs_coef_change": 0.008185981560964228,
+      "subset_claims": 1442
+    },
+    "gender_tpl": {
+      "rr": 0.9953128536663626,
+      "ci": [
+        0.9085383577827657,
+        1.0903751813969587
+      ],
+      "p": 0.919593845598994,
+      "dev_gain_pct": 8.881591634368746e-05
+    },
+    "scored_2003": {
+      "expected_capped": 4612280.0,
+      "expected_with_ll": 5175311.35577958,
+      "actual_capped": 4612280.0,
+      "actual_paid": 5496932.0,
+      "ae_paid_vs_with_ll": 1.062145177770077
+    },
+    "later_year_check": [
+      {
+        "guarantee": "TPL",
+        "actual": 2029027.0,
+        "expected": 1782262.348,
+        "ae": 1.138,
+        "lo": 1.019,
+        "hi": 1.267
+      },
+      {
+        "guarantee": "Windscreen",
+        "actual": 329449.0,
+        "expected": 273594.593,
+        "ae": 1.204,
+        "lo": 1.123,
+        "hi": 1.286
+      },
+      {
+        "guarantee": "Damage",
+        "actual": 726770.0,
+        "expected": 493407.144,
+        "ae": 1.473,
+        "lo": 1.203,
+        "hi": 1.793
+      },
+      {
+        "guarantee": "Theft",
+        "actual": 501394.0,
+        "expected": 258600.621,
+        "ae": 1.939,
+        "lo": 1.57,
+        "hi": 2.435
+      },
+      {
+        "guarantee": "ALL",
+        "actual": 3840249.0,
+        "expected": 2847208.613,
+        "ae": 1.349,
+        "lo": 1.252,
+        "hi": 1.463
+      }
+    ],
+    "test_factor_levels_outside_ci": 9,
+    "test_factor_levels_total": 59,
+    "tweedie_vs_product": {
+      "tweedie_dev": 43.81712245567027,
+      "product_dev": 43.91829238847962,
+      "tweedie_gini": 0.2356620236257821,
+      "product_gini": 0.252461144805868,
+      "tweedie_ae": 0.8836173497141883,
+      "product_ae": 0.8831956970593423
+    },
+    "gate_G2_criteria": {
+      "test total cost A/E inside 0.90-1.10": false,
+      "test cost A/E interval includes 1": false,
+      "frequency calibration slope within 0.8-1.2": true,
+      "model ranks risk (test Gini above 0.05)": true,
+      "gradient boosting not materially better than the GLM": true,
+      "no interaction improves test deviance by 0.2% or more": true
+    },
+    "gate_G2": "CONDITIONAL PASS. The models rank segments and give relative cost indications for segment-level decisions. They are not individual-risk prices, they are paid-basis (not ultimate), and they carry no exposure offset."
+  },
+  "S10": {
+    "guarantee": [
+      {
+        "guarantee": "Windscreen",
+        "premium": 806710.0,
+        "capped_paid": 438522.0,
+        "paid_to_premium": 0.5436,
+        "ci_low": 0.4965,
+        "ci_high": 0.5974,
+        "share_of_basis_premium": 0.0759
+      },
+      {
+        "guarantee": "Damage",
+        "premium": 2639982.0,
+        "capped_paid": 797904.0,
+        "paid_to_premium": 0.3022,
+        "ci_low": 0.2525,
+        "ci_high": 0.3569,
+        "share_of_basis_premium": 0.2484
+      },
+      {
+        "guarantee": "Fire+Other",
+        "premium": 139226.0,
+        "capped_paid": 63723.0,
+        "paid_to_premium": 0.4577,
+        "ci_low": 0.3051,
+        "ci_high": 0.6272,
+        "share_of_basis_premium": 0.0131
+      },
+      {
+        "guarantee": "Theft",
+        "premium": 1472375.0,
+        "capped_paid": 417600.0,
+        "paid_to_premium": 0.2836,
+        "ci_low": 0.2292,
+        "ci_high": 0.349,
+        "share_of_basis_premium": 0.1385
+      },
+      {
+        "guarantee": "TPL",
+        "premium": 5570958.7,
+        "capped_paid": 2894531.0,
+        "paid_to_premium": 0.5196,
+        "ci_low": 0.4724,
+        "ci_high": 0.5699,
+        "share_of_basis_premium": 0.5241
+      }
+    ],
+    "decile": {
+      "top_over_bottom_premium": 9.182911658337853,
+      "top_over_bottom_actual": 5.640437076291488,
+      "top_over_bottom_expected": 2.2655045763481527,
+      "loglog_slope_actual": 0.78464444485067,
+      "loglog_slope_expected": 0.3661733408651814,
+      "bottom3_ratio": 0.5179881495647353,
+      "top3_ratio": 0.3789461480646294,
+      "deciles_ci_excludes_headline": 2
+    },
+    "channel": [
+      {
+        "variable": "Channel",
+        "level": "A",
+        "policies": 18682,
+        "claims": 2579,
+        "avg_premium": 328.2173,
+        "avg_capped_paid": 146.2533,
+        "avg_expected_cost": 142.1554,
+        "paid_to_premium": 0.4456,
+        "ci_low": 0.411,
+        "ci_high": 0.4831,
+        "expected_to_premium": 0.4331
+      },
+      {
+        "variable": "Channel",
+        "level": "B",
+        "policies": 3787,
+        "claims": 553,
+        "avg_premium": 358.6749,
+        "avg_capped_paid": 132.8505,
+        "avg_expected_cost": 156.9862,
+        "paid_to_premium": 0.3704,
+        "ci_low": 0.3118,
+        "ci_high": 0.4415,
+        "expected_to_premium": 0.4377
+      },
+      {
+        "variable": "Channel",
+        "level": "L",
+        "policies": 9642,
+        "claims": 1233,
+        "avg_premium": 325.5751,
+        "avg_capped_paid": 142.7993,
+        "avg_expected_cost": 141.2597,
+        "paid_to_premium": 0.4386,
+        "ci_low": 0.3908,
+        "ci_high": 0.4972,
+        "expected_to_premium": 0.4339
+      }
+    ],
+    "corr_premium_expected_cost": 0.6762040275882721,
+    "corr_premium_expected_cost_spearman": 0.7445988749325174,
+    "premium_cv": 0.6420035572593821,
+    "expected_cost_cv": 0.2819355205746076
+  },
+  "S11": {
+    "portfolio": {
+      "policies": 32111,
+      "basis_premium": 10629251.700000001,
+      "model_claims_dev": 5720986.329146516,
+      "observed_claims_dev": 5720986.3291465165,
+      "fixed_expense": 802775.0,
+      "required_model": 10036555.890994642,
+      "required_observed": 10036555.890994642,
+      "indication_model": -0.05576082171479291,
+      "indication_observed": -0.05576082171479291,
+      "expected_combined_ratio_model": 0.9137554658853846,
+      "claims_ratio_model": 0.5382303938805508,
+      "expense_ratio_fixed": 0.07552507200483359,
+      "actual_uncapped_paid_ratio": 0.5171513625930977
+    },
+    "segments": [
+      {
+        "segment": "SEG12",
+        "policies": 1309,
+        "claims": 112,
+        "Z": 0.3217,
+        "basis_premium": 150236.9,
+        "ind_model": 1.1936,
+        "ind_observed": 0.5961,
+        "ind_blended": 1.0014,
+        "ci_low_90": 0.8803,
+        "ci_high_90": 1.1368,
+        "rule": "VehPowerGrp=P8 or less & BMBand=50 & VehClassGrp=Cheapest",
+        "avg_premium": 114.7723,
+        "required_blended": 300682.1842,
+        "avg_required": 229.7037,
+        "shortfall_surplus": 150445.2842,
+        "reliable_decision": false,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.0641,
+        "obs_over_model": 0.6785,
+        "obs_over_model_lo": 0.4563,
+        "obs_over_model_hi": 0.9406,
+        "model_consistent_with_experience": false
+      },
+      {
+        "segment": "SEG06",
+        "policies": 2320,
+        "claims": 266,
+        "Z": 0.4958,
+        "basis_premium": 405727.0,
+        "ind_model": 0.6607,
+        "ind_observed": 0.3018,
+        "ind_blended": 0.4827,
+        "ci_low_90": 0.3427,
+        "ci_high_90": 0.6437,
+        "rule": "BMBand=50 & VehClassGrp=Cheapest & VehPowerGrp not in (P8 or less)",
+        "avg_premium": 174.8823,
+        "required_blended": 601586.8036,
+        "avg_required": 259.3047,
+        "shortfall_surplus": 195859.8036,
+        "reliable_decision": false,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.0835,
+        "obs_over_model": 0.7509,
+        "obs_over_model_lo": 0.5287,
+        "obs_over_model_hi": 1.0341,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG09",
+        "policies": 1468,
+        "claims": 167,
+        "Z": 0.3929,
+        "basis_premium": 256477.6,
+        "ind_model": 0.6561,
+        "ind_observed": 0.1869,
+        "ind_blended": 0.4718,
+        "ci_low_90": 0.3807,
+        "ci_high_90": 0.5656,
+        "rule": "BMBand=51-59 & VehClassGrp=Cheapest",
+        "avg_premium": 174.7123,
+        "required_blended": 377483.8811,
+        "avg_required": 257.1416,
+        "shortfall_surplus": 121006.2811,
+        "reliable_decision": false,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.0516,
+        "obs_over_model": 0.6732,
+        "obs_over_model_lo": 0.496,
+        "obs_over_model_hi": 0.8506,
+        "model_consistent_with_experience": false
+      },
+      {
+        "segment": "SEG07",
+        "policies": 1925,
+        "claims": 245,
+        "Z": 0.4758,
+        "basis_premium": 414772.5,
+        "ind_model": 0.3759,
+        "ind_observed": 0.2724,
+        "ind_blended": 0.3266,
+        "ci_low_90": 0.1804,
+        "ci_high_90": 0.4925,
+        "rule": "BMBand=60-69 & VehClassGrp=Cheapest",
+        "avg_premium": 215.4662,
+        "required_blended": 550256.3456,
+        "avg_required": 285.8475,
+        "shortfall_surplus": 135483.8456,
+        "reliable_decision": false,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.0577,
+        "obs_over_model": 0.9136,
+        "obs_over_model_lo": 0.6479,
+        "obs_over_model_hi": 1.2647,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG05",
+        "policies": 3072,
+        "claims": 406,
+        "Z": 0.6126,
+        "basis_premium": 677685.2,
+        "ind_model": 0.3546,
+        "ind_observed": 0.29,
+        "ind_blended": 0.315,
+        "ci_low_90": 0.1963,
+        "ci_high_90": 0.4478,
+        "rule": "BMBand=50 & VehClassGrp=Cheaper",
+        "avg_premium": 220.6007,
+        "required_blended": 891161.6069,
+        "avg_required": 290.0917,
+        "shortfall_surplus": 213476.4069,
+        "reliable_decision": true,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.091,
+        "obs_over_model": 0.9453,
+        "obs_over_model_lo": 0.7656,
+        "obs_over_model_hi": 1.1768,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG10",
+        "policies": 1461,
+        "claims": 192,
+        "Z": 0.4212,
+        "basis_premium": 370393.4,
+        "ind_model": 0.2461,
+        "ind_observed": 0.1322,
+        "ind_blended": 0.1981,
+        "ci_low_90": 0.0913,
+        "ci_high_90": 0.3297,
+        "rule": "BMBand=51-59 & VehClassGrp=Cheaper",
+        "avg_premium": 253.5205,
+        "required_blended": 443770.9487,
+        "avg_required": 303.7447,
+        "shortfall_surplus": 73377.5487,
+        "reliable_decision": false,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.0313,
+        "obs_over_model": 0.8959,
+        "obs_over_model_lo": 0.6213,
+        "obs_over_model_hi": 1.2614,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG08",
+        "policies": 1674,
+        "claims": 226,
+        "Z": 0.457,
+        "basis_premium": 519400.3,
+        "ind_model": 0.0341,
+        "ind_observed": 0.1942,
+        "ind_blended": 0.1072,
+        "ci_low_90": -0.0289,
+        "ci_high_90": 0.2533,
+        "rule": "BMBand=60-69 & VehClassGrp=Cheaper",
+        "avg_premium": 310.275,
+        "required_blended": 575105.5165,
+        "avg_required": 343.5517,
+        "shortfall_surplus": 55705.2165,
+        "reliable_decision": false,
+        "direction": "increase",
+        "surplus_pct_of_total_abs": 0.0237,
+        "obs_over_model": 1.1759,
+        "obs_over_model_lo": 0.8154,
+        "obs_over_model_hi": 1.6315,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG02",
+        "policies": 4464,
+        "claims": 642,
+        "Z": 0.7703,
+        "basis_premium": 1476681.8,
+        "ind_model": -0.0608,
+        "ind_observed": -0.0686,
+        "ind_blended": -0.0668,
+        "ci_low_90": -0.1485,
+        "ci_high_90": 0.0222,
+        "rule": "BMBand=50 & VehPowerGrp not in (P15+) & VehClassGrp not in (Cheaper, Cheapest)",
+        "avg_premium": 330.7979,
+        "required_blended": 1377981.1439,
+        "avg_required": 308.6875,
+        "shortfall_surplus": -98700.6561,
+        "reliable_decision": false,
+        "direction": "decrease",
+        "surplus_pct_of_total_abs": 0.0421,
+        "obs_over_model": 0.9905,
+        "obs_over_model_lo": 0.838,
+        "obs_over_model_hi": 1.1477,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG03",
+        "policies": 4098,
+        "claims": 520,
+        "Z": 0.6932,
+        "basis_premium": 1393453.3,
+        "ind_model": -0.0644,
+        "ind_observed": -0.1437,
+        "ind_blended": -0.1194,
+        "ci_low_90": -0.1966,
+        "ci_high_90": -0.0331,
+        "rule": "VehClassGrp=Cheapest & BMBand not in (60-69, 51-59, 50)",
+        "avg_premium": 340.0325,
+        "required_blended": 1227120.327,
+        "avg_required": 299.4437,
+        "shortfall_surplus": -166332.973,
+        "reliable_decision": true,
+        "direction": "decrease",
+        "surplus_pct_of_total_abs": 0.0709,
+        "obs_over_model": 0.9035,
+        "obs_over_model_lo": 0.75,
+        "obs_over_model_hi": 1.0861,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG01",
+        "policies": 5777,
+        "claims": 915,
+        "Z": 0.9196,
+        "basis_premium": 2673909.5,
+        "ind_model": -0.2846,
+        "ind_observed": -0.1718,
+        "ind_blended": -0.1809,
+        "ci_low_90": -0.2703,
+        "ci_high_90": -0.0806,
+        "rule": "BMBand not in (50) & VehPowerGrp not in (P15+) & VehClassGrp not in (Cheaper, Cheapest)",
+        "avg_premium": 462.8543,
+        "required_blended": 2190240.8144,
+        "avg_required": 379.1312,
+        "shortfall_surplus": -483668.6856,
+        "reliable_decision": true,
+        "direction": "decrease",
+        "surplus_pct_of_total_abs": 0.2061,
+        "obs_over_model": 1.1784,
+        "obs_over_model_lo": 0.9804,
+        "obs_over_model_hi": 1.3742,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG04",
+        "policies": 3131,
+        "claims": 461,
+        "Z": 0.6527,
+        "basis_premium": 1433698.1,
+        "ind_model": -0.2639,
+        "ind_observed": -0.192,
+        "ind_blended": -0.2169,
+        "ci_low_90": -0.3022,
+        "ci_high_90": -0.124,
+        "rule": "VehClassGrp=Cheaper & BMBand not in (60-69, 51-59, 50)",
+        "avg_premium": 457.9042,
+        "required_blended": 1122670.4371,
+        "avg_required": 358.5661,
+        "shortfall_surplus": -311027.6629,
+        "reliable_decision": true,
+        "direction": "decrease",
+        "surplus_pct_of_total_abs": 0.1325,
+        "obs_over_model": 1.1102,
+        "obs_over_model_lo": 0.8832,
+        "obs_over_model_hi": 1.3779,
+        "model_consistent_with_experience": true
+      },
+      {
+        "segment": "SEG11",
+        "policies": 1412,
+        "claims": 213,
+        "Z": 0.4437,
+        "basis_premium": 856816.1,
+        "ind_model": -0.4605,
+        "ind_observed": -0.3218,
+        "ind_blended": -0.399,
+        "ci_low_90": -0.4686,
+        "ci_high_90": -0.3156,
+        "rule": "VehPowerGrp=P15+ & VehClassGrp not in (Cheaper, Cheapest)",
+        "avg_premium": 606.8103,
+        "required_blended": 514963.3609,
+        "avg_required": 364.7049,
+        "shortfall_surplus": -341852.7391,
+        "reliable_decision": false,
+        "direction": "decrease",
+        "surplus_pct_of_total_abs": 0.1457,
+        "obs_over_model": 1.2915,
+        "obs_over_model_lo": 0.8897,
+        "obs_over_model_hi": 1.6981,
+        "model_consistent_with_experience": true
+      }
+    ],
+    "n_segments": 12,
+    "n_reliable": 4,
+    "n_increase_reliable": 1,
+    "n_decrease_reliable": 3,
+    "shortfall_reliable_increase": 213476.40686547162,
+    "surplus_reliable_decrease": 961029.321482152,
+    "gross_dispersion": 0.22079984269828123,
+    "net_blended_indication": -0.04292196128831971,
+    "spread_indication": [
+      -0.3989802935775829,
+      1.001387037680141
+    ],
+    "sensitivities": [
+      {
+        "scenario": "Base",
+        "portfolio_indication": -0.0429,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Development: none",
+        "portfolio_indication": -0.1229,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Development: 2x tail",
+        "portfolio_indication": 0.037,
+        "segments_needing_increase": 8,
+        "segments_needing_decrease": 4
+      },
+      {
+        "scenario": "Claims level -10%",
+        "portfolio_indication": -0.127,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Claims level +10%",
+        "portfolio_indication": 0.0412,
+        "segments_needing_increase": 8,
+        "segments_needing_decrease": 4
+      },
+      {
+        "scenario": "Claims level +35% (2004 matched A/E stress)",
+        "portfolio_indication": 0.2514,
+        "segments_needing_increase": 11,
+        "segments_needing_decrease": 1
+      },
+      {
+        "scenario": "Fixed expense 15",
+        "portfolio_indication": -0.0894,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Fixed expense 35",
+        "portfolio_indication": 0.0036,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Target margin 0%",
+        "portfolio_indication": -0.1113,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Target margin 10%",
+        "portfolio_indication": 0.0368,
+        "segments_needing_increase": 8,
+        "segments_needing_decrease": 4
+      },
+      {
+        "scenario": "Commission 15%",
+        "portfolio_indication": -0.1113,
+        "segments_needing_increase": 7,
+        "segments_needing_decrease": 5
+      },
+      {
+        "scenario": "Commission 25%",
+        "portfolio_indication": 0.0368,
+        "segments_needing_increase": 8,
+        "segments_needing_decrease": 4
+      }
+    ],
+    "sign_stable_segments": 8,
+    "sign_unstable": [
+      "SEG01",
+      "SEG02",
+      "SEG03",
+      "SEG04"
+    ],
+    "breakeven_claims_level_for_zero_portfolio_change": 1.0673401846619965
+  },
+  "S22": {
+    "ae_test": 0.8831956970593423,
+    "ci_s09": [
+      0.7770612100538735,
+      0.9878986537362702
+    ],
+    "gap_tpl_share": 0.4326293621779723,
+    "test_over_train_cost_per_policy": {
+      "ratio": 0.8832540007161636,
+      "lo": 0.759534743511364,
+      "hi": 1.0231068249521784
+    },
+    "tpl_severity": {
+      "train_mean": 1440.2206085753803,
+      "test_mean": 1292.9490445859872,
+      "welch_p": 0.21257558388728998,
+      "mwu_p": 0.8383886931122342,
+      "test_top5_share": 0.12896257506416478,
+      "train_top5_share": 0.06931568325315153
+    },
+    "calibration": {
+      "intercept_only_ae": 0.8831956970593421,
+      "ae_lo": 0.782090848597082,
+      "ae_hi": 0.9973708817886909,
+      "slope": 1.5631977501425272,
+      "slope_se": 0.26152872876928396,
+      "slope_lo": 1.0506014417547305,
+      "slope_hi": 2.075794058530324
+    },
+    "repeated": {
+      "n": 24,
+      "mean": 0.9937345382824442,
+      "sd": 0.08700652536135567,
+      "p05": 0.8544740889076654,
+      "p50": 0.9924386194517616,
+      "p95": 1.1288102368589714,
+      "share_below_0_90": 0.16666666666666666,
+      "share_below_1": 0.5416666666666666,
+      "original_percentile": 0.16666666666666666
+    },
+    "train_only_calibration": {
+      "factor": 1.0000671585556644,
+      "fold_ae": [
+        1.1465511847391396,
+        0.854768036967621,
+        1.1298978097891494,
+        0.9691096772763337,
+        0.9129941333861089
+      ],
+      "se": 0.058280252967341635,
+      "z": 0.0011523380947239274,
+      "applied_to_test_ae": 0.8831363868951437
+    },
+    "level_recalibration_applied": false,
+    "seg05": {
+      "segment": "SEG05",
+      "base": 0.3150082174813198,
+      "min": 0.19641183169658372,
+      "max": 0.43360460326605565,
+      "median": 0.306370224541453,
+      "share_at_least_10pct": 1.0,
+      "share_at_least_15pct": 1.0,
+      "n_scenarios": 21
+    },
+    "seg05_ci": {
+      "Base": [
+        0.19742232277787278,
+        0.44575692134822625
+      ],
+      "Model x 0.88": [
+        0.14192508971284398,
+        0.37870163196513934
+      ]
+    },
+    "seg05_oos": {
+      "pooled_ae": 0.9474107013880251,
+      "relative_to_portfolio": 0.9555542530872738,
+      "p05": 0.683375724028121,
+      "p95": 1.2890027364964811
+    },
+    "seg05_2004_relative_ae": 1.047310951255701,
+    "portfolio_2004_ae_diagnostic": 1.3487768276110486,
+    "seg05_decision": {
+      "a_interval_excludes_zero_both": true,
+      "b_at_least_10pct_in_80pct_of_scenarios": true,
+      "c_oos_ae_not_materially_below_portfolio": true,
+      "remains_candidate": true,
+      "calibrated_indication": 0.2615982092560951
+    },
+    "segments_robust": {
+      "SEG01": true,
+      "SEG02": false,
+      "SEG03": true,
+      "SEG04": true,
+      "SEG05": true,
+      "SEG06": true,
+      "SEG07": true,
+      "SEG08": false,
+      "SEG09": true,
+      "SEG10": true,
+      "SEG11": true,
+      "SEG12": true
+    }
+  },
+  "S12": {
+    "gate_G3": "Conditional pass: proceed to targeted remediation design. Do not approve unconditional rate reductions.",
+    "gate_G3_criteria": [
+      {
+        "criterion": "Segments partition the validated cohort with no overlap",
+        "met": true,
+        "evidence": "S11 check"
+      },
+      {
+        "criterion": "At least one segment passes the reliability screen (Z >= threshold and 90% interval excludes zero)",
+        "met": true,
+        "evidence": "4 of 12"
+      },
+      {
+        "criterion": "At least one actionable segment is robust to every one-at-a-time sensitivity",
+        "met": true,
+        "evidence": "1 segment(s): SEG05"
+      },
+      {
+        "criterion": "Out-of-sample model A/E in the actionable segments is not materially below the portfolio level (S22 repeated splits)",
+        "met": true,
+        "evidence": "SEG05 0.96"
+      },
+      {
+        "criterion": "Model agrees with observed experience in the actionable segments",
+        "met": true,
+        "evidence": "observed/model interval contains 1"
+      },
+      {
+        "criterion": "Portfolio-level adequacy is shown with the break-even claims level",
+        "met": true,
+        "evidence": "break-even 1.07x model claims"
+      },
+      {
+        "criterion": "Every loading is labelled synthetic and sensitivity tested",
+        "met": true,
+        "evidence": "config/assumptions.yaml; s11_sensitivities_portfolio.csv"
+      },
+      {
+        "criterion": "Fairness cap applied to deliverable change",
+        "met": true,
+        "evidence": "15% per cycle; cycles to full shown"
+      }
+    ],
+    "actions": [
+      {
+        "rank": 1,
+        "segment": "SEG01",
+        "rule": "BMBand not in (50) & VehPowerGrp not in (P15+) & VehClassGrp not in (Cheaper, Cheapest)",
+        "policies": 5777,
+        "ind_blended": -0.1809,
+        "ci_low_90": -0.2703,
+        "ci_high_90": -0.0806,
+        "Z": 0.9196,
+        "priority_score": 0.7398,
+        "recommended_action": "Hold: no unconditional cut",
+        "shortfall_surplus": -483668.6856,
+        "fairness_cycles_to_full": 2
+      },
+      {
+        "rank": 2,
+        "segment": "SEG04",
+        "rule": "VehClassGrp=Cheaper & BMBand not in (60-69, 51-59, 50)",
+        "policies": 3131,
+        "ind_blended": -0.2169,
+        "ci_low_90": -0.3022,
+        "ci_high_90": -0.124,
+        "Z": 0.6527,
+        "priority_score": 0.5081,
+        "recommended_action": "Hold: no unconditional cut",
+        "shortfall_surplus": -311027.6629,
+        "fairness_cycles_to_full": 2
+      },
+      {
+        "rank": 3,
+        "segment": "SEG05",
+        "rule": "BMBand=50 & VehClassGrp=Cheaper",
+        "policies": 3072,
+        "ind_blended": 0.315,
+        "ci_low_90": 0.1963,
+        "ci_high_90": 0.4478,
+        "Z": 0.6126,
+        "priority_score": 0.48,
+        "recommended_action": "Priority candidate: validate, then pilot",
+        "shortfall_surplus": 213476.4069,
+        "fairness_cycles_to_full": 3
+      },
+      {
+        "rank": 4,
+        "segment": "SEG11",
+        "rule": "VehPowerGrp=P15+ & VehClassGrp not in (Cheaper, Cheapest)",
+        "policies": 1412,
+        "ind_blended": -0.399,
+        "ci_low_90": -0.4686,
+        "ci_high_90": -0.3156,
+        "Z": 0.4437,
+        "priority_score": 0.4692,
+        "recommended_action": "Monitor",
+        "shortfall_surplus": -341852.7391,
+        "fairness_cycles_to_full": 3
+      },
+      {
+        "rank": 5,
+        "segment": "SEG03",
+        "rule": "VehClassGrp=Cheapest & BMBand not in (60-69, 51-59, 50)",
+        "policies": 4098,
+        "ind_blended": -0.1194,
+        "ci_low_90": -0.1966,
+        "ci_high_90": -0.0331,
+        "Z": 0.6932,
+        "priority_score": 0.4649,
+        "recommended_action": "Hold: no unconditional cut",
+        "shortfall_surplus": -166332.973,
+        "fairness_cycles_to_full": 1
+      },
+      {
+        "rank": 6,
+        "segment": "SEG12",
+        "rule": "VehPowerGrp=P8 or less & BMBand=50 & VehClassGrp=Cheapest",
+        "policies": 1309,
+        "ind_blended": 1.0014,
+        "ci_low_90": 0.8803,
+        "ci_high_90": 1.1368,
+        "Z": 0.3217,
+        "priority_score": 0.4361,
+        "recommended_action": "Investigate before acting",
+        "shortfall_surplus": 150445.2842,
+        "fairness_cycles_to_full": 7
+      },
+      {
+        "rank": 7,
+        "segment": "SEG06",
+        "rule": "BMBand=50 & VehClassGrp=Cheapest & VehPowerGrp not in (P8 or less)",
+        "policies": 2320,
+        "ind_blended": 0.4827,
+        "ci_low_90": 0.3427,
+        "ci_high_90": 0.6437,
+        "Z": 0.4958,
+        "priority_score": 0.4258,
+        "recommended_action": "Phase: partial increase with monitoring",
+        "shortfall_surplus": 195859.8036,
+        "fairness_cycles_to_full": 4
+      },
+      {
+        "rank": 8,
+        "segment": "SEG07",
+        "rule": "BMBand=60-69 & VehClassGrp=Cheapest",
+        "policies": 1925,
+        "ind_blended": 0.3266,
+        "ci_low_90": 0.1804,
+        "ci_high_90": 0.4925,
+        "Z": 0.4758,
+        "priority_score": 0.375,
+        "recommended_action": "Phase: partial increase with monitoring",
+        "shortfall_surplus": 135483.8456,
+        "fairness_cycles_to_full": 3
+      },
+      {
+        "rank": 9,
+        "segment": "SEG02",
+        "rule": "BMBand=50 & VehPowerGrp not in (P15+) & VehClassGrp not in (Cheaper, Cheapest)",
+        "policies": 4464,
+        "ind_blended": -0.0668,
+        "ci_low_90": -0.1485,
+        "ci_high_90": 0.0222,
+        "Z": 0.7703,
+        "priority_score": 0.3655,
+        "recommended_action": "Monitor",
+        "shortfall_surplus": -98700.6561,
+        "fairness_cycles_to_full": 1
+      },
+      {
+        "rank": 10,
+        "segment": "SEG09",
+        "rule": "BMBand=51-59 & VehClassGrp=Cheapest",
+        "policies": 1468,
+        "ind_blended": 0.4718,
+        "ci_low_90": 0.3807,
+        "ci_high_90": 0.5656,
+        "Z": 0.3929,
+        "priority_score": 0.3536,
+        "recommended_action": "Investigate before acting",
+        "shortfall_surplus": 121006.2811,
+        "fairness_cycles_to_full": 4
+      },
+      {
+        "rank": 11,
+        "segment": "SEG10",
+        "rule": "BMBand=51-59 & VehClassGrp=Cheaper",
+        "policies": 1461,
+        "ind_blended": 0.1981,
+        "ci_low_90": 0.0913,
+        "ci_high_90": 0.3297,
+        "Z": 0.4212,
+        "priority_score": 0.3066,
+        "recommended_action": "Phase: partial increase with monitoring",
+        "shortfall_surplus": 73377.5487,
+        "fairness_cycles_to_full": 2
+      },
+      {
+        "rank": 12,
+        "segment": "SEG08",
+        "rule": "BMBand=60-69 & VehClassGrp=Cheaper",
+        "policies": 1674,
+        "ind_blended": 0.1072,
+        "ci_low_90": -0.0289,
+        "ci_high_90": 0.2533,
+        "Z": 0.457,
+        "priority_score": 0.2668,
+        "recommended_action": "Monitor",
+        "shortfall_surplus": 55705.2165,
+        "fairness_cycles_to_full": 1
+      }
+    ],
+    "n_act": 1,
+    "act_segments": [
+      "SEG05"
+    ],
+    "act_shortfall": 213476.4068654716,
+    "act_policies": 3072,
+    "channel_indication": [
+      {
+        "variable": "Channel",
+        "level": "A",
+        "policies": 18682,
+        "basis_premium": 6131754.8,
+        "required_blended": 5974421.4956,
+        "indication": -0.0257
+      },
+      {
+        "variable": "Channel",
+        "level": "B",
+        "policies": 3787,
+        "basis_premium": 1358301.7,
+        "required_blended": 1138003.3933,
+        "indication": -0.1622
+      },
+      {
+        "variable": "Channel",
+        "level": "L",
+        "policies": 9642,
+        "basis_premium": 3139195.2,
+        "required_blended": 3060598.4811,
+        "indication": -0.025
+      }
+    ],
+    "channel_spread_pp": 13.71493601956697,
+    "segment_spread_pp": 140.0367331257724,
+    "action_counts": {
+      "Hold: no unconditional cut": 3,
+      "Monitor": 3,
+      "Phase: partial increase with monitoring": 3,
+      "Investigate before acting": 2,
+      "Priority candidate: validate, then pilot": 1
+    }
+  },
+  "S13": {
+    "n_actions": 5,
+    "actions": [
+      "A. Targeted repricing",
+      "B. Rating structure refinement",
+      "C. Portfolio mix management",
+      "D. Distribution-channel intervention (HYPOTHETICAL terms)",
+      "E. Claims interventions"
+    ]
+  },
+  "S14": {
+    "summary": {
+      "1 No action": {
+        "policies_retained": 27294.35,
+        "retention": 0.85,
+        "premium": 9034863.944999998,
+        "claims": 4938236.661929857,
+        "commission": 1806972.7889999999,
+        "variable": 903486.3944999999,
+        "fixed": 742566.875,
+        "margin": 643601.2245701426,
+        "margin_pct": 0.07123529789580497,
+        "combined_ratio": 0.928764702104195,
+        "loss_ratio": 0.5465756531577585,
+        "residual_shortfall_gross": 847242.8594401472,
+        "residual_surplus_gross": 1142409.05531729,
+        "residual_net": -295166.19587714283
+      },
+      "2 Full technical repricing": {
+        "policies_retained": 25011.709952505273,
+        "retention": 0.778914077808392,
+        "premium": 8372108.6800925825,
+        "claims": 4769504.719412988,
+        "commission": 1674421.7360185166,
+        "variable": 837210.8680092583,
+        "fixed": 714033.874406316,
+        "margin": 376937.48224550375,
+        "margin_pct": 0.045023003958583996,
+        "combined_ratio": 0.954976996041416,
+        "loss_ratio": 0.5696897760959602,
+        "residual_shortfall_gross": 440577.383892093,
+        "residual_surplus_gross": 376472.8427242082,
+        "residual_net": 64104.541167884774
+      },
+      "3 Targeted repricing": {
+        "policies_retained": 26879.629999999997,
+        "retention": 0.8370847996013826,
+        "premium": 9008790.00693,
+        "claims": 4882530.099219099,
+        "commission": 1801758.0013859998,
+        "variable": 900879.0006929999,
+        "fixed": 737382.875,
+        "margin": 686240.0306319005,
+        "margin_pct": 0.0761744951435222,
+        "combined_ratio": 0.9238255048564777,
+        "loss_ratio": 0.5419740159847459,
+        "residual_shortfall_gross": 784679.6491633134,
+        "residual_surplus_gross": 1147449.6957562377,
+        "residual_net": -362770.0465929244
+      },
+      "4 Blended remediation": {
+        "policies_retained": 26176.309511236817,
+        "retention": 0.8151820096302457,
+        "premium": 8969324.640462525,
+        "claims": 4793102.020347754,
+        "commission": 1782413.373075102,
+        "variable": 896932.4640462525,
+        "fixed": 728591.3688904602,
+        "margin": 768285.414102957,
+        "margin_pct": 0.0856569970315333,
+        "combined_ratio": 0.9143430029684667,
+        "loss_ratio": 0.5343882859056137,
+        "residual_shortfall_gross": 669129.0997520711,
+        "residual_surplus_gross": 1157815.3519831917,
+        "residual_net": -488686.2522311206
+      }
+    },
+    "bridge": {
+      "1 No action": {
+        "volume": 6.439222488552332e-10,
+        "price": 0.0,
+        "adverse_selection": 0.0,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": 0.0,
+        "residual_check": -6.439222488552332e-10
+      },
+      "2 Full technical repricing": {
+        "volume": 302286.0299892989,
+        "price": -499960.6519466042,
+        "adverse_selection": -68989.12036733265,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": -266663.7423246387,
+        "residual_check": -7.566995918750763e-10
+      },
+      "3 Targeted repricing": {
+        "volume": 8974.17960244571,
+        "price": 45789.494751000006,
+        "adverse_selection": -12124.868291687064,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": 42638.80606175802,
+        "residual_check": -6.402842700481415e-10
+      },
+      "4 Blended remediation": {
+        "volume": 26320.67087344397,
+        "price": 118814.8688261703,
+        "adverse_selection": -31902.905184202456,
+        "commission": 11451.555017403287,
+        "claims_savings": 0.0,
+        "total": 124684.18953281449,
+        "residual_check": -6.257323548197746e-10
+      }
+    },
+    "fairness": [
+      {
+        "scenario": "1 No action",
+        "segments_changed": 0,
+        "segments_above_cap": 0,
+        "policies_changed": 0,
+        "max_increase": 0.0,
+        "max_decrease": 0.0
+      },
+      {
+        "scenario": "2 Full technical repricing",
+        "segments_changed": 12,
+        "segments_above_cap": 9,
+        "policies_changed": 32111,
+        "max_increase": 1.001387037680141,
+        "max_decrease": -0.3989802935775829
+      },
+      {
+        "scenario": "3 Targeted repricing",
+        "segments_changed": 1,
+        "segments_above_cap": 0,
+        "policies_changed": 3072,
+        "max_increase": 0.15,
+        "max_decrease": 0.15
+      },
+      {
+        "scenario": "4 Blended remediation",
+        "segments_changed": 4,
+        "segments_above_cap": 0,
+        "policies_changed": 8778,
+        "max_increase": 0.15,
+        "max_decrease": 0.09905353164741125
+      }
+    ],
+    "margin_vs_no_action": {
+      "1 No action": 0.0,
+      "2 Full technical repricing": -266663.7423246388,
+      "3 Targeted repricing": 42638.80606175796,
+      "4 Blended remediation": 124684.18953281443
+    },
+    "intended": {
+      "1 No action": {},
+      "2 Full technical repricing": {
+        "SEG01": -0.1808844636015312,
+        "SEG04": -0.2169408349657861,
+        "SEG05": 0.3150082174813198,
+        "SEG11": -0.3989802935775829,
+        "SEG03": -0.1193674541893526,
+        "SEG12": 1.001387037680141,
+        "SEG06": 0.4827379091030315,
+        "SEG07": 0.3266461629864297,
+        "SEG02": -0.066839488421724,
+        "SEG09": 0.4718005824852522,
+        "SEG10": 0.1981070632948225,
+        "SEG08": 0.1072491034020552
+      },
+      "3 Targeted repricing": {
+        "SEG05": 0.15
+      },
+      "4 Blended remediation": {
+        "SEG05": 0.15,
+        "SEG06": 0.15,
+        "SEG07": 0.15,
+        "SEG10": 0.09905353164741125
+      }
+    },
+    "commission_blended": {
+      "A": 0.2,
+      "B": 0.19,
+      "L": 0.2
+    },
+    "realisation": {
+      "1 No action": 1.0,
+      "2 Full technical repricing": 0.8,
+      "3 Targeted repricing": 0.9,
+      "4 Blended remediation": 0.9
+    },
+    "base_assumptions": {
+      "r0": 0.85,
+      "elasticity": 1.0,
+      "adverse_selection": 0.25,
+      "max_ret": 0.97,
+      "min_ret": 0.0,
+      "var": 0.1,
+      "margin": 0.05,
+      "fixed": 25.0,
+      "stranded": 0.5,
+      "realisation": 1.0,
+      "delay_months": 0.0,
+      "level": 1.0,
+      "savings_rate": 0.0
+    }
+  },
+  "S15": {
+    "base": {
+      "2 Full technical repricing": -266663.7423246388,
+      "3 Targeted repricing": 42638.80606175796,
+      "4 Blended remediation": 124684.18953281443
+    },
+    "no_action_margin": 643601.2245701426,
+    "no_action_margin_pct": 0.07123529789580497,
+    "no_action_premium": 9034863.944999998,
+    "named": {
+      "Base": {
+        "2 Full technical repricing": -266663.7423246388,
+        "3 Targeted repricing": 42638.80606175796,
+        "4 Blended remediation": 124684.18953281443
+      },
+      "Downside": {
+        "2 Full technical repricing": -122528.41235059593,
+        "3 Targeted repricing": 19579.73866414641,
+        "4 Blended remediation": 52912.674024314154
+      },
+      "Severe adverse": {
+        "2 Full technical repricing": -37275.129628879484,
+        "3 Targeted repricing": 14262.23267550068,
+        "4 Blended remediation": 38116.39628002653
+      }
+    },
+    "named_no_action_margin_pct": {
+      "Base": 0.07123529789580497,
+      "Downside": -0.016297886998545563,
+      "Severe adverse": -0.2361268907839016
+    },
+    "named_combined": {
+      "Base": {
+        "1 No action": 0.928764702104195,
+        "2 Full technical repricing": 0.954976996041416,
+        "3 Targeted repricing": 0.9238255048564777,
+        "4 Blended remediation": 0.9143430029684667
+      },
+      "Downside": {
+        "1 No action": 1.0162978869985455,
+        "2 Full technical repricing": 1.0309026458922927,
+        "3 Targeted repricing": 1.0141973031745206,
+        "4 Blended remediation": 1.0105678188228895
+      },
+      "Severe adverse": {
+        "1 No action": 1.2361268907839018,
+        "2 Full technical repricing": 1.2398760345640472,
+        "3 Targeted repricing": 1.2349650570407316,
+        "4 Blended remediation": 1.2329670285297807
+      }
+    },
+    "mc": [
+      {
+        "strategy": "2 Full technical repricing",
+        "mean": -112277.6583,
+        "p05": -275302.132,
+        "p10": -235196.6256,
+        "p50": -101856.4067,
+        "p90": -5600.6936,
+        "prob_positive": 0.09,
+        "worst": -450773.4592,
+        "prob_margin_negative": 0.3005
+      },
+      {
+        "strategy": "3 Targeted repricing",
+        "mean": 24390.8336,
+        "p05": 4885.8927,
+        "p10": 8592.0131,
+        "p50": 23620.1844,
+        "p90": 41965.084,
+        "prob_positive": 0.9805,
+        "worst": -11030.341,
+        "prob_margin_negative": 0.2305
+      },
+      {
+        "strategy": "4 Blended remediation",
+        "mean": 70627.3221,
+        "p05": 19207.718,
+        "p10": 28596.0009,
+        "p50": 67726.7426,
+        "p90": 116991.2771,
+        "prob_positive": 0.9905,
+        "worst": -20553.2726,
+        "prob_margin_negative": 0.214
+      }
+    ],
+    "mc_draws": 2000,
+    "break_evens": {
+      "Targeted repricing: elasticity at which gain over no action is zero": null,
+      "Targeted repricing: realisation (share of plan) at which gain is zero": null,
+      "Blended remediation: elasticity at which gain over no action is zero": null,
+      "Blended remediation: realisation (share of plan) at which gain is zero": null,
+      "Blended: adverse-selection uplift at which gain is zero": 1.227059838382328,
+      "Full technical: claims level above which it beats no action": null,
+      "No action: claims level at which underwriting margin is zero": 1.1303301701864212,
+      "Targeted: claims level at which underwriting margin is zero": 1.1405500870832637,
+      "Blended: claims level at which underwriting margin is zero": 1.1602898104070014
+    },
+    "gate_G4_table": [
+      {
+        "strategy": "2 Full technical repricing",
+        "base_delta": -266663.7423,
+        "mc_p10": -235196.6256,
+        "mc_prob_positive": 0.09,
+        "severe_delta": -37275.1296,
+        "severe_delta_pct_premium": -0.0041,
+        "cap_breaches": 9,
+        "segments_changed": 12,
+        "policies_changed": 32111,
+        "evidence_coverage": 0.091,
+        "pass_fairness": false,
+        "pass_probability": false,
+        "pass_severe": true,
+        "pass_evidence": false,
+        "eligible": false,
+        "largest_point_estimate": false
+      },
+      {
+        "strategy": "3 Targeted repricing",
+        "base_delta": 42638.8061,
+        "mc_p10": 8592.0131,
+        "mc_prob_positive": 0.9805,
+        "severe_delta": 14262.2327,
+        "severe_delta_pct_premium": 0.0016,
+        "cap_breaches": 0,
+        "segments_changed": 1,
+        "policies_changed": 3072,
+        "evidence_coverage": 1.0,
+        "pass_fairness": true,
+        "pass_probability": true,
+        "pass_severe": true,
+        "pass_evidence": true,
+        "eligible": true,
+        "largest_point_estimate": false
+      },
+      {
+        "strategy": "4 Blended remediation",
+        "base_delta": 124684.1895,
+        "mc_p10": 28596.0009,
+        "mc_prob_positive": 0.9905,
+        "severe_delta": 38116.3963,
+        "severe_delta_pct_premium": 0.0042,
+        "cap_breaches": 0,
+        "segments_changed": 4,
+        "policies_changed": 8778,
+        "evidence_coverage": 0.3889,
+        "pass_fairness": true,
+        "pass_probability": true,
+        "pass_severe": true,
+        "pass_evidence": false,
+        "eligible": false,
+        "largest_point_estimate": true
+      }
+    ],
+    "selected_strategy": "3 Targeted repricing",
+    "largest_point_estimate_strategy": "4 Blended remediation",
+    "selection_differs_from_max_point_estimate": true,
+    "gate_G4": "Recommend Targeted repricing: highest 10th-percentile outcome among strategies that meet the fairness, probability, severe-loss and evidence tests."
+  },
+  "S23": {
+    "segment": "SEG05",
+    "ladder": [
+      {
+        "rate_action": "No change",
+        "intended_change": 0.0,
+        "effective_change": 0.0,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.85,
+        "policies_retained": 2611.2,
+        "premium": 576032.42,
+        "claims": 427086.7878,
+        "margin": -94904.0938,
+        "margin_pct": -0.1648,
+        "incremental_margin": 0.0,
+        "required_premium": 766348.9043,
+        "residual_deficiency": 190316.4843,
+        "residual_deficiency_pct_of_premium": 0.3304,
+        "avg_increase_per_policy": 0.0,
+        "incremental_margin__Retention 10 points worse": 0.0,
+        "incremental_margin__High elasticity (1.5)": 0.0,
+        "incremental_margin__Downside": 0.0,
+        "incremental_margin__Severe adverse": 0.0,
+        "marginal_vs_previous": NaN
+      },
+      {
+        "rate_action": "+5%",
+        "intended_change": 0.05,
+        "effective_change": 0.045,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.805,
+        "policies_retained": 2472.96,
+        "premium": 570085.7324,
+        "claims": 409026.6693,
+        "margin": -79278.6566,
+        "margin_pct": -0.1391,
+        "incremental_margin": 15625.4372,
+        "required_premium": 735905.6451,
+        "residual_deficiency": 165819.9127,
+        "residual_deficiency_pct_of_premium": 0.2909,
+        "avg_increase_per_policy": 9.927,
+        "incremental_margin__Retention 10 points worse": 14055.9907,
+        "incremental_margin__High elasticity (1.5)": 14556.421,
+        "incremental_margin__Downside": 6657.4808,
+        "incremental_margin__Severe adverse": 4720.9497,
+        "marginal_vs_previous": 15625.4372
+      },
+      {
+        "rate_action": "+10%",
+        "intended_change": 0.1,
+        "effective_change": 0.09,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.76,
+        "policies_retained": 2334.72,
+        "premium": 561394.4197,
+        "claims": 390457.8151,
+        "margin": -65065.7213,
+        "margin_pct": -0.1159,
+        "incremental_margin": 29838.3725,
+        "required_premium": 704679.7155,
+        "residual_deficiency": 143285.2958,
+        "residual_deficiency_pct_of_premium": 0.2552,
+        "avg_increase_per_policy": 19.8541,
+        "incremental_margin__Retention 10 points worse": 26699.4796,
+        "incremental_margin__High elasticity (1.5)": 27375.6411,
+        "incremental_margin__Downside": 13184.0603,
+        "incremental_margin__Severe adverse": 9475.0273,
+        "marginal_vs_previous": 14212.9354
+      },
+      {
+        "rate_action": "+15% (proposed guardrail)",
+        "intended_change": 0.15,
+        "effective_change": 0.135,
+        "above_guardrail": false,
+        "policies": 3072,
+        "retention": 0.715,
+        "policies_retained": 2196.48,
+        "premium": 549958.4819,
+        "claims": 371380.2251,
+        "margin": -52265.2877,
+        "margin_pct": -0.095,
+        "incremental_margin": 42638.8061,
+        "required_premium": 672671.1155,
+        "residual_deficiency": 122712.6336,
+        "residual_deficiency_pct_of_premium": 0.2231,
+        "avg_increase_per_policy": 29.7811,
+        "incremental_margin__Retention 10 points worse": 37930.4667,
+        "incremental_margin__High elasticity (1.5)": 38457.6603,
+        "incremental_margin__Downside": 19579.7387,
+        "incremental_margin__Severe adverse": 14262.2327,
+        "marginal_vs_previous": 12800.4335
+      },
+      {
+        "rate_action": "+20%",
+        "intended_change": 0.2,
+        "effective_change": 0.18,
+        "above_guardrail": true,
+        "policies": 3072,
+        "retention": 0.67,
+        "policies_retained": 2058.24,
+        "premium": 535777.9191,
+        "claims": 351793.8994,
+        "margin": -40877.356,
+        "margin_pct": -0.0763,
+        "incremental_margin": 54026.7378,
+        "required_premium": 639879.8452,
+        "residual_deficiency": 104101.9261,
+        "residual_deficiency_pct_of_premium": 0.1943,
+        "avg_increase_per_policy": 39.7081,
+        "incremental_margin__Retention 10 points worse": 47748.952,
+        "incremental_margin__High elasticity (1.5)": 47802.4786,
+        "incremental_margin__Downside": 25844.5158,
+        "incremental_margin__Severe adverse": 19082.5659,
+        "marginal_vs_previous": 11387.9317
+      },
+      {
+        "rate_action": "Full indicated correction (+32%)",
+        "intended_change": 0.315,
+        "effective_change": 0.2835,
+        "above_guardrail": true,
+        "policies": 3072,
+        "retention": 0.5665,
+        "policies_retained": 1740.2653,
+        "premium": 492743.1789,
+        "claims": 304811.245,
+        "margin": -20044.3358,
+        "margin_pct": -0.0407,
+        "incremental_margin": 74859.758,
+        "required_premium": 561483.9401,
+        "residual_deficiency": 68740.7611,
+        "residual_deficiency_pct_of_premium": 0.1395,
+        "avg_increase_per_policy": 62.5419,
+        "incremental_margin__Retention 10 points worse": 64971.9874,
+        "incremental_margin__High elasticity (1.5)": 62703.6196,
+        "incremental_margin__Downside": 39757.7026,
+        "incremental_margin__Severe adverse": 30295.8599,
+        "marginal_vs_previous": 20833.0202
+      }
+    ],
+    "best_step_base": "Full indicated correction (+32%)",
+    "best_step_severe": "Full indicated correction (+32%)",
+    "full_decomposition": {
+      "Increases only": {
+        "segments": 7.0,
+        "margin_vs_no_action": 322567.09,
+        "premium_vs_no_action": -391398.87,
+        "policies_retained_vs_no_action": -4151.07
+      },
+      "Decreases only": {
+        "segments": 5.0,
+        "margin_vs_no_action": -589230.83,
+        "premium_vs_no_action": -271356.39,
+        "policies_retained_vs_no_action": 1868.43
+      },
+      "Both (Full technical repricing)": {
+        "segments": 12.0,
+        "margin_vs_no_action": -266663.74,
+        "premium_vs_no_action": -662755.26,
+        "policies_retained_vs_no_action": -2282.64
+      }
+    },
+    "blended_gain_from_reliable_segments_share": 0.38780741857918016,
+    "blended_commission_component": 11451.555017403289,
+    "ranking_grid": {
+      "cells": 12,
+      "targeted_positive": 12,
+      "blended_positive": 12,
+      "full_positive": 0,
+      "blended_best": 12,
+      "targeted_best": 0,
+      "full_best": 0
+    },
+    "threshold_selection_counts": {
+      "Targeted repricing": 80,
+      "Blended remediation": 32,
+      "No action": 28
+    },
+    "threshold_cells": 140,
+    "blended_evidence_share": 0.3888537564479814,
+    "selection_by_evidence_threshold": {
+      "0.25": "Blended remediation",
+      "0.35": "Blended remediation",
+      "0.4": "Targeted repricing",
+      "0.5": "Targeted repricing",
+      "0.7": "Targeted repricing",
+      "0.9": "Targeted repricing",
+      "1.0": "Targeted repricing"
+    },
+    "surplus_segments": [
+      {
+        "segment": "SEG01",
+        "policies": 5777,
+        "ind_blended": -0.1809,
+        "Z": 0.9196,
+        "status": "Credible surplus under every S22 scenario; flips only at +35% claims",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG04",
+        "policies": 3131,
+        "ind_blended": -0.2169,
+        "Z": 0.6527,
+        "status": "Credible surplus under every S22 scenario; flips only at +35% claims",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG11",
+        "policies": 1412,
+        "ind_blended": -0.399,
+        "Z": 0.4437,
+        "status": "Not credible enough for a decision",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG03",
+        "policies": 4098,
+        "ind_blended": -0.1194,
+        "Z": 0.6932,
+        "status": "Credible surplus under every S22 scenario; flips only at +35% claims",
+        "share_scenarios_negative": 1.0
+      },
+      {
+        "segment": "SEG02",
+        "policies": 4464,
+        "ind_blended": -0.0668,
+        "Z": 0.7703,
+        "status": "Not credible enough for a decision",
+        "share_scenarios_negative": 0.8095
+      }
+    ],
+    "surplus_credible_policies": 13006
+  },
+  "S24": {
+    "rules": {
+      "p1_adopt_share": 0.875,
+      "p1_improve_share_all": 0.6875,
+      "p1_improve_share_adopting": 0.7857142857142857,
+      "p1_improve_share_always": 0.8125,
+      "p1_pass": false,
+      "p2a_recovered_A": 1.0,
+      "p2a_exact_A": 1.0,
+      "p2b_pos_A": 1.0,
+      "p2b_ge10_A": 0.875,
+      "p2b_median_A": 0.34543840496836,
+      "p2b_mean_A": 0.33790408215030476,
+      "p2b_min_A": 0.023044897119921304,
+      "p2b_p10_A": 0.10103728607087126,
+      "p2b_sd_A": 0.1753605770079332,
+      "p2c_any_pass_A": 0.9375,
+      "p2c_top_is_seg05_A": 1.0,
+      "best_passes_D_A": 0.9375,
+      "best_ind_D_mean_A": 0.3182357927116,
+      "best_Z_D_mean_A": 0.5128140180739804,
+      "best_ind_V_model_A": NaN,
+      "p2a_recovered_B": 1.0,
+      "p2a_exact_B": 1.0,
+      "p2b_pos_B": 1.0,
+      "p2b_ge10_B": 0.875,
+      "p2b_median_B": 0.34543840496836,
+      "p2b_mean_B": 0.33790408215030476,
+      "p2b_min_B": 0.023044897119921304,
+      "p2b_p10_B": 0.10103728607087126,
+      "p2b_sd_B": 0.1753605770079332,
+      "p2c_any_pass_B": 0.9375,
+      "p2c_top_is_seg05_B": 1.0,
+      "best_passes_D_B": 0.9375,
+      "best_ind_D_mean_B": 0.3182357927116,
+      "best_Z_D_mean_B": 0.5128140180739804,
+      "best_ind_V_model_B": NaN,
+      "p2_pass": true,
+      "shrink_pooled": {
+        "n": 192,
+        "intercept": 0.03430026476324219,
+        "slope": 0.5469571811198448,
+        "mean_D_obs": 0.09096065876948896,
+        "mean_V_obs": 0.08405185027660593
+      },
+      "top_quartile_leaves": {
+        "n": 48,
+        "D_blend": 0.7039427950940075,
+        "V_obs": 0.26696892755211477,
+        "V_model": 0.8384489346263074
+      }
+    },
+    "repeats": {
+      "n": 16,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "ae_V_mean": 1.0026354167240044,
+      "ae_V_sd": 0.06171736461039335,
+      "slope_V_mean": 1.4919960465715323,
+      "slope_V_sd": 0.24634724290841717,
+      "slope_V_min": 1.0734166162939345,
+      "slope_V_max": 1.9476278842044068,
+      "slope_V_above1": 1.0,
+      "gamma_D_mean": 1.4627567675331605,
+      "gamma_D_se_mean": 0.1742321441681293,
+      "slope_V_rule_mean": 1.0916840013034053,
+      "slope_V_rule_sd": 0.3550718679200709,
+      "slope_V_always_mean": 1.030753024335866,
+      "dev_gain_rule": 1.3634609849512103,
+      "dev_gain_always": 1.881018220137932,
+      "dev_level": 827.9183356207627,
+      "ae_bottom3": 0.8260206634831211,
+      "ae_top3": 1.1451068710568426,
+      "corr_gamma_D_slope_V": -0.7111147549970074,
+      "by_guarantee": {
+        "TPL": 1.4497676615880084,
+        "Windscreen": 1.0924465409850412,
+        "Damage": 0.9881924910934711,
+        "Theft": 0.9676148753439117
+      }
+    },
+    "crossfit": {
+      "gamma_mean": 1.4403081854008832,
+      "se_mean": 0.1453074453053755,
+      "ae_mean": 0.9998672174369779,
+      "by_guarantee": {
+        "TPL": {
+          "gamma": 1.3278403626472999,
+          "se": 0.21494024087931582,
+          "freq_slope": 0.9322312821557232
+        },
+        "Windscreen": {
+          "gamma": 1.0377297032222146,
+          "se": 0.11210783802501635,
+          "freq_slope": 0.9638477765915141
+        },
+        "Damage": {
+          "gamma": 0.8005431331226104,
+          "se": 0.11231913425012861,
+          "freq_slope": 0.9821803138265324
+        },
+        "Theft": {
+          "gamma": 0.7210503594703788,
+          "se": 0.18690361936543542,
+          "freq_slope": 0.9999632102358712
+        }
+      }
+    },
+    "slope_adjust": {
+      "seg05": {
+        "1.00": 0.3150082174813198,
+        "1.25": 0.3090284295028629,
+        "1.44": 0.30432354577125875,
+        "1.56": 0.3012993871848857
+      },
+      "rank_change_max": 0.0,
+      "top_ranks_unchanged": true,
+      "extreme": {
+        "SEG06": {
+          "base": 0.4827379091030315,
+          "adj": 0.4508510612690628
+        },
+        "SEG09": {
+          "base": 0.47180058248525225,
+          "adj": 0.431124386920535
+        },
+        "SEG12": {
+          "base": 1.001387037680141,
+          "adj": 0.8493012801840893
+        }
+      }
+    },
+    "bundles": {
+      "Base (as published)": 0.3150082174813198,
+      "Level: model costs x 0.88 (held-out A/E)": 0.26013694283073496,
+      "Level: all claims x 0.88": 0.17812913072334546,
+      "Reserving: no development and no large-loss load": 0.11081718996265666,
+      "Expense: commission 15%, fixed 15, margin 3%": 0.12420077702776644,
+      "Level (model x 0.88) + Reserving": 0.06594565750391079,
+      "Level (model x 0.88) + Expense": 0.0746642096348773,
+      "Reserving + Expense": -0.06013834503769322,
+      "All three bundles": -0.100647367396283
+    },
+    "bundles_p5": {
+      "Base (as published)": 0.2042546572643635,
+      "Level: model costs x 0.88 (held-out A/E)": 0.1492533845353267,
+      "Level: all claims x 0.88": 0.08068115160937127,
+      "Reserving: no development and no large-loss load": 0.019058862093310848,
+      "Expense: commission 15%, fixed 15, margin 3%": 0.024274883622594414,
+      "Level (model x 0.88) + Reserving": -0.025923711440272983,
+      "Level (model x 0.88) + Expense": -0.025456069189021383,
+      "Reserving + Expense": -0.14266245115907866,
+      "All three bundles": -0.183405354064795
+    },
+    "breakeven_claims_level": 0.7238366576439602,
+    "decomposition": {
+      "policies": 3072.0,
+      "retention_before": 0.85,
+      "retention_after": 0.715,
+      "retained_before": 2611.2,
+      "retained_after": 2196.48,
+      "policies_lost": 414.7199999999998,
+      "premium_before": 576032.42,
+      "premium_after": 549958.48193,
+      "claims_before": 427086.7877931729,
+      "claims_after": 371380.2250824148,
+      "margin_before": -94904.09379317291,
+      "margin_after": -52265.28773141488,
+      "delta_margin": 42638.806061758034,
+      "effective_price_change": 0.135,
+      "intended": 0.15,
+      "avg_premium_before": 220.60065104166668,
+      "avg_cost_before": 163.5595847859884,
+      "bridge": {
+        "volume": 8974.179602445127,
+        "price": 45789.494751000006,
+        "adverse_selection": -12124.868291687064,
+        "commission": 0.0,
+        "claims_savings": 0.0,
+        "total": 42638.80606175802,
+        "residual_check": -4.3655745685100555e-11
+      },
+      "vol_net_premium_forgone": -64041.25140000001,
+      "vol_claims_avoided": 67831.43100244511,
+      "vol_fixed_avoided": 5184.0,
+      "margin_per_retained_policy_before": -36.34501140976291,
+      "margin_per_retained_policy_after": -23.795021002428832,
+      "loss_per_lapsed_policy_at_old_price": 21.63912905682173,
+      "share_price": 1.0738925167059912,
+      "share_volume": 0.21046976759731328,
+      "share_adverse": -0.2843622843033036
+    },
+    "nested": {
+      "n": 4,
+      "rules": {
+        "p1_adopt_share": 0.5,
+        "p1_improve_share_all": 0.5,
+        "p1_improve_share_adopting": 1.0,
+        "p1_improve_share_always": 0.75,
+        "p1_pass": false,
+        "p2a_recovered_A": 1.0,
+        "p2a_exact_A": 1.0,
+        "p2b_pos_A": 1.0,
+        "p2b_ge10_A": 1.0,
+        "p2b_median_A": 0.30728968706143467,
+        "p2b_mean_A": 0.31101063373400467,
+        "p2b_min_A": 0.2552846801289532,
+        "p2b_p10_A": 0.26357187580195607,
+        "p2b_sd_A": 0.05263749641494435,
+        "p2c_any_pass_A": 1.0,
+        "p2c_top_is_seg05_A": 1.0,
+        "best_passes_D_A": 1.0,
+        "best_ind_D_mean_A": 0.30917830654720074,
+        "best_Z_D_mean_A": 0.5100252327126928,
+        "best_ind_V_model_A": NaN,
+        "p2a_recovered_B": 1.0,
+        "p2a_exact_B": 1.0,
+        "p2b_pos_B": 1.0,
+        "p2b_ge10_B": 1.0,
+        "p2b_median_B": 0.30728968706143467,
+        "p2b_mean_B": 0.31101063373400467,
+        "p2b_min_B": 0.2552846801289532,
+        "p2b_p10_B": 0.26357187580195607,
+        "p2b_sd_B": 0.05263749641494435,
+        "p2c_any_pass_B": 1.0,
+        "p2c_top_is_seg05_B": 1.0,
+        "best_passes_D_B": 1.0,
+        "best_ind_D_mean_B": 0.30917830654720074,
+        "best_Z_D_mean_B": 0.5100252327126928,
+        "best_ind_V_model_B": NaN,
+        "p2_pass": true,
+        "shrink_pooled": {
+          "n": 48,
+          "intercept": 0.0577296701988289,
+          "slope": 0.5520854649732292,
+          "mean_D_obs": 0.06958083735689373,
+          "mean_V_obs": 0.0961442391442362
+        },
+        "top_quartile_leaves": {
+          "n": 12,
+          "D_blend": 0.573347388999622,
+          "V_obs": 0.2889807900992866,
+          "V_model": 0.6742795625886965
+        }
+      },
+      "slope_V_mean": 1.305357011347804
+    },
+    "verdict": {
+      "P1_slope_adjustment_adopted_in_base": false,
+      "P2_seg05_supported": true
+    }
+  },
+  "S16": {
+    "n_risks": 14,
+    "high_risks": 2,
+    "n_decisions": 13,
+    "top_risks": [
+      {
+        "id": "R04",
+        "risk": "Commission, expense, margin, development, retention and adverse-selection values are synthetic",
+        "score": 20
+      },
+      {
+        "id": "R14",
+        "risk": "Paid-basis data, no exposure, no reserves: paid to date is not ultimate",
+        "score": 20
+      },
+      {
+        "id": "R02",
+        "risk": "Cost model separates risk weakly; indications rest on thin signal",
+        "score": 12
+      },
+      {
+        "id": "R03",
+        "risk": "Large losses dominate TPL cost; load is estimated from eight claims",
+        "score": 12
+      },
+      {
+        "id": "R01",
+        "risk": "2004 own-damage claims inconsistent with cover; 2004 premium selective",
+        "score": 12
+      }
+    ]
+  },
+  "S17": {
+    "file": "dashboard/portfolio_monitor.html",
+    "size_mb": 5.03,
+    "views": [
+      "Executive",
+      "Technical",
+      "Commercial",
+      "Remediation"
+    ],
+    "kpis": 8
+  },
+  "S18": {
+    "mapping_rows": 6,
+    "data_items": 12,
+    "regulatory_rows": 6,
+    "sources": {
+      "PRIN 2A": "https://handbook.fca.org.uk/handbook/prin2a",
+      "ICOBS 6B.2": "https://handbook.fca.org.uk/handbook/icobs6b/icobs6bs2",
+      "PS21/5": "https://www.fca.org.uk/publication/policy/ps21-5.pdf",
+      "PS25/21": "https://www.fca.org.uk/publication/policy/ps25-21.pdf",
+      "ICOBS 6A.4": "https://handbook.fca.org.uk/handbook/icobs6a/icobs6as4",
+      "SI 2012/2992": "https://www.legislation.gov.uk/uksi/2012/2992/contents/made"
+    }
+  },
+  "S19": {
+    "demo_retention_minus10": {
+      "retention": 0.615,
+      "retained": 1889.28,
+      "fewer": 414.72,
+      "uplift": 0.03375,
+      "premium": 473041.21173,
+      "claims": 319438.934861098,
+      "expense": 203928.363519,
+      "margin": -50326.0866500982,
+      "incremental": 37930.4666968192,
+      "price": 39385.369611,
+      "volume": 8974.17960244515,
+      "adverse": -10429.0825166259,
+      "portfolio": 37930.4666968195
+    },
+    "demo_elasticity_1_5": {
+      "retention": 0.6475,
+      "retained": 1989.12,
+      "fewer": 622.08,
+      "uplift": 0.050625,
+      "premium": 498039.324545,
+      "claims": 341809.960629787,
+      "expense": 212675.7973635,
+      "margin": -56446.4334482866,
+      "incremental": 38457.6603448865,
+      "price": 41466.7102815,
+      "volume": 13461.2694036677,
+      "adverse": -16470.3193402812,
+      "portfolio": 38457.6603448852
+    },
+    "demo_combined": {
+      "incremental": 21987.3410046052,
+      "retention": 0.6475,
+      "best": "4 Blended remediation"
+    },
+    "file": "excel/portfolio_remediation_model.xlsx",
+    "formulas": 2780,
+    "max_diff": 5.587935447692871e-09,
+    "ladder_max_diff": 6.002665031701326e-11,
+    "whatif_max_diff": 4.94765117764473e-10
+  },
+  "S20": {
+    "file": "presentation/portfolio_remediation_deck.pptx",
+    "slides": 7,
+    "main_slides": 7
+  },
+  "S21": {
+    "docs": 21
+  }
+}

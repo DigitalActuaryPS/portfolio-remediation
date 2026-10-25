@@ -1,0 +1,13 @@
+scenario,portfolio_indication,segments_needing_increase,segments_needing_decrease
+Base,-0.04292196128831971,7,5
+Development: none,-0.12287035769641486,7,5
+Development: 2x tail,0.03702643511977488,8,4
+Claims level -10%,-0.12701052331259055,7,5
+Claims level +10%,0.041166600735950576,8,4
+Claims level +35% (2004 matched A/E stress),0.2513880057966271,11,1
+Fixed expense 15,-0.0893989286759097,7,5
+Fixed expense 35,0.0035550060992697308,7,5
+Target margin 0%,-0.11128467833915423,7,5
+Target margin 10%,0.03683454193765345,8,4
+Commission 15%,-0.11128467833915423,7,5
+Commission 25%,0.03683454193765345,8,4

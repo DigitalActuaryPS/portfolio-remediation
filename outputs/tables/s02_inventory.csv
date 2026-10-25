@@ -1,0 +1,4 @@
+dataset,records,columns,unique_IDpol,unique_stems,total_premium,total_claims,total_payment
+prem,51949,30,32117,17155,22269898.0,,
+freq,64234,8,32117,17155,,9246.0,
+sev,9246,5,6810,5701,,9246.0,11102932.0

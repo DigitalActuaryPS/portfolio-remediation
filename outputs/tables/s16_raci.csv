@@ -1,0 +1,14 @@
+activity,Head of Underwriting,Portfolio Remediation Specialist,Pricing,Actuarial / Portfolio Monitoring,Claims,Reserving,Finance,Distribution,Product,Compliance,BI/Data
+"Data validation, lineage and metric definitions",I,A,C,R,I,C,I,I,I,I,R
+Technical model build and independent validation,I,A,R,R,C,C,I,I,I,I,C
+"Rate adequacy and segment indications (S11, S12)",I,A,R,R,C,C,C,I,I,I,C
+Strategy selection and Gate G4 recommendation,A,R,C,C,C,C,C,C,C,C,I
+"Tariff change build, test and release",I,C,A,C,I,I,I,I,C,C,R
+Fair value and Consumer Duty assessment,C,R,C,C,C,I,C,C,R,A,I
+"Claims-cost investigation (large loss, TPL, own damage)",I,C,I,C,A,C,I,I,C,I,R
+Ultimate claims and development view,I,C,C,R,C,A,C,I,I,I,I
+"Financial plan, scenario sign-off and commercial planning",C,R,C,C,I,C,A,C,I,I,I
+Channel economics and commission discussions (hypothetical),C,C,C,C,I,I,R,A,I,C,I
+"Product, cover and underwriting-rule review",C,C,R,I,C,I,I,C,A,C,I
+Monitoring pack and KPI reporting,I,A,C,R,C,C,C,C,I,I,R
+Escalation and contingency decisions,A,R,C,C,C,C,C,C,C,C,I

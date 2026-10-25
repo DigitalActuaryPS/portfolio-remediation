@@ -1,0 +1,50 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: System packages (LibreOffice for workbook recalculation)
+        timeout-minutes: 25
+        run: |
+          for i in 1 2; do timeout 240 sudo apt-get -o Acquire::Retries=3 update && timeout 660 sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libreoffice-calc && break; sleep 15; done
+      - name: Python and Node dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          npm install --no-save pptxgenjs
+      - name: Run pipeline (phases A to F)
+        run: set -o pipefail; make all 2>&1 | tee build.log
+      - name: Tests
+        run: make test
+      - name: Surface failure tail
+        if: failure()
+        run: |
+          tail -n 25 build.log | tr '\n' '|' | sed 's/%/%25/g' | cut -c1-3500 | while read -r l; do echo "::error title=build tail::$l"; done
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+      - name: Upload deliverables
+        uses: actions/upload-artifact@v4
+        with:
+          name: deliverables
+          path: |
+            excel/*.xlsx
+            presentation/*.pptx
+            dashboard/*.html
+            docs/*.md

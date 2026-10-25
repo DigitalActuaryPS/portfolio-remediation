@@ -1,0 +1,251 @@
+step,check,passed,detail
+S02,"prem row count 51,949 reproduced",True,51949.0
+S02,"freq row count 64,234 reproduced",True,64234.0
+S02,"sev row count 9,246 reproduced",True,9246.0
+S02,IDpol read as string in all tables,True,
+S02,"PremTot 2003 total equals official page example (13,546,766)",True,13546766.4
+S02,"PremTot 2004 total equals official page example (8,723,132)",True,8723131.6
+S02,freq and sev claim totals equal,True,
+S02,"no negative premium, claim count or payment",True,
+S03,no driver younger than 18,True,
+S03,bonus-malus inside documented 50-350 range,True,
+S03,licence count at least 1,True,
+S03,premium strictly positive,True,
+S03,no category label has stray whitespace,True,
+S03,"duplicate premium keys located (6 policy-year keys, 12 rows)",True,6 keys
+S03,no fully duplicated claim rows,True,
+S03,no negative payments,True,
+S03,all claim dates parse,True,
+S03,claim dates fall in 2003-2004,True,
+S03,premium components sum to PremTot on every row,True,max abs diff 0.0000
+S03,Marketing code maps one-to-one to Garage,True,
+S03,MaritalStatus and JobCode are missing on exactly the same records,True,
+S04,claim counts equal by guarantee,True,
+S04,claim counts equal by year,True,
+S04,claim counts equal on every IDpol+Year+Guarantee cell,True,8959 cells
+S04,every claim cell sits on a policy-year present in freq,True,
+S04,grid rows equal freq rows (no multiplication),True,64234
+S04,claims in grid equal source claims,True,
+S04,payments in grid equal source payments,True,"11,102,932"
+S04,premium in grid plus duplicate-key premium equals source premium,True,"22,269,898.0 vs 22,269,898.0"
+S04,premium rows with no freq record,True,
+S04,cohorts partition the freq grid exactly,True,
+S04,cohort claims add to source claims,True,
+S04,cohort premium adds to source premium,True,
+S04,validated 2003 cohort covers at least 99.9% of 2003 premium,True,99.981
+S05,analysis_2003: paying-claim counts never exceed claim counts,True,
+S05,analysis_2003: capped payments never exceed uncapped,True,
+S05,analysis_2003: rows preserved through feature build,True,
+S05,analysis_2003: no missing banded factor,True,
+S05,analysis_2004_matched: paying-claim counts never exceed claim counts,True,
+S05,analysis_2004_matched: capped payments never exceed uncapped,True,
+S05,analysis_2004_matched: rows preserved through feature build,True,
+S05,analysis_2004_matched: no missing banded factor,True,
+S05,analysis_2003 premium equals cohort premium,True,
+S05,analysis_2003 claims equal cohort claims,True,
+S05,no non-positive premium denominator,True,
+S05,Damage frequency is at least 5x higher for PremDamAll holders,True,lift 16.2
+S05,Theft frequency is at least 5x higher for PremTheft holders,True,lift 13.6
+S05,Windscreen frequency is at least 5x higher for PremWindscreen holders,True,lift 28.1
+S05,Damage claims concentrate on PremDamAll holders (>=90%),True,94.1
+S05,PremAcc1/PremAcc2 do not behave as damage cover (lift below DamAll),True,
+S05,PremAcc1/PremAcc2 show no strong claim linkage to any guarantee (max lift below 2),True,max lift 1.40
+S06,"one-way AgeBand: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way BMBand: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way VehAgeBand: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way VehClassGrp: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way VehPowerGrp: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way LicenceGrp: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way PayFreq: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way Garage: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way AreaGrp: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way Region: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way Channel: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way UsageGrp: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way VehGas: policies, premium, claims and payments reconcile to cohort",True,
+S06,"one-way DrivGender: policies, premium, claims and payments reconcile to cohort",True,
+S06,claim-count distribution sums to cohort,True,
+S06,2003 claim rows in cohort equal cohort claims,True,
+S06,guarantee table reconciles to cohort payments,True,
+S06,like-for-like panel has identical policy sets,True,
+S06,2004 matched cohort totals equal S04 partition,True,
+S07,guarantee profile (cohort) reconciles to cohort paid,True,
+S07,guarantee profile (all) reconciles to source payments,True,
+S07,"only TPL claims exceed the 30,000 cap (load applies to TPL only)",True,0 non-TPL claims above cap
+S07,decomposition shares add to 100,True,
+S07,like-for-like capped payment change matches direct calculation,True,17.002
+S08,channel profile reconciles to cohort,True,
+S08,severity rows equal paying claims,True,
+S08,frequency model reproduces total paying claims,True,
+S08,severity calibration reproduces total capped payments on claims,True,
+S08,two-way Age x BonusMalus policies reconcile,True,
+S08,two-way VehClass x Garage policies reconcile,True,
+S08,two-way Channel x Region policies reconcile,True,
+S09,paying-claim table equals analytical paying claims,True,
+S09,no policyholder stem appears in both train and test,True,
+S09,train and test partition the cohort,True,
+S09,claim-level split follows policy split,True,
+S09,overdispersion mild (Pearson/df below 1.2 on test),True,1.006
+S09,no material zero inflation (|z| below 3),True,z 1.83
+S09,scored 2003 capped cost equals actual capped cost (in-sample balance),True,1.00000
+S09,scored 2003 expected claims by guarantee equal actual paying claims,True,
+S09,no negative or zero expected cost,True,
+S10,components sum to PremTot,True,
+S10,headline basis equals total less excluded components,True,
+S10,mapped components are exactly the non-excluded components,True,
+S10,guarantee premiums sum to headline basis,True,
+S10,guarantee capped payments sum to total capped payments,True,
+S10,decile policies reconcile,True,
+S10,decile premium reconciles to headline basis,True,
+S11,model capped cost reconciles to S09 scoring,True,
+S11,observed capped cost reconciles to cohort capped payments,True,
+S11,loadings leave a positive denominator,True,
+S11,portfolio combined ratio identity,True,
+S11,every policy is in exactly one segment,True,
+S11,segment policies sum to cohort,True,
+S11,segment basis premium sums to cohort,True,
+S11,segment model required premium sums to portfolio,True,
+S11,min leaf size respected,True,
+S11,"credibility in [0,1]",True,
+S11,CI brackets the blended point estimate (most segments),True,
+S11,"blended claims plus fixed expense, grossed up, equals blended required premium",True,
+S11,policy-level blended required sums to segment table,True,
+S11,break-even claims multiplier reproduces portfolio adequacy,True,
+S11,base scenario in sensitivity table equals base indication,True,
+S22,test actual cost recomputed from raw policy table equals the S09 figure,True,"1,260,059"
+S22,test expected cost rebuilt from components equals the S09 figure,True,"1,426,704"
+S22,actual rebuilt from guarantees equals total capped payments,True,
+S22,"A/E numerator and denominator are on the same basis (capped at 30,000, no large-loss load, same policies)",True,both sides capped; load excluded from both
+S22,train and test share no policyholder stem,True,
+S22,A/E reproduces,True,0.8832
+S22,component expected sums to total expected,True,
+S22,component actual sums to total actual,True,
+S22,two-half level comparison computed,True,
+S22,calibration factor estimated without the test partition (train-only folds),True,1.000
+S22,2004 matched cohort fully mapped to 2003 segments,True,
+S22,SEG05 identified by its rule,True,SEG05
+S22,base scenario reproduces S11 blended indication for every segment,True,
+S22,scenario table has every segment and at least 20 scenarios,True,"(21, 12)"
+S22,repeated splits all produced finite A/E,True,24 splits
+S12,weights sum to 1,True,
+S12,channel indications reconcile to portfolio,True,
+S12,segment priorities cover every segment once,True,
+S13,five interventions A to E,True,
+S13,every intervention has all ten required fields filled,True,
+S13,channel intervention is labelled hypothetical,True,
+S13,claims intervention assumes no saving in the base case,True,
+S14,full-retention zero-change margin reconciles to S11 required premium,True,
+S14,cells partition the cohort,True,
+S14,cell claims equal blended claims,True,
+S14,1 No action: margin identity (premium - claims - commission - variable - fixed),True,
+S14,1 No action: combined ratio identity,True,
+S14,1 No action: bridge reconciles to margin change vs no action,True,0
+S14,2 Full technical repricing: margin identity (premium - claims - commission - variable - fixed),True,
+S14,2 Full technical repricing: combined ratio identity,True,
+S14,2 Full technical repricing: bridge reconciles to margin change vs no action,True,"-266,664"
+S14,3 Targeted repricing: margin identity (premium - claims - commission - variable - fixed),True,
+S14,3 Targeted repricing: combined ratio identity,True,
+S14,3 Targeted repricing: bridge reconciles to margin change vs no action,True,"42,639"
+S14,4 Blended remediation: margin identity (premium - claims - commission - variable - fixed),True,
+S14,4 Blended remediation: combined ratio identity,True,
+S14,4 Blended remediation: bridge reconciles to margin change vs no action,True,"124,684"
+S14,no action has zero bridge,True,
+S14,retention within bounds,True,
+S14,lapses lower claims only through volume: claims fall when retention falls,True,
+S14,no savings in base case,True,
+S14,targeted and blended respect the cap,True,
+S15,base sensitivity row equals S14 result,True,
+S15,Monte Carlo has requested draws,True,
+S15,selection is eligible under the pre-set rule,True,
+S15,selection ignores point-estimate rank (rule uses P10 among eligible),True,
+S23,no-change row has zero incremental margin,True,
+S23,ladder row at the guardrail equals the Targeted scenario for this segment,True,
+S23,+15% ladder row reconciles to S14 Targeted margin change,True,"42,639 vs 42,639"
+S24,validation stems never entered any fit (asserted inside every repeat),True,"16 repeats, 70/30 by policyholder stem"
+S24,every repeat produced finite validation slope and A/E,True,
+S24,cross-fit slope estimated on out-of-fold predictions only,True,gamma 1.44 (se 0.15)
+S24,gamma = 1 reproduces the published S11 blended indications for every segment,True,
+S24,bundle table base row equals the published SEG05 indication,True,+0.3150
+S24,decomposition reproduces the published targeted margin gain (S23 ladder at +15%),True,"+42,639"
+S24,bridge components sum to the margin change,True,
+S24,volume parts sum to the volume bridge term,True,
+S24,P1 and P2 evaluated exactly as written before the runs,True,"P1 fail, P2 pass"
+S24,"SEG05 recovered (Jaccard >= 0.5) in at least 70% of repeats, honest variant",True,100%
+S16,every RACI row has exactly one Accountable,True,
+S16,every RACI row has at least one Responsible,True,
+S16,all eleven roles present,True,
+S16,risk scores are likelihood times impact,True,
+S16,credibility 0.5 corresponds to about 270 claims,True,270
+S17,dashboard file written and self-contained,True,
+S17,dashboard has four views,True,
+S17,every panel is badged,True,
+S17,dashboard headline numbers match key results,True,
+S17,dashboard discloses retention assumption and pilot framing,True,
+S17,no realised-result claim in remediation view,True,
+S18,six mapping rows,True,
+S18,twelve data requirement rows (as listed in the brief),True,
+S18,every regulatory row has a URL and a verification status,True,
+S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2780, 'total_errors': 0}"
+S19,"workbook reproduces Python engine (premium, claims, commission, fixed, margin, retained) within 0.01",True,max abs diff 0.000000
+S19,workbook bridge residual is zero for scenarios 2 to 4,True,
+S19,workbook bridge components equal Python bridge within 0.01,True,max abs diff 0.000000
+S19,no control shows REVIEW at the published assumptions,True,"['INFO', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
+S19,Summary row 2 reports controls passing,True,CONTROLS: all pass (see Checks)
+S19,live ladder reproduces the Python ladder (margin and margin change) within 0.01,True,max abs diff 0.000000
+S19,what-if 'retention 10 points worse' in Excel equals the Python engine at base retention 75% (all three strategies) within 0.01,True,max abs diff 0.000000
+S19,a Targeted price change above the guardrail turns the control to REVIEW,True,CONTROLS: 1 item(s) need review (see Checks)
+S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO', 'PASS', 'PASS', 'REVIEW', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
+S19,static sheets are labelled STATIC,True,
+S19,Live_Demo incremental improvement equals Summary Targeted margin change at baseline,True,"42,638.8"
+S19,SEG05_Rate_Build formula chain reproduces the Python rate indication,True,+31.5008%
+S19,Live_Demo shows baseline status and zero change,True,
+S19,Live_Demo bridge components add to the incremental improvement,True,
+S19,"elasticity 1.5 recalculates retention, premium, claims, expenses, margin and improvement",True,"{'retention': 0.6475, 'retained': 1989.12, 'fewer': 622.08, 'uplift': 0.050625, 'premium': 498039.324545, 'claims': 341809.960629787, 'expense': 212675.7973635, 'margin': -56446.4334482866, 'incremental': 38457.6603448865, 'price': 41466.7102815, 'volume': 13461.2694036677, 'adverse': -16470.3193402812, 'portfolio': 38457.6603448852}"
+S19,retention shift of -10 points recalculates SEG05 retention to 61.5% and keeps Targeted positive,True,"0.6150, 37,930"
+S19,restoring elasticity to 1.0 returns Live_Demo to the published baseline,True,
+S20,premium reconciles: total less exclusions equals claims-testable,True,"13,544,253 - 2,915,001 = 10,629,252"
+S20,no-action scenario premium equals claims-testable premium times base renewal rate,True,"10,629,252 x 85% = 9,034,864"
+S20,credibility formula reproduces the SEG05 blended indication,True,"Z 0.6126, blend 0.3150"
+S20,"full-credibility benchmark equals (1.645 / 0.05) squared, rounded",True,1082.4 vs 1082
+S20,credibility threshold of 0.5 corresponds to about 270 claims,True,
+S20,SEG05 chain: frequency x severity equals capped cost,True,"0.1324 x 1,045 x 3072"
+S20,SEG05 chain: blended claims = Z x observed + (1-Z) x model,True,
+S20,SEG05 chain: required premium equals segment table and indication is +31.5%,True,"891,162 / 677,685"
+S20,credibility formula and benchmark reproduce SEG05 Z,True,
+S20,Targeted is positive in every one-at-a-time sensitivity,True,"min 22,908"
+S20,economics table reconciles: premium - claims - expenses = margin,True,
+S20,bridge components sum to the incremental margin,True,
+S20,deck built,True,
+S20,deck passes package validation,True,
+S20,deck has exactly 7 main slides,True,"7 main, 7 total"
+S20,every main slide has six-part speaker notes,True,
+S20,deck states synthetic assumptions,True,
+S20,deck discloses the retention assumption and the pilot framing,True,"85% to 71.5%, 415 fewer"
+S20,deck headline matches key results,True,
+S20,no em dashes in deck,True,
+S20,no forbidden wording,True,
+S21,docs/project_charter.md exists and is non-trivial,True,
+S21,docs/chronology_and_evidence.md exists and is non-trivial,True,
+S21,docs/data_quality_report.md exists and is non-trivial,True,
+S21,docs/assumptions_register.md exists and is non-trivial,True,
+S21,docs/claims_diagnosis.md exists and is non-trivial,True,
+S21,docs/model_validation.md exists and is non-trivial,True,
+S21,docs/pricing_adequacy.md exists and is non-trivial,True,
+S21,docs/remediation_strategy.md exists and is non-trivial,True,
+S21,docs/commercial_impact.md exists and is non-trivial,True,
+S21,docs/risk_register.md exists and is non-trivial,True,
+S21,docs/governance_and_raci.md exists and is non-trivial,True,
+S21,docs/uk_travel_transfer.md exists and is non-trivial,True,
+S21,docs/limitations.md exists and is non-trivial,True,
+S21,docs/executive_recommendation.md exists and is non-trivial,True,
+S21,docs/metric_dictionary.md exists and is non-trivial,True,
+S21,docs/requirements_evidence_matrix.md exists and is non-trivial,True,
+S21,docs/model_challenge_and_calibration_report.md exists and is non-trivial,True,
+S21,docs/scenario_sensitivity_report.md exists and is non-trivial,True,
+S21,docs/surplus_segments_fair_value.md exists and is non-trivial,True,
+S21,docs/speaker_notes_and_qa.md exists and is non-trivial,True,
+S21,docs/change_log.md exists and is non-trivial,True,
+S21,no em dashes in main docs,True,
+S21,exec paper names the selected strategy and its gain,True,
+S21,no forbidden wording in docs,True,
+S21,no stale no-dates wording,True,

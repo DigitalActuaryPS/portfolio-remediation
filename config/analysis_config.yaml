@@ -1,0 +1,22 @@
+# Analysis settings. Technical choices only. Commercial assumptions live in assumptions.yaml.
+seed: 20261022
+paths:
+  raw: data/raw
+  processed: data/processed
+files:
+  prem: fremotor1prem0304a.csv
+  freq: fremotor1freq0304a.csv
+  sev: fremotor1sev0304a.csv
+guarantees: [Damage, Fire, Other, Theft, TPL, Windscreen]
+premium_components: [PremWindscreen, PremDamAll, PremFire, PremAcc1, PremAcc2, PremLegal, PremTPLM, PremTPLV, PremServ, PremTheft]
+primary_year: 2003
+modelling:
+  cv_folds: 5
+  test_share: 0.30
+  large_loss_cap: 30000        # payment cap used in severity models; excess handled by a portfolio load
+  cap_sensitivities: [15000, 30000, 50000, 100000]
+  full_credibility_claims: 1082   # limited-fluctuation standard (90% within +/-5%)
+  param_draws: 2000
+segmentation:
+  tree_max_leaves: 12
+  tree_min_leaf_policies: 1200

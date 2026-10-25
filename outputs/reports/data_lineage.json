@@ -1,0 +1,23 @@
+{
+  "fremotor1prem0304a.csv": {
+    "sha256": "730bf7cce9bc1552384a5bfdf59c9e833c5e33aa7a48364b2445f16359a8a416",
+    "bytes": 9810754,
+    "rows": 51949,
+    "cols": 30,
+    "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+  },
+  "fremotor1freq0304a.csv": {
+    "sha256": "fba161235af6033b83ef5911138888f6fa7935c62441b6e4e31702c44f42e289",
+    "bytes": 2756234,
+    "rows": 64234,
+    "cols": 8,
+    "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+  },
+  "fremotor1sev0304a.csv": {
+    "sha256": "bf85bf1eb3937f39e539df5542e7385364ae6e8ce84cd8ce5f11979af65ed398",
+    "bytes": 395514,
+    "rows": 9246,
+    "cols": 5,
+    "source": "CASdatasets (dutangc), fremotor1 version a, supplied by the user as CSV"
+  }
+}

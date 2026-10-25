@@ -1,0 +1,14 @@
+parameter,value,type
+r0,0.85,synthetic assumption
+elasticity,1.0,synthetic assumption
+adverse_selection,0.25,synthetic assumption
+max_ret,0.97,synthetic assumption
+min_ret,0.0,synthetic assumption
+var,0.1,synthetic assumption
+margin,0.05,synthetic assumption
+fixed,25.0,synthetic assumption
+stranded,0.5,synthetic assumption
+realisation,1.0,synthetic assumption
+delay_months,0.0,synthetic assumption
+level,1.0,synthetic assumption
+savings_rate,0.0,synthetic assumption

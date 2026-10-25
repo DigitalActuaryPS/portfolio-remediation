@@ -1,0 +1,13 @@
+Data needed,Why
+Written and earned premium,Earned premium is needed for any adequacy test; annual premium is not earned premium
+"Policy inception, expiry, trip dates",Exposure in days at risk; seasonality; single vs annual multi-trip
+"Exposure (policy-days, traveller-days)","No exposure was available in the motor extract, so frequency here is only a proxy"
+Historical tariffs and implemented rate changes,Needed to separate rate effect from mix and to measure elasticity
+Partner identifiers and commercial contracts,Channel economics; remuneration in the distribution chain
+"Claim occurrence, report and payment dates",Reporting delay and development; correct accident-period allocation
+Case reserves and development snapshots,Paid-to-date is not ultimate; medical claims develop slowly
+Ultimate claims estimates,Rate adequacy on an ultimate basis
+"Product coverage, benefits, limits and excesses",Benefit-level expected cost; limits cap severity
+Commission and expenses by partner and product,Replace synthetic loadings with actuals
+"Renewal, retention and conversion experience",Replace synthetic elasticity; note renewal-price rules may differ by product (see below)
+Claims handling and operational data,"Cycle times, assistance-network cost, supplier terms, complaint and fraud flags"

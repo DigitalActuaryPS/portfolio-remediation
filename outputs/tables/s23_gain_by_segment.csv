@@ -1,0 +1,14 @@
+strategy,segment,margin_vs_no_action,segment_passes_reliability_screen
+Targeted repricing,SEG05,42638.80606175802,True
+Blended remediation,SEG01,2683.982099999994,True
+Blended remediation,SEG02,2098.9951000000037,False
+Blended remediation,SEG03,1084.414700000003,True
+Blended remediation,SEG04,1049.5936000000074,True
+Blended remediation,SEG05,43535.46328035802,True
+Blended remediation,SEG06,30394.393066744396,False
+Blended remediation,SEG07,26798.624684918206,False
+Blended remediation,SEG08,576.4377000000022,False
+Blended remediation,SEG09,246.5408000000025,False
+Blended remediation,SEG10,14655.424150793846,False
+Blended remediation,SEG11,1408.0632500000065,False
+Blended remediation,SEG12,152.2570999999998,False

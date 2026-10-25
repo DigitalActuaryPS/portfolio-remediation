@@ -1,0 +1,8 @@
+trigger,action,owner,threshold_source
+Segment A/E on cost above 1.15 for two consecutive quarters in an increased segment,Pause further increases in that segment; re-run S11 indication with new data,Head of Pricing,S09 test A/E interval 0.78-0.99; stress 1.35
+Renewal rate in a repriced segment falls below 62% (elasticity 1.5 case),Stop the second phase; review competitor quotes; consider early refund of part of the increase,Portfolio Manager,"Retention assumption, S15 break-even elasticity"
+Realised price change below 75% of plan after the first quarter,Escalate to Pricing Committee; check systems and broker overrides,Head of Pricing,S15 realisation sensitivity
+Channel B commission renegotiation not agreed within one quarter,Drop commission lever from the plan; no change to pricing,Head of Distribution,"HYPOTHETICAL commission, S15 'commission fails' row"
+Large-loss load on TPL doubles in a rolling 12 months,Re-run large-loss load and review reinsurance and claims escalation; reconsider decreases,Chief Actuary,S15 large-loss x2 and x3 rows
+Phase segments reach credibility Z of 0.5 and interval still above zero,Release the blended second stage for those segments,Pricing Committee,"Credibility rule, S12"
+"Claims-file attributes (cause, injury, litigation) become available",Test claims intervention E; only then count any saving,Head of Claims,S07 H1 and H5

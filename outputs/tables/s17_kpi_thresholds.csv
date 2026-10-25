@@ -1,0 +1,9 @@
+KPI,Definition,Baseline,Escalation threshold,Statistical credibility requirement,Data feed needed
+Segment actual / expected cost,"Observed capped cost / model expected cost, per segment",1.0,"Amber above 1.10, red above 1.15 for two quarters",At least 270 paying claims in the window (Z about 0.5) or report 'insufficient evidence',"Policy-year exposure, claims paid and reserved"
+Renewal rate versus plan,"Renewed / due, per repriced segment",85% base (assumption),"Amber 5 points below plan, red 10 points below","At least 1,000 policies due in the segment",Renewal and lapse file
+Realised versus planned price change,Average written rate change / planned,100%,"Amber below 90%, red below 75%","Whole segment, no sampling",Written premium by policy
+"TPL large losses (above 30,000)",Count and cost per rolling 12 months,8 over the full extract,"Amber at 1.5x, red at 2x baseline rate",Poisson interval; one event is not a trend,Claim file with payment dates
+Claims-testable paid-to-premium,"Capped paid / claims-testable premium, per segment","0.52 (2003 uncapped, paid basis)",Outside baseline 90% interval for two quarters,Cluster bootstrap by policyholder,"Earned premium, claims on accident-date basis"
+Share of claims on zero-premium cover,Claims with no mapped premium / all claims,About 1% (2003),"Amber 2%, red 5%","Count of claims, by year",Cover history
+Claim-file attribute completeness,"Share of claims with cause, injury, litigation flag, dates",Not measurable today (fields absent),"Amber below 95%, red below 85%",Whole population,Claims system extract
+"Complaints per 1,000 policies in repriced segments",Complaints / policies,Not available,Set from pre-change rate,Poisson interval,Complaints log
