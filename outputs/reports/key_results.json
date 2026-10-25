@@ -2687,8 +2687,7 @@
       "incremental": 37930.4666968192,
       "price": 39385.369611,
       "volume": 8974.17960244515,
-      "adverse": -10429.0825166259,
-      "portfolio": 37930.4666968195
+      "adverse": -10429.0825166259
     },
     "demo_elasticity_1_5": {
       "retention": 0.6475,
@@ -2702,19 +2701,16 @@
       "incremental": 38457.6603448865,
       "price": 41466.7102815,
       "volume": 13461.2694036677,
-      "adverse": -16470.3193402812,
-      "portfolio": 38457.6603448852
+      "adverse": -16470.3193402812
     },
     "demo_combined": {
       "incremental": 21987.3410046052,
-      "retention": 0.6475,
-      "best": "4 Blended remediation"
+      "retention": 0.6475
     },
     "file": "excel/portfolio_remediation_model.xlsx",
-    "formulas": 2780,
-    "max_diff": 5.587935447692871e-09,
-    "ladder_max_diff": 6.002665031701326e-11,
-    "whatif_max_diff": 4.94765117764473e-10
+    "formulas": 128,
+    "max_diff": 1.382431946694851e-10,
+    "bridge_max_diff": 5.911715561524034e-10
   },
   "S20": {
     "file": "presentation/portfolio_remediation_deck.pptx",

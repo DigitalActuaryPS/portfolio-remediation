@@ -13,17 +13,17 @@
 | Frequency deviance explained; held-out cost A/E | 2.5%; 0.88 | matches slide 3 |
 | SEG05 chain: frequency x severity -> required premium -> indication | computed in step 20 from policy-level outputs | equals segment table (checks S20) |
 | Credibility: Z = min(1, sqrt(406 / 1,082)) | 0.613; blend +31.5% | equals code (`step11_technical_pricing.py`) and segment table |
-| Strategy margins vs no action (Full, Targeted, Blended) | -266,663.7; +42,638.8; +124,684.2 | workbook equals Python engine |
+| Strategy margins vs no action (Full, Targeted, Blended) | -266,663.7; +42,638.8; +124,684.2 | Python engine; the workbook reproduces the Targeted figure |
 | Targeted bridge: price, volume, adverse selection | +45,789.5; +8,974.2; -12,124.9 = +42,638.8 | sums to incremental margin |
-| Pipeline checks | 250 of 250 pass | no failures |
+| Pipeline checks | 244 of 244 pass | no failures |
 
 ## 2. Workbook recalculation and demonstration checks
 
 - Recalculated in LibreOffice: zero formula errors; automatic calculation with full recalculation on open set in `workbook.xml`; no external links, no macros.
 - `Live_Demo` column B is formulas only; column C is pasted baseline values; the status line reads AT PUBLISHED BASELINE.
 - Elasticity 1.0 to 1.5 (cell `Assumptions!B4`): retention 64.75%, premium 498,039, claims 341,810, expenses 212,676, margin -56,446, incremental improvement +38,458. This equals the Python engine result for 'Retention: high elasticity (1.5)'.
-- Elasticity 1.5 with adverse selection 0.50: incremental improvement +21,987; highest point estimate stays 4 Blended remediation.
-- Restoring `B4` to 1.0 returns `Live_Demo` to the published baseline (tested); all `Checks` pass at baseline.
+- Elasticity 1.5 with adverse selection 0.50: incremental improvement +21,987; still positive.
+- Restoring `B4` to 1.0 returns `Live_Demo` to the published baseline (tested).
 
 ## 3. PowerPoint render and overflow checks
 
@@ -35,7 +35,7 @@
 ## 4. Unresolved issues and caveats
 
 - Rendering was inspected in LibreOffice, not PowerPoint; fonts (Georgia, Calibri) may substitute and shift line breaks slightly. Open the deck once in PowerPoint before the interview.
-- Excel behaviour was verified with LibreOffice recalculation, not Microsoft Excel. Formulas use only standard functions (SUM, SUMPRODUCT, INDEX, MATCH, IF, MIN, MAX, ABS, COUNTIF).
+- Excel behaviour was verified with LibreOffice recalculation, not Microsoft Excel. Formulas use only standard functions (SUM, SUMPRODUCT, INDEX, MATCH, IF, MIN, MAX, ABS).
 - The 1,082-claim benchmark is the classical limited-fluctuation standard, a conventional judgement, not calibrated to this book.
 - Retention, elasticity, adverse selection and realisation are synthetic assumptions. Positive outcomes are hypothetical. No pilot has been run and no approval exists.
 - The Allianz-style palette in the separate ten-slide deck is approximate, not the official brand file.

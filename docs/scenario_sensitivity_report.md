@@ -211,7 +211,7 @@ The evidence threshold of 50% was set before results and is not tuned. At 35% or
 
 ## 5. Retention 10 points worse
 
-At base retention 10 points lower, the +15% step is +37,930 versus +42,639. The Excel Scenario_Inputs sheet has a what-if lever for this and the Ladder sheet reproduces it live.
+At base retention 10 points lower, the +15% step is +37,930 versus +42,639. The Excel `Assumptions` sheet has a what-if lever for this (cell B3) and `Live_Demo` reproduces the SEG05 effect live.
 
 ## 6. Conditional simulation
 

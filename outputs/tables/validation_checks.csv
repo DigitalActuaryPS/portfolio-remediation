@@ -185,23 +185,17 @@ S17,no realised-result claim in remediation view,True,
 S18,six mapping rows,True,
 S18,twelve data requirement rows (as listed in the brief),True,
 S18,every regulatory row has a URL and a verification status,True,
-S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2780, 'total_errors': 0}"
-S19,"workbook reproduces Python engine (premium, claims, commission, fixed, margin, retained) within 0.01",True,max abs diff 0.000000
-S19,workbook bridge residual is zero for scenarios 2 to 4,True,
-S19,workbook bridge components equal Python bridge within 0.01,True,max abs diff 0.000000
-S19,no control shows REVIEW at the published assumptions,True,"['INFO', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
-S19,Summary row 2 reports controls passing,True,CONTROLS: all pass (see Checks)
-S19,live ladder reproduces the Python ladder (margin and margin change) within 0.01,True,max abs diff 0.000000
-S19,what-if 'retention 10 points worse' in Excel equals the Python engine at base retention 75% (all three strategies) within 0.01,True,max abs diff 0.000000
-S19,a Targeted price change above the guardrail turns the control to REVIEW,True,CONTROLS: 1 item(s) need review (see Checks)
-S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO', 'PASS', 'PASS', 'REVIEW', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
-S19,static sheets are labelled STATIC,True,
-S19,Live_Demo incremental improvement equals Summary Targeted margin change at baseline,True,"42,638.8"
-S19,SEG05_Rate_Build formula chain reproduces the Python rate indication,True,+31.5008%
-S19,Live_Demo shows baseline status and zero change,True,
+S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 128, 'total_errors': 0}"
+S19,workbook has exactly four tabs and none hidden,True,"['Live_Demo', 'Assumptions', 'SEG05_Rate_Build', 'README']"
+S19,Live_Demo incremental improvement equals the Python engine Targeted margin change within 0.01,True,"42,638.81 vs 42,638.81"
+S19,Live_Demo bridge components equal the Python bridge within 0.01,True,max abs diff 0.000000
 S19,Live_Demo bridge components add to the incremental improvement,True,
-S19,"elasticity 1.5 recalculates retention, premium, claims, expenses, margin and improvement",True,"{'retention': 0.6475, 'retained': 1989.12, 'fewer': 622.08, 'uplift': 0.050625, 'premium': 498039.324545, 'claims': 341809.960629787, 'expense': 212675.7973635, 'margin': -56446.4334482866, 'incremental': 38457.6603448865, 'price': 41466.7102815, 'volume': 13461.2694036677, 'adverse': -16470.3193402812, 'portfolio': 38457.6603448852}"
-S19,retention shift of -10 points recalculates SEG05 retention to 61.5% and keeps Targeted positive,True,"0.6150, 37,930"
+S19,Live_Demo retention is 71.5% at baseline,True,0.7150
+S19,Live_Demo shows baseline status and zero change,True,
+S19,SEG05_Rate_Build formula chain reproduces the Python rate indication,True,+31.5008%
+S19,"lever cells are where the guide says: B3 shift, B4 elasticity, B5 adverse selection",True,"('B3', 'B4', 'B5')"
+S19,elasticity 1.5 recalculates the chain and equals the Python high-elasticity scenario within 0.01,True,"{'retention': 0.6475, 'retained': 1989.12, 'fewer': 622.08, 'uplift': 0.050625, 'premium': 498039.324545, 'claims': 341809.960629787, 'expense': 212675.7973635, 'margin': -56446.4334482866, 'incremental': 38457.6603448865, 'price': 41466.7102815, 'volume': 13461.2694036677, 'adverse': -16470.3193402812}"
+S19,retention shift of -10 points gives SEG05 retention 61.5% and equals the Python base-retention-75% scenario within 0.01,True,"0.6150, 37,930 vs 37,930"
 S19,restoring elasticity to 1.0 returns Live_Demo to the published baseline,True,
 S20,premium reconciles: total less exclusions equals claims-testable,True,"13,544,253 - 2,915,001 = 10,629,252"
 S20,no-action scenario premium equals claims-testable premium times base renewal rate,True,"10,629,252 x 85% = 9,034,864"

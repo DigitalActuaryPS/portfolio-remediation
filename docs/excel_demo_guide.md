@@ -7,7 +7,7 @@
 | Item | Detail |
 |---|---|
 | Sheet to read | `Live_Demo` (live formulas in column B; static baseline copy in column C; column D = change) |
-| Input cell to edit | `Assumptions!B3` = what-if shift in base renewal rate (retention). Visible tabs: Live_Demo, Assumptions, SEG05_Rate_Build, Summary, README |
+| Input cell to edit | `Assumptions!B3` = what-if shift in base renewal rate (retention). Four tabs only: Live_Demo, Assumptions, SEG05_Rate_Build, README. No hidden sheets |
 | Starting value | 0% (SEG05 Targeted retention 71.5%: base 85% less elasticity 1.0 x 13.5% achieved rate change) |
 | Downside value | -10% (base renewal 75%; SEG05 retention 61.5%) |
 | Why this cell | Retention is what the panel will ask about. Moving it changes every downstream formula (retained policies, premium, claims, expenses, margin, bridge). |
@@ -35,7 +35,7 @@
 
 ## Commercial interpretation
 
-- The Targeted gain falls from +42.6k to +37.9k (about 11% lower). It stays positive and Targeted still beats no action. Full technical stays negative; Blended stays the highest point estimate (see Summary).
+- The Targeted gain falls from +42.6k to +37.9k (about 11% lower). It stays positive and Targeted still beats no action. The four-strategy comparison (slide 5) comes from the Python engine, not this workbook.
 - Retention loss costs little here because the policies lost are modelled as loss-making: the volume effect rises. The gain is more exposed to adverse selection and the claims level than to retention alone.
 - Optional second change: elasticity `Assumptions!B4` from 1.00 to 1.50 gives +38.5k (retention 64.75%); adding adverse selection `B5` from 0.25 to 0.50 gives +22.0k. Still positive.
 - Decision: unchanged. Validate and design a pilot. The pilot exists to measure retention and adverse selection; the stop trigger is renewal 10 points below plan. Nothing here is an approved price action.
@@ -43,7 +43,7 @@
 ## Reset to baseline
 
 - Type 0% into `Assumptions!B3` (and 1 into `B4`, 0.25 into `B5` if changed), or close without saving.
-- `Live_Demo` row 3 must read STATUS: AT PUBLISHED BASELINE, column D must show zeros, `Summary!A2` must read CONTROLS: all pass, and `Summary` rows 33, 36 and 39 (difference to the Python engine) must be 0.
+- `Live_Demo` row 3 must read STATUS: AT PUBLISHED BASELINE, column D must show zeros, and SEG05 retention and the incremental improvement must read 71.5% and the baseline figure again.
 
 ## Backup demonstration (2 minutes)
 
@@ -51,4 +51,21 @@ Change only `Assumptions!B4` (elasticity) from 1.00 to 1.50. SEG05 retention bec
 
 ## What is live and what is static
 
-Live (recalculate): `Live_Demo` column B, `Summary`, `Cells`, `Ladder`, `Checks`. Hidden tabs (right-click > Unhide to audit; the engine tabs still drive the visible ones): `Cells`, `Scenario_Inputs`, `Ladder`, `Checks`. Hidden static pasted values: `Segments`, `Sensitivities`, `Simulation`, `Ladder_Stress`, `Phase_A_Validation`, `Fair_Value_Plan`, `Limitations`; `Live_Demo` column C is also static.
+Live (recalculates): `Live_Demo` column B and the workings block at its foot, `SEG05_Rate_Build`. Static: `Live_Demo` column C (pasted baseline) and the channel inputs in `Live_Demo` rows 35 to 37, columns B to D (pasted from Python). Nothing is hidden.
+
+## How the sheets work (for a beginner)
+
+**1. `Assumptions` is the control panel.** It is the only place you type. Each row is one number the model needs (for example how many customers renew if price does not change). Blue numbers on yellow are inputs; everything else in the workbook is a formula that reads them. The last column says where each input is used. Rows 2 to 14 are the levers; the small table below holds the commission rate for each sales channel.
+
+**2. `Live_Demo` is the answer page.** Top block (rows 6 to 9) repeats the key inputs so you can see what is in force. Middle block (rows 12 to 27) is the SEG05 chain in the order a person would think: intended rate, achieved rate, retention, retained policies, premium, claims, expenses, margin, then the improvement against doing nothing, split into price, volume and adverse selection. Column B is live, column C is the saved baseline, column D is the difference, column E is the plain-English rule.
+
+**3. The workings block (rows 34 to 38 of `Live_Demo`) does the arithmetic.** One row per sales channel (A, B, L) because commission differs. Columns B to D are pasted from Python (policies, premium, expected claims). Columns F to L are the No action case. Columns M to U are the Targeted case. Columns V to X are the bridge. Row 38 adds the three channels up and the middle block simply reads those totals.
+
+**The logic in four lines.** (a) Retention = base renewal rate minus elasticity x achieved rate change. (b) Premium = premium x (1 + achieved rate) x retention. (c) Claims = expected claims x retention x (1 + adverse-selection uplift), where the uplift = adverse-selection factor x (base renewal minus retention). (d) Margin = premium minus claims minus commission, variable and fixed expense; fixed expense does not fall fully when a policy lapses.
+
+**4. `SEG05_Rate_Build` shows where +31.5% comes from.** A list of steps top to bottom: expected claims per policy times average claim size gives expected cost; blend the model cost with SEG05's own experience using the credibility weight Z; add expenses; divide by (1 minus commission, variable expense and target margin) to get the premium needed; compare with the current premium. Row 24 must be zero: it checks the build against the Python answer.
+
+**5. `README`** is the label on the tin: what the model is, what is observed, modelled or assumed, and what is not included.
+
+**What was removed.** The earlier workbook had eleven hidden engine and audit sheets (all-segment engine, four-strategy summary, rate-action ladder, controls, static Python tables, simulation, validation, fair-value plan, limitations) and the assumptions only they used (target margin, guardrail cap, realisation for the other strategies, commission renegotiation, claims saving rate). They are gone. The same results come from the Python pipeline and are documented in `docs/`.
+

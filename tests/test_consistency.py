@@ -4,18 +4,22 @@ from pptx import Presentation
 
 
 def test_workbook_matches_python_engine(root):
-    wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx", data_only=True); s = wb["Summary"]
+    wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx", data_only=True); ld = wb["Live_Demo"]
     py = pd.read_csv(root / "outputs/tables/s14_scenario_summary.csv").set_index("scenario")
-    for k, name in enumerate(py.index):
-        assert abs(s.cell(11, 2 + k).value - py.loc[name, "margin"]) < 0.01
-        assert abs(s.cell(6, 2 + k).value - py.loc[name, "premium"]) < 0.01
+    assert abs(ld["B24"].value - (py.margin.iloc[2] - py.margin.iloc[0])) < 0.01
 
 
-def test_workbook_has_live_formulas_and_no_errors(root):
+def test_workbook_is_lean_with_live_formulas_and_no_errors(root):
     f = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); v = load_workbook(root / "excel/portfolio_remediation_model.xlsx", data_only=True)
+    assert f.sheetnames == ["Live_Demo", "Assumptions", "SEG05_Rate_Build", "README"] and all(w.sheet_state == "visible" for w in f)
     n = sum(1 for ws in f for r in ws.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith("="))
-    assert n > 2000
+    assert n > 100
     assert not [c.coordinate for ws in v for r in ws.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith("#")]
+    # every Assumptions input is referenced by at least one formula (no unused assumptions)
+    used = " ".join(str(c.value) for ws in f for r in ws.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith("="))
+    a = f["Assumptions"]
+    for r in range(2, 15): assert f"Assumptions!$B${r}" in used, a.cell(r, 1).value
+    for r in range(19, 22): assert f"Assumptions!$B$19:$B$21" in used
 
 
 def test_dashboard_deck_and_paper_share_headline_numbers(root, results):
@@ -134,8 +138,7 @@ def test_adverse_bundles_survive_into_main_narrative_and_appendix(root, results)
     assert "remove" in paper.lower()
 
 
-def test_workbook_and_dashboard_carry_phase_a_findings(root):
-    wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); assert {"Phase_A_Validation", "Fair_Value_Plan"} <= set(wb.sheetnames)
+def test_dashboard_carries_phase_a_findings(root):
     h = (root / "dashboard/portfolio_monitor.html").read_text(); assert "adverse assumptions" in h and "Fair-value review plan" in h
 
 
@@ -208,8 +211,8 @@ def test_roadmap_has_four_stages_with_design_before_approval(root):
 def test_live_demo_sheet_is_formula_driven_and_matches_python(root, results):
     import zipfile, re
     wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); ws = wb["Live_Demo"]
-    assert all(str(ws.cell(r, 2).value).startswith("=") for r in list(range(6, 10)) + list(range(12, 29)))
-    assert all(not str(ws.cell(r, 3).value).startswith("=") and ws.cell(r, 3).value is not None for r in list(range(6, 10)) + list(range(12, 29)))
+    assert all(str(ws.cell(r, 2).value).startswith("=") for r in list(range(6, 10)) + list(range(12, 28)))
+    assert all(not str(ws.cell(r, 3).value).startswith("=") and ws.cell(r, 3).value is not None for r in list(range(6, 10)) + list(range(12, 28)))
     cp = re.findall(r"<calcPr[^>]*>", zipfile.ZipFile(root / "excel/portfolio_remediation_model.xlsx").read("xl/workbook.xml").decode())[0]
     assert 'calcMode="auto"' in cp and 'fullCalcOnLoad="1"' in cp
     assert wb["Assumptions"]["A4"].value.startswith("Elasticity") and wb["Assumptions"]["B4"].value == 1

@@ -286,17 +286,17 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 
 ## S19
 
-- **Objective:** Give underwriters an editable model that recalculates and agrees with the Python engine.
-- **Action:** openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.
+- **Objective:** Give a reviewer an editable model that recalculates and agrees with the Python engine.
+- **Action:** openpyxl workbook with four tabs: assumptions, a live SEG05 Targeted chain with channel workings, the SEG05 rate build and a README; recalculated in LibreOffice and compared with Python output.
 - **Code / file:** `src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx`
-- **Validation:** 18/18 checks passed. 2780 formulas, 0 errors; max difference to Python 0.000000.
-- **Result:** Editable levers (retention, adverse selection, commission, expense, claims level, realisation, intended price change) flow through live formulas.
-- **Business meaning:** Lets a pricing or finance reviewer test the recommendation without Python.
-- **Limitations:** Static sheets (Segments, Sensitivities) do not recalculate. Cell inputs come from the Python pipeline.
+- **Validation:** 12/12 checks passed. 128 formulas, 0 errors; max difference to Python 0.000000.
+- **Result:** Retention, elasticity, adverse selection, expenses, claims level, realisation and the intended price change flow through live formulas.
+- **Business meaning:** Lets a reviewer test the SEG05 retention story without Python.
+- **Limitations:** Covers SEG05 only. The four-strategy comparison is produced by the Python engine. Channel inputs come from the Python pipeline.
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Deck and papers
-- **Logged (UTC):** 2026-10-25 14:51:24
+- **Logged (UTC):** 2026-10-25 15:30:57
 
 ## S20
 
@@ -310,7 +310,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** 
-- **Logged (UTC):** 2026-10-25 15:23:17
+- **Logged (UTC):** 2026-10-25 15:30:58
 
 ## S21
 
@@ -324,4 +324,4 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-25 15:23:18
+- **Logged (UTC):** 2026-10-25 15:30:59

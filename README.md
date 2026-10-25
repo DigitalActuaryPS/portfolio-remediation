@@ -45,7 +45,7 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | `docs/excel_demo_guide.md` | One-page guide to the live Excel demonstration (Live_Demo sheet; retention what-if on Assumptions!B3) |
 | `excel/portfolio_remediation_model.xlsx` sheet `SEG05_Rate_Build` | Step-by-step SEG05 technical rate indication as live formulas (not on the slides) |
 | `docs/verification_report.md` | Numerical, render and workbook checks for the seven-slide deck and Excel demo |
-| `excel/portfolio_remediation_model.xlsx` | Editable underwriting model with live formulas, recalculated in LibreOffice and reconciled to Python |
+| `excel/portfolio_remediation_model.xlsx` | Four-tab SEG05 retention model (Live_Demo, Assumptions, SEG05_Rate_Build, README), live formulas, no hidden sheets, reconciled to Python |
 | `dashboard/portfolio_monitor.html` | Static Plotly monitor, executive view first (portfolio position, priority risks, segments, financial impact, actions); technical, commercial and remediation views; every panel badged observed, model, scenario or proposed |
 | `src/` | Pipeline by step (S02 to S24) |
 | `config/` | `analysis_config.yaml` (seed, splits, caps) and `assumptions.yaml` (all synthetic loadings) |
