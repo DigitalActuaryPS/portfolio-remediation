@@ -34,19 +34,19 @@ def run():
     # ---- Exhibit 1: claims by coverage (share of claims vs share of paid) + concentration curve -------------------------------
     g = pd.read_csv(TAB / "s06_by_guarantee_2003.csv"); c = pd.read_parquet(ROOT / "data/processed/claims.parquet"); c = c[c.Year == 2003].copy()
     pay = np.sort(c.Payment.values.astype(float))[::-1]; cum = np.cumsum(pay) / pay.sum(); n = len(pay)
-    fig, ax = plt.subplots(1, 2, figsize=(9.6, 3.5), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=0.22))
-    a = ax[0]; x = np.arange(len(g)); w = 0.38
+    fig, a = plt.subplots(figsize=(5.7, 3.4)); fig2, b = plt.subplots(figsize=(3.7, 3.4))
+    x = np.arange(len(g)); w = 0.38
     a.bar(x - w / 2, g.pct_claims, w, color=SKY, label="Share of claim count"); a.bar(x + w / 2, g.pct_paid, w, color=NAVY, label="Share of paid amount")
     for i, r in g.iterrows():
         a.text(i - w / 2, r.pct_claims + 1, f"{r.pct_claims:.0f}%", ha="center", fontsize=8.5, color=INK); a.text(i + w / 2, r.pct_paid + 1, f"{r.pct_paid:.0f}%", ha="center", fontsize=8.5, color=NAVY, fontweight="bold")
     a.set_xticks(x); a.set_xticklabels([f"{r.Guarantee}\nn={int(r.claims):,}\navg {r['mean']:,.0f}" for _, r in g.iterrows()], fontsize=7.8); a.set_ylim(0, 85); a.set_ylabel("% of 2003 total"); a.legend(frameon=False, fontsize=8.5, loc="upper right")
     a.set_title("Claim count and paid amount by coverage", loc="left", fontsize=10)
-    b = ax[1]; px = np.arange(1, n + 1) / n * 100
+    px = np.arange(1, n + 1) / n * 100
     b.plot(px, cum * 100, color=NAVY, lw=2); b.plot([0, 100], [0, 100], color="#9AA7B8", lw=1, ls="--")
     for q in (1, 5, 10, 20):
         k = int(round(n * q / 100)); b.scatter([q], [cum[k - 1] * 100], color=AMB, zorder=5, s=24); b.annotate(f"top {q}%: {cum[k-1]*100:.0f}%", (q, cum[k - 1] * 100), xytext=(q + 6, cum[k - 1] * 100 - 9 if q > 1 else cum[k - 1] * 100 - 4), fontsize=8.5, color=INK)
     b.set_xlabel("Claims ranked largest first (% of claim count)"); b.set_ylabel("Cumulative % of paid amount"); b.set_xlim(0, 100); b.set_ylim(0, 100); b.set_title(f"Cumulative paid amount by claim size rank ({n:,} claims)", loc="left", fontsize=10)
-    S["claims"] = save(fig, "s20_claims_exhibit")
+    S["claims"] = save(fig, "s20_claims_cov"); S["claims_conc"] = save(fig2, "s20_claims_conc")
     S["claims_n"] = int(n); S["top1"] = float(cum[int(round(n * .01)) - 1] * 100)
     # ---- Exhibit 2: model cost versus actual by predicted-cost decile (held-out policyholders) ----------------------------------
     d = pd.read_csv(TAB / "s09_test_decile_ae_cost.csv"); tot_ae = d.actual.sum() / d.expected.sum()
@@ -106,7 +106,7 @@ def run():
         if key == "age": a2_.legend(frameon=False, fontsize=6.3, loc="upper right", bbox_to_anchor=(1.0, 1.2), ncol=2)
         S["factor_" + key] = save(fig, "s20_factor_" + key); ae = g.act / g.exp; fac_ae[col] = {str(k_): float(v_) for k_, v_ in ae.items()}; fac_n[col] = {str(b_): dict(n=int(g.n[b_]), act=float(g.act[b_]), exp=float(g.exp[b_])) for b_ in order}
         lo, hi = ae.idxmin(), ae.idxmax()
-        interp[key] = f"A/E ranges from {ae.min():.2f} ({lo}, {int(g.n[lo]):,} policies) to {ae.max():.2f} ({hi}, {int(g.n[hi]):,} policies). Below 1 means the model over-predicts that band."
+        interp[key] = (f"{lo} band is over-predicted (A/E {ae.min():.2f}) and {hi} is under-predicted ({ae.max():.2f}). Policies in those bands: {int(g.n[lo]):,} and {int(g.n[hi]):,}, so indicative only." if ae.min() < 1 < ae.max() else f"A/E goes from {ae.min():.2f} ({lo}) to {ae.max():.2f} ({hi}), bands have {int(g.n[lo]):,} and {int(g.n[hi]):,} policies.")
     S["factor_ae"] = fac_ae; S["factor_n"] = fac_n
     gg = pd.read_csv(TAB / "s06_by_guarantee_2003.csv"); pc = pd.read_csv(TAB / "s10_premium_components.csv").set_index("component").premium
     covp = {"TPL": float(pc["PremTPLM"] + pc["PremTPLV"]), "Damage": float(pc["PremDamAll"]), "Windscreen": float(pc["PremWindscreen"]), "Theft": float(pc["PremTheft"]), "Fire": float(pc["PremFire"])}
@@ -115,10 +115,10 @@ def run():
         pr_ = covp.get(r_.Guarantee); mat.append([r_.Guarantee, int(r_.claims), float(r_.paid), float(r_.mean), float(r_.pct_paid), pr_, (float(r_.paid) / pr_ if pr_ else None)])
     S["matrix"] = mat; S["matrix_total"] = [int(gg.claims.sum()), paid_tot, paid_tot / gg.claims.sum(), 100.0, ptot, paid_cov / ptot]
     tpl = gg.set_index("Guarantee").loc["TPL"]; wsc = gg.set_index("Guarantee").loc["Windscreen"]; k1, k20 = int(round(n * .01)) - 1, int(round(n * .20)) - 1
-    interp["claims_l"] = f"TPL is {tpl.pct_claims:.0f}% of claims but {tpl.pct_paid:.0f}% of paid; windscreen is {wsc.pct_claims:.0f}% of claims but only {wsc.pct_paid:.0f}% of paid."
-    interp["claims_r"] = f"The largest 1% of claims carry {cum[k1]*100:.0f}% of paid and the largest 20% carry {cum[k20]*100:.0f}%: a few large claims drive cost."
+    interp["claims_l"] = f"TPL is {tpl.pct_claims:.0f}% of claims but {tpl.pct_paid:.0f}% of the money paid. Windscreen is {wsc.pct_claims:.0f}% of claims but only {wsc.pct_paid:.0f}% of paid, frequent but cheap."
+    interp["claims_r"] = f"Top 1% of claims make up {cum[k1]*100:.0f}% of paid, top 20% make {cum[k20]*100:.0f}%. Few large claims drive the cost."
     pos = sg[sg.ind_blended > 0]; rel = pos[pos.ok]; s5 = sg[sg.segment == SEG05_LABEL].iloc[0] if (sg.segment == SEG05_LABEL).any() else sg[sg.segment == "SEG05"].iloc[0]
-    interp["segments"] = f"Bars right of zero mean the premium is below technical cost. Reliability screen: {len(rel)} of {len(pos)} segments indicating a rise pass; grey bars have too few claims to act on. SEG05 has {int(s5.claims)} claims and Z {s5.Z:.2f}."
+    interp["segments"] = f"Only {len(rel)} of the {len(pos)} segments needing a rise pass the reliability screen. SEG05 is {s5.ind_blended:+.0%} on {int(s5.claims)} claims (Z {s5.Z:.2f}). Grey ones have too few claims to act on." if len(rel) == 1 and bool(s5.ok) else f"Reliability screen: {len(rel)} of {len(pos)} segments needing a rise pass. SEG05 is {s5.ind_blended:+.0%} on {int(s5.claims)} claims (Z {s5.Z:.2f}). Grey ones have too few claims to act on."
     S["interp"] = interp
     json.dump(S, open(ROOT / "outputs" / "reports" / "exhibits.json", "w"), indent=1); print("exhibits", list(S))
 

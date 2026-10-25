@@ -42,7 +42,7 @@ const hd = (t, sub, comm, o) => { o = o || {}; const sl = pres.addSlide({ master
   sl.addText(comm.map((c, i) => ({ text: c, options: { bullet: o.kpi !== false, breakLine: i < comm.length - 1 } })), { x: cx + 0.08, y: 0.2, w: cw - 0.14, h: 0.95, fontSize: o.fs || 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
   if (o.kpi !== false) { const kx = cx + cw + 0.1; sl.addTable(D.kpi_rows.map((r) => [{ text: r[0], options: { bold: false } }, { text: r[1], options: { bold: true } }]), { x: kx, y: 0.2, w: 9.65 - kx, colW: [1.7, 9.65 - kx - 1.7], fontSize: 7.5, fontFace: "Calibri", color: INK, fill: { color: "F9FAFB" }, border: { type: "solid", pt: 0.5, color: "C9D3E0" }, rowH: 0.19, margin: 0.03 }); }
   return sl; };
-const RD = (s, t, x, y, w) => s.addText([{ text: "Reading: ", options: { bold: true } }, { text: t }], { x, y, w, h: 0.36, fontSize: 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" });
+const RD = (s, t, x, y, w, h) => { h = h || 0.4; s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.06, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1 } }); s.addText(t, { x: x + 0.08, y, w: w - 0.16, h, fontSize: 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" }); };
 const panel = (s, x, y, w, h) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: PANEL }, line: { color: PANEL } });
 const box = (s, x, y, w, h, title, items, fs) => { s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: TINT }, line: { color: TINT } }); s.addText(title, { x: x + 0.12, y: y + 0.06, w: w - 0.24, h: 0.25, fontSize: 10.5, bold: true, color: NAVY, isTextBox: true, margin: 0 });
   s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1, paraSpaceAfter: 5 } })), { x: x + 0.12, y: y + 0.36, w: w - 0.24, h: h - 0.42, fontSize: fs || 10, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
@@ -58,20 +58,20 @@ s.addNotes(NOTES[0]);
 
 // 2 Claims experience (chart enlarged as in the edited deck)
 s = hd("Claims experience by coverage", "2003 cohort | paid to date", ["TPL: " + K1.tpl_paid + " of paid amount; largest 1% of claims: " + K1.top1, "Windscreen: 35% of claims, 8% of paid amount", "2004 exploratory only: premium for a subset"]);
-imgw(s, "s20_claims_exhibit", 0.36, 1.35, 9.11, "Claims by coverage and large-loss concentration", 3.55);
-RD(s, X.interp.claims_l, 0.4, 4.95, 5.3); RD(s, X.interp.claims_r, 5.85, 4.95, 3.75); s.addNotes(NOTES[1]);
+const hc = imgw(s, "s20_claims_cov", 0.36, 1.35, 5.6, "Claim count and paid amount by coverage", 3.45); const hr = imgw(s, "s20_claims_conc", 6.2, 1.35, 3.43, "Cumulative paid amount by claim size rank", 3.45);
+RD(s, X.interp.claims_l, 0.36, 4.88, 5.6, 0.5); RD(s, X.interp.claims_r, 6.2, 4.88, 3.43, 0.5); s.addNotes(NOTES[1]);
 
 // 3 Rating factors (four panels, each with its interpretation line)
 s = hd("Rating factor performance", "Held-out 30% of policyholders", ["Overall held-out A/E " + K1.test_ae + "; frequency model explains " + K1.dev_expl + " of deviance", "Bands with few policies are noisy: read A/E with the policy count"]);
-[["age", 0.35, 1.25], ["bm", 5.1, 1.25], ["veh", 0.35, 3.4], ["vage", 5.1, 3.4]].forEach((f) => { imgw(s, "s20_factor_" + f[0], f[1], f[2], 4.45, "Held-out actual vs expected by " + f[0], 1.75); RD(s, X.interp[f[0]], f[1] + 0.02, f[2] + 1.77, 4.45); });
+[["age", 0.35, 1.22], ["bm", 5.1, 1.22], ["veh", 0.35, 3.38], ["vage", 5.1, 3.38]].forEach((f) => { imgw(s, "s20_factor_" + f[0], f[1], f[2], 4.45, "Held-out actual vs expected by " + f[0], 1.7); RD(s, X.interp[f[0]], f[1] + 0.02, f[2] + 1.72, 4.45, 0.38); });
 s.addNotes(NOTES[2]);
 
 // 4 Segmentation and credibility (segment meaning is in the chart labels)
 s = hd("Segmentation and credibility", "12-leaf decision tree | 90% intervals", ["SEG05 = bonus-malus 50 and vehicle class Cheaper (second-lowest of nine)", K1.seg05_pol + " policy records, 406 claims. Portfolio average indication " + K1.portfolio_ind + "; segments " + K1.spread]);
 const h4 = imgw(s, "s20_segment_indications", 0.35, 1.25, 5.4, "Segment rate indications with intervals", 3.05);
-RD(s, X.interp.segments, 0.37, 1.25 + h4 + 0.03, 5.4);
-s.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 1.25 + h4 + 0.5, w: 5.4, h: 0.75, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
-s.addText([{ text: "What segment analysis means: ", options: { bold: true } }, { text: "group policies that share the same rating traits (here bonus-malus level and vehicle class), then compare what each group pays with what its claims are expected to cost. A decision tree finds the groups. Groups with few claims lean more on the model (credibility). BM = bonus-malus: 50 is the maximum no-claims discount, higher is a worse record." }], { x: 0.42, y: 1.25 + h4 + 0.5, w: 5.26, h: 0.75, fontSize: 7.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
+RD(s, X.interp.segments, 0.37, 1.25 + h4 + 0.05, 5.4, 0.5);
+s.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 1.25 + h4 + 0.65, w: 5.4, h: 0.7, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
+s.addText([{ text: "What segment analysis means: ", options: { bold: true } }, { text: "group policies that share the same rating traits (here bonus-malus level and vehicle class), then compare what each group pays with what its claims are expected to cost. A decision tree finds the groups. Groups with few claims lean more on the model (credibility). BM = bonus-malus: 50 is the maximum no-claims discount, higher is a worse record." }], { x: 0.42, y: 1.25 + h4 + 0.65, w: 5.26, h: 0.7, fontSize: 7.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
 panel(s, 5.85, 1.28, 3.8, 2.2); tbl(s, D.seg05_table, 5.92, 1.33, 3.66, [2.6, 1.06], 8.5, 0.205);
 panel(s, 5.85, 3.56, 3.8, 1.6); tbl(s, D.sens_table, 5.92, 3.6, 3.66, [2.7, 0.96], 8, 0.22);
 s.addNotes(NOTES[3]);
@@ -79,7 +79,7 @@ s.addNotes(NOTES[3]);
 // 5 Strategy comparison
 s = hd("Strategy comparison", "Incremental margin vs no action | one cycle", ["Full: rate cuts " + K1.full_dec + ", increases " + K1.full_inc, "Blended: " + K1.blended_evid + " of price change in reliable segments", "Targeted: positive in every one-at-a-time sensitivity"]);
 const h5 = imgw(s, "s20_strategy", 0.35, 1.3, 4.6, "Strategy comparison", 3.3);
-RD(s, "Only Targeted has 100% of its price change in reliable segments. Blended earns more (" + K1.blended_gain + ") but only " + K1.blended_evid + " of its change is evidence-based; Full technical loses money (" + K1.full_loss + ").", 0.37, 1.3 + h5 + 0.03, 4.6);
+RD(s, "Only Targeted has all its price change (100%) in reliable segments. Blended earns more (" + K1.blended_gain + ") but just " + K1.blended_evid + " of it is evidence based. Full technical loses money (" + K1.full_loss + ").", 0.37, 1.3 + h5 + 0.05, 4.6, 0.5);
 panel(s, 5.05, 1.3, 4.6, 1.85); tbl(s, D.strat_small, 5.15, 1.4, 4.4, [1.2, 1.1, 1.0, 1.1], 9, 0.36);
 panel(s, 5.05, 3.25, 4.6, 1.85); tbl(s, mkT(["Evidence rule", "Value"], [["Evidence-share threshold", "50%: management judgement, not an actuarial fact"], ["Blended passes only if threshold is below", "about " + K1.blended_evid], ["Thresholds tested", "25% to 100%"]]), 5.15, 3.35, 4.4, [1.9, 2.5], 9, 0.4);
 s.addNotes(NOTES[4]);
@@ -88,7 +88,7 @@ s.addNotes(NOTES[4]);
 s = hd("Commercial impact: SEG05 Targeted", "One renewal cycle | retention scenario", ["Incremental margin " + K1.gain_exact + " vs no action (conditional)", "Retention falls to " + K1.ret1 + " from " + K1.ret0 + ": about " + K1.lost + " fewer policies", "SEG05 margin " + K1.m_before + " to " + K1.m_after + ": still loss-making"]);
 panel(s, 0.35, 1.3, 4.7, 2.55); tbl(s, D.econ_table, 0.45, 1.38, 4.5, [2.0, 1.0, 1.5], 8.5, 0.27);
 const h6 = imgw(s, "s20_bridge", 5.15, 1.3, 4.5, "Margin bridge", 2.1);
-RD(s, "Higher price adds " + K1.br_price + " and fewer loss-making policies " + K1.br_vol + "; adverse selection takes " + K1.br_adv + ", leaving " + K1.gain_exact + ".", 5.17, 1.3 + h6 + 0.03, 4.5);
+RD(s, "Higher price adds " + K1.br_price + " and fewer loss-making policies add " + K1.br_vol + ". Adverse selection takes back " + K1.br_adv + ", so net " + K1.gain_exact + ".", 5.17, 1.3 + h6 + 0.05, 4.5, 0.42);
 s.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 3.97, w: 9.3, h: 1.15, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
 s.addText([{ text: "Assumed (synthetic), not observed: ", options: { bold: true } }, { text: "base retention " + K1.ret0 + "; elasticity 1.0; adverse-selection factor 0.25; realisation 90% of the intended step (achieved rate 13.5%). The volume effect is positive only because SEG05 is modelled as loss-making. ", options: { breakLine: true } }, { text: "Technical versus commercial: ", options: { bold: true } }, { text: "the technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection.", options: {} }], { x: 0.5, y: 3.97, w: 9.0, h: 1.15, fontSize: 9.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
 s.addNotes(NOTES[5]);

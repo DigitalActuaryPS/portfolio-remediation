@@ -1,7 +1,11 @@
 {
  "claims": {
-  "w": 2056,
-  "h": 811
+  "w": 1147,
+  "h": 794
+ },
+ "claims_conc": {
+  "w": 1026,
+  "h": 786
  },
  "claims_n": 4534,
  "top1": 31.11757613155848,
@@ -267,12 +271,12 @@
   0.5125850957128055
  ],
  "interp": {
-  "age": "A/E ranges from 0.72 (60+, 726 policies) to 1.13 (18-24, 499 policies). Below 1 means the model over-predicts that band.",
-  "bm": "A/E ranges from 0.87 (51-59, 1,497 policies) to 1.10 (80-99, 1,550 policies). Below 1 means the model over-predicts that band.",
-  "veh": "A/E ranges from 0.83 (Medium high+, 408 policies) to 1.06 (Medium low, 1,052 policies). Below 1 means the model over-predicts that band.",
-  "vage": "A/E ranges from 0.75 (15+, 688 policies) to 1.02 (6-9, 3,282 policies). Below 1 means the model over-predicts that band.",
-  "claims_l": "TPL is 48% of claims but 69% of paid; windscreen is 35% of claims but only 8% of paid.",
-  "claims_r": "The largest 1% of claims carry 31% of paid and the largest 20% carry 74%: a few large claims drive cost.",
-  "segments": "Bars right of zero mean the premium is below technical cost. Reliability screen: 1 of 7 segments indicating a rise pass; grey bars have too few claims to act on. SEG05 has 406 claims and Z 0.61."
+  "age": "60+ band is over-predicted (A/E 0.72) and 18-24 is under-predicted (1.13). Policies in those bands: 726 and 499, so indicative only.",
+  "bm": "51-59 band is over-predicted (A/E 0.87) and 80-99 is under-predicted (1.10). Policies in those bands: 1,497 and 1,550, so indicative only.",
+  "veh": "Medium high+ band is over-predicted (A/E 0.83) and Medium low is under-predicted (1.06). Policies in those bands: 408 and 1,052, so indicative only.",
+  "vage": "15+ band is over-predicted (A/E 0.75) and 6-9 is under-predicted (1.02). Policies in those bands: 688 and 3,282, so indicative only.",
+  "claims_l": "TPL is 48% of claims but 69% of the money paid. Windscreen is 35% of claims but only 8% of paid, frequent but cheap.",
+  "claims_r": "Top 1% of claims make up 31% of paid, top 20% make 74%. Few large claims drive the cost.",
+  "segments": "Only 1 of the 7 segments needing a rise pass the reliability screen. SEG05 is +32% on 406 claims (Z 0.61). Grey ones have too few claims to act on."
  }
 }
