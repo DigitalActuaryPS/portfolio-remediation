@@ -149,7 +149,7 @@ def test_main_deck_slide_titles_match_phase_b_structure(root):
     pr, txt = _deck_texts(root)
     assert "approve validation and pilot design" in txt[6].lower() and "Targeted" in txt[4] and "Blended" in txt[4] and "Full" in txt[4]
     assert "SEG05" in txt[3] and "Z = min(1, sqrt(claims / 1,082))" in txt[3]
-    assert "Frequency GLM" in txt[2] and "Rate indication" in txt[2]
+    assert "A/E" in txt[2] and "Held-out" in txt[2] and "SEG05_Rate_Build" in txt[2]
 
 
 def _deck_texts(root):
@@ -159,7 +159,7 @@ def _deck_texts(root):
 
 def test_slide_one_defines_case_without_recommendation(root):
     pr, txt = _deck_texts(root); t = txt[0]
-    for w in ["not Allianz internal experience", "Public French motor data", "Not available", "synthetic"]:
+    for w in ["not Allianz internal experience", "public historical French motor data", "synthetic", "Claims and Reserving", "Data analyst", "UW analyst", "Finance and Distribution", "continue, amend or stop"]:
         assert w.lower() in t.lower(), w
     for w in ["SEG05", "Headline recommendation", "Management question", "pilot"]:
         assert w not in t, w
@@ -169,7 +169,7 @@ def test_slide_one_defines_case_without_recommendation(root):
 
 def test_main_slide_titles_are_neutral_and_carry_no_badges(root):
     pr, txt = _deck_texts(root); main = " ".join(txt[:7]).lower()
-    for t in ["a portfolio can look adequate", "scenario (synthetic)", "= required premium"]:
+    for t in ["scenario (synthetic)", "= required premium"]:
         assert t not in main, t
 
 

@@ -185,7 +185,7 @@ S17,no realised-result claim in remediation view,True,
 S18,six mapping rows,True,
 S18,twelve data requirement rows (as listed in the brief),True,
 S18,every regulatory row has a URL and a verification status,True,
-S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2772, 'total_errors': 0}"
+S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2780, 'total_errors': 0}"
 S19,"workbook reproduces Python engine (premium, claims, commission, fixed, margin, retained) within 0.01",True,max abs diff 0.000000
 S19,workbook bridge residual is zero for scenarios 2 to 4,True,
 S19,workbook bridge components equal Python bridge within 0.01,True,max abs diff 0.000000
@@ -197,6 +197,7 @@ S19,a Targeted price change above the guardrail turns the control to REVIEW,True
 S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO', 'PASS', 'PASS', 'REVIEW', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
 S19,static sheets are labelled STATIC,True,
 S19,Live_Demo incremental improvement equals Summary Targeted margin change at baseline,True,"42,638.8"
+S19,SEG05_Rate_Build formula chain reproduces the Python rate indication,True,+31.5008%
 S19,Live_Demo shows baseline status and zero change,True,
 S19,Live_Demo bridge components add to the incremental improvement,True,
 S19,"elasticity 1.5 recalculates retention, premium, claims, expenses, margin and improvement",True,"{'retention': 0.6475, 'retained': 1989.12, 'fewer': 622.08, 'uplift': 0.050625, 'premium': 498039.324545, 'claims': 341809.960629787, 'expense': 212675.7973635, 'margin': -56446.4334482866, 'incremental': 38457.6603448865, 'price': 41466.7102815, 'volume': 13461.2694036677, 'adverse': -16470.3193402812, 'portfolio': 38457.6603448852}"

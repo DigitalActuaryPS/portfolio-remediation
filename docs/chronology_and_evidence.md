@@ -289,14 +289,14 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Objective:** Give underwriters an editable model that recalculates and agrees with the Python engine.
 - **Action:** openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.
 - **Code / file:** `src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx`
-- **Validation:** 16/16 checks passed. 2772 formulas, 0 errors; max difference to Python 0.000000.
+- **Validation:** 17/17 checks passed. 2780 formulas, 0 errors; max difference to Python 0.000000.
 - **Result:** Editable levers (retention, adverse selection, commission, expense, claims level, realisation, intended price change) flow through live formulas.
 - **Business meaning:** Lets a pricing or finance reviewer test the recommendation without Python.
 - **Limitations:** Static sheets (Segments, Sensitivities) do not recalculate. Cell inputs come from the Python pipeline.
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Deck and papers
-- **Logged (UTC):** 2026-10-25 09:04:45
+- **Logged (UTC):** 2026-10-25 13:48:55
 
 ## S20
 
@@ -310,7 +310,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** 
-- **Logged (UTC):** 2026-10-25 09:04:48
+- **Logged (UTC):** 2026-10-25 13:48:58
 
 ## S21
 
@@ -324,4 +324,4 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-25 09:04:49
+- **Logged (UTC):** 2026-10-25 13:48:58

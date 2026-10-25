@@ -24,66 +24,75 @@ const NOTES = D.notes;
 const SYN = "Conditional on synthetic commercial assumptions. Not observed results.";
 const mk = (title, tag, tagCol) => { const sl = pres.addSlide({ masterName: "CONTENT" }); TITLE(sl, title); if (tag) badge(sl, tag, 8.3, 0.12, 1.4, tagCol); return sl; };
 
-// ===== Seven main slides, actuarial monitoring-page style (title box, commentary box, grey chart panels). Numbers come from deck_data.json. =====
-const NAVY = "003781", BLUEC = "0066CC", SKY = "00A3E0", TINT = "EAF1FA", GREYT = "5B6B82", INK = "14233B", PANEL = "E6E8EB", YEL = "E8A100", TBLUE = "DCE9F7";
+// ===== Seven main slides, actuarial monitoring-page style (title box, commentary box, KPI summary, grey chart panels). Numbers come from deck_data.json. =====
+const NAVY = "003781", BLUEC = "0066CC", SKY = "00A3E0", TINT = "EAF1FA", GREYT = "5B6B82", INK = "14233B", PANEL = "EEF0F3", YEL = "E8A100", TBLUE = "DCE9F7";
 const X = D.ex; const imgw = (s, f, x, y, w, name, maxh) => { const d = X.images[f]; let h = w * d.h / d.w; if (maxh && h > maxh) { w = w * maxh / h; h = maxh; } s.addImage({ path: "outputs/charts/" + f + ".png", x, y, w, h, altText: name }); return h; };
 const FN = (s, t) => s.addText(t, { x: 0.35, y: 5.22, w: 8.8, h: 0.32, fontSize: 8, color: GREYT, isTextBox: true, margin: 0, valign: "top" });
-const hd = (t, sub, comm, ch) => { const sl = pres.addSlide({ masterName: "CONTENT" });
-  sl.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 0.2, w: 4.4, h: 0.95, fill: { color: TBLUE }, line: { color: TBLUE } });
-  sl.addText([{ text: t, options: { bold: true, fontSize: 17, color: NAVY, breakLine: true } }, { text: sub, options: { fontSize: 9.5, color: GREYT } }], { x: 0.5, y: 0.2, w: 4.15, h: 0.95, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
-  if (comm) { sl.addShape(pres.shapes.RECTANGLE, { x: 4.9, y: 0.2, w: 4.75, h: 0.95, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
-    sl.addText(comm.map((c, i) => ({ text: c, options: { bullet: true, breakLine: i < comm.length - 1 } })), { x: 5.0, y: 0.2, w: 4.55, h: 0.95, fontSize: ch || 9, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" }); }
+const HC = (t) => ({ text: t, options: { bold: true, fill: { color: NAVY }, color: "FFFFFF" } });
+const mkT = (head, rows) => [head.map(HC)].concat(rows.map((r) => r.map((c) => ({ text: c, options: { bold: false } }))));
+const tbl = (s, rows, x, y, w, colW, fs, rh) => s.addTable(rows, { x, y, w, colW, fontSize: fs || 9, fontFace: "Calibri", color: INK, fill: { color: "F9FAFB" }, border: { type: "solid", pt: 0.5, color: "FFFFFF" }, rowH: rh || 0.27 });
+const K1 = D.k;
+// header: title box | commentary box | KPI summary (portfolio level, repeated on every analytical slide)
+const hd = (t, sub, comm, o) => { o = o || {}; const sl = pres.addSlide({ masterName: "CONTENT" }); const tw = o.kpi === false ? 4.4 : 2.9;
+  sl.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 0.2, w: tw, h: 0.95, fill: { color: TBLUE }, line: { color: TBLUE } });
+  sl.addText([{ text: t, options: { bold: true, fontSize: o.kpi === false ? 17 : 13.5, color: NAVY, breakLine: true } }, { text: sub, options: { fontSize: 8.5, color: GREYT } }], { x: 0.47, y: 0.2, w: tw - 0.24, h: 0.95, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
+  const cx = 0.35 + tw + 0.1, cw = o.kpi === false ? 9.65 - cx : 3.5;
+  sl.addShape(pres.shapes.RECTANGLE, { x: cx, y: 0.2, w: cw, h: 0.95, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
+  sl.addText(comm.map((c, i) => ({ text: c, options: { bullet: o.kpi !== false, breakLine: i < comm.length - 1 } })), { x: cx + 0.08, y: 0.2, w: cw - 0.14, h: 0.95, fontSize: o.fs || 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
+  if (o.kpi !== false) { const kx = cx + cw + 0.1; sl.addTable(D.kpi_rows.map((r) => [{ text: r[0], options: { bold: false } }, { text: r[1], options: { bold: true } }]), { x: kx, y: 0.2, w: 9.65 - kx, colW: [1.7, 9.65 - kx - 1.7], fontSize: 7.5, fontFace: "Calibri", color: INK, fill: { color: "F9FAFB" }, border: { type: "solid", pt: 0.5, color: "C9D3E0" }, rowH: 0.19, margin: 0.03 }); }
   return sl; };
 const panel = (s, x, y, w, h) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: PANEL }, line: { color: PANEL } });
-const HC = (t) => ({ text: t, options: { bold: true, fill: { color: NAVY }, color: "FFFFFF" } });
-const mkT = (head, rows, o) => [head.map(HC)].concat(rows.map((r, ri) => r.map((c, ci) => ({ text: c, options: { bold: ci === 0 && o && o.boldFirst ? true : false } }))));
-const tbl = (s, rows, x, y, w, colW, fs, rh) => s.addTable(rows, { x, y, w, colW, fontSize: fs || 9, fontFace: "Calibri", color: INK, fill: { color: "F7F8FA" }, border: { type: "solid", pt: 0.5, color: "FFFFFF" }, rowH: rh || 0.27 });
+const box = (s, x, y, w, h, title, items, fs) => { s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: TINT }, line: { color: TINT } }); s.addText(title, { x: x + 0.12, y: y + 0.06, w: w - 0.24, h: 0.25, fontSize: 10.5, bold: true, color: NAVY, isTextBox: true, margin: 0 });
+  s.addText(items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1, paraSpaceAfter: 5 } })), { x: x + 0.12, y: y + 0.36, w: w - 0.24, h: h - 0.42, fontSize: fs || 10, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
 const TB = (rows, colW, fs) => ({ colW, fontSize: fs || 9.5, color: "1B1B1B", border: { type: "solid", pt: 0.5, color: "C9D3E0" } });
-const K1 = D.k;
 
-// 1 Case definition and data basis (no recommendation here: SEG05 is defined on slide 4)
-let s = hd("Case definition and data basis", "French motor portfolio, 2003 cohort | public data", ["Average rate indication " + K1.portfolio_ind + "; segment indications range " + K1.spread, "Simulated case on public data: not Allianz experience", "Commercial inputs are synthetic assumptions"]);
-panel(s, 0.35, 1.3, 4.5, 3.8); tbl(s, D.case_table, 0.5, 1.45, 4.2, [2.7, 1.5], 10, 0.38);
-panel(s, 5.0, 1.3, 4.65, 3.8); tbl(s, D.avail_table, 5.15, 1.45, 4.35, [1.9, 2.45], 10, 0.38);
-FN(s, "Frequency is per policy record. Premium is annual-basis, not earned. Claims are paid to date, not ultimate. AI-assisted work directed through iterative business and technical review (appendix A18)."); s.addNotes(NOTES[0]);
+// 1 Case context (content from the user's own slide; team and stakeholder plan added)
+let s = hd("Case context", "Self-directed case | public data", ["I would own the remediation decision process rather than treating pricing as the only solution."], { kpi: false, fs: 11 });
+box(s, 0.35, 1.3, 3.75, 1.5, "The situation", ["Self-directed case on public historical French motor data (2003). Not Allianz internal experience", "A portfolio can look adequate overall and still hide pricing imbalances"], 10);
+box(s, 0.35, 2.9, 3.75, 2.2, "My analytical task", ["Establish data quality and a reliable population", "Investigate claims experience", "Estimate technical cost and challenge deficiencies", "Compare actions and recommend the next management decision"], 10);
+panel(s, 4.2, 1.3, 5.45, 1.55); tbl(s, mkT(["Role", "Responsibility (proposed)"], [["Me (actuary)", "Own the remediation decision process: technical indication, credibility, options and recommendation"], ["Data analyst", "Build and reconcile policy, claims and premium data; produce exhibits and the monitoring refresh"], ["UW analyst", "Test segment definitions and rate, terms and distribution options with Underwriting and Product"]]), 4.28, 1.38, 5.29, [1.1, 4.19], 8, 0.33);
+panel(s, 4.2, 2.95, 5.45, 2.15); tbl(s, mkT(["Order", "Stakeholder", "What I do with them"], [["1", "Claims and Reserving", "Align on the reliability of the cost evidence"], ["2", "Pricing", "Challenge the technical indication"], ["3", "Underwriting and Product", "Assess rate, terms and distribution alternatives"], ["4", "Finance and Distribution", "Quantify retention and margin implications"], ["5", "Governance", "Obtain customer-value and management approvals"], ["6", "After implementation", "Monitor against agreed triggers; continue, amend or stop"]]), 4.28, 3.03, 5.29, [0.5, 1.6, 3.19], 8, 0.27);
+FN(s, "Roles and sequence are a proposed operating model for a simulated case; no team or stakeholder has agreed them. Commercial inputs are synthetic assumptions. AI-assisted work directed through iterative business and technical review (appendix A18)."); s.addNotes(NOTES[0]);
 
-// 2 Claims experience by coverage
-s = hd("Claims experience by coverage", "2003 cohort | paid to date", ["Third-party liability: " + K1.tpl_paid + " of paid amount", "Largest 1% of claims: " + K1.top1 + " of paid amount", "2004 held as exploratory: premium for a subset only, own-damage claims inconsistent with cover"]);
-const h2 = imgw(s, "s20_claims_exhibit", 0.35, 1.28, 9.3, "Claims by coverage and large-loss concentration", 3.15);
-tbl(s, mkT(["Policy records", "Claims", "Paid to date", "TPL share of paid", "Largest 1% of claims", "Capped at"], [[K1.policies, D.ex.claims_n, D.ex.paid_m, K1.tpl_paid, K1.top1, "30,000"]]), 0.35, 4.55, 9.3, [1.5, 1.2, 1.5, 1.7, 2.0, 1.4], 9, 0.26);
-FN(s, "Not available: policy exposure periods, earned premium, ultimate claims. Frequency is per policy record; premium is annual-basis, not earned; claims are paid to date."); s.addNotes(NOTES[1]);
+// 2 Claims experience: summary matrix by coverage + exhibit
+s = hd("Claims experience by coverage", "2003 cohort | paid to date", ["TPL: " + K1.tpl_paid + " of paid amount; largest 1% of claims: " + K1.top1, "Windscreen: 35% of claims, 8% of paid amount", "2004 exploratory only: premium for a subset"]);
+panel(s, 0.35, 1.28, 9.3, 1.95); tbl(s, D.cov_table, 0.42, 1.32, 9.16, [1.3, 0.9, 1.3, 1.2, 1.1, 1.8, 1.56], 7.5, 0.19);
+imgw(s, "s20_claims_exhibit", 0.35, 3.3, 9.3, "Claims by coverage and large-loss concentration", 1.88);
+FN(s, "Premium is annual basis as recorded, not earned. Paid / premium is not a loss ratio: claims are paid to date, not ultimate; Other has no premium component and is excluded from the total ratio. No exposure periods or reserves are available."); s.addNotes(NOTES[1]);
 
-// 3 Technical pricing and model performance
-s = hd("Technical pricing and model performance", "SEG05 worked example | held-out 30% of policyholders", ["SEG05 required premium " + K1.seg05_req + " vs current " + K1.seg05_cur, "Frequency model explains " + K1.dev_expl + " of deviance", "Overall held-out A/E " + K1.test_ae]);
-panel(s, 0.35, 1.3, 4.95, 3.8); tbl(s, D.chain_table, 0.45, 1.4, 4.75, [2.55, 0.95, 1.25], 8.5, 0.34);
-const h3 = imgw(s, "s20_decile_ae", 5.4, 1.3, 4.25, "Held-out A/E by predicted cost decile", 2.45);
-panel(s, 5.4, 1.3 + h3 + 0.1, 4.25, 3.8 - h3 - 0.1); tbl(s, mkT(["Model fit", "Value"], [["Overall held-out A/E", K1.test_ae], ["Mean of repeated splits (sd)", K1.rep_mean + " (" + K1.rep_sd + ")"], ["Frequency deviance explained", K1.dev_expl]]), 5.5, 1.4 + h3 + 0.1, 4.05, [2.8, 1.25], 8.5, 0.25);
-FN(s, "Loadings are synthetic: commission 20%, variable expense 10%, margin 5%, fixed expense 25 per policy; development factors assumed. Frequency is per policy record (no exposure data)."); s.addNotes(NOTES[2]);
+// 3 Rating factors and model performance (rate build steps are in Excel: SEG05_Rate_Build)
+s = hd("Rating factor and model performance", "Held-out 30% of policyholders", ["Overall held-out A/E " + K1.test_ae + "; frequency model explains " + K1.dev_expl + " of deviance", "Bands with few policies are noisy: read A/E with the policy count"]);
+imgw(s, "s20_rating_factors", 0.35, 1.28, 5.4, "Held-out actual vs expected claim frequency by rating factor", 3.9);
+const h3 = imgw(s, "s20_decile_ae", 5.85, 1.28, 3.8, "Held-out A/E by predicted cost decile", 2.45);
+panel(s, 5.85, 1.28 + h3 + 0.08, 3.8, 3.9 - h3 - 0.08); tbl(s, mkT(["Model fit", "Value"], [["Overall held-out A/E", K1.test_ae], ["Mean of repeated splits (sd)", K1.rep_mean + " (" + K1.rep_sd + ")"], ["Frequency deviance explained", K1.dev_expl]]), 5.93, 1.36 + h3 + 0.08, 3.64, [2.5, 1.14], 8.5, 0.25);
+FN(s, "A/E = actual / expected claims (TPL, windscreen, damage, theft). Loadings are synthetic; frequency is per policy record (no exposure data). The step-by-step rate build is in the Excel model (SEG05_Rate_Build)."); s.addNotes(NOTES[2]);
 
 // 4 Segmentation and credibility
-s = hd("Segmentation and credibility", "12-leaf decision tree | 90% intervals", ["SEG05 = bonus-malus 50 (maximum no-claims discount) and vehicle class Cheaper (second-lowest of nine)", K1.seg05_pol + " policy records, 406 claims", "Validation splits overlap and come from one year"], 8.5);
-const h4 = imgw(s, "s20_segment_indications", 0.35, 1.3, 5.7, "Segment rate indications with intervals", 3.8);
-panel(s, 6.15, 1.3, 3.5, 2.2); tbl(s, D.seg05_table, 6.22, 1.35, 3.36, [2.3, 1.06], 8.5, 0.205);
-panel(s, 6.15, 3.58, 3.5, 1.52); tbl(s, D.sens_table, 6.22, 3.62, 3.36, [2.46, 0.9], 8, 0.22);
-FN(s, "Z = min(1, sqrt(claims / 1,082)); 1,082 is the limited-fluctuation benchmark for claim counts (conventional judgement). Z is a weight on observed experience, not the probability that the indication is correct. Interval reflects claims noise only. Detail: " + K1.ref_cred + ", " + K1.ref_bundles + "."); s.addNotes(NOTES[3]);
+s = hd("Segmentation and credibility", "12-leaf decision tree | 90% intervals", ["SEG05 = bonus-malus 50 and vehicle class Cheaper (second-lowest of nine)", K1.seg05_pol + " policy records, 406 claims. Portfolio average indication " + K1.portfolio_ind + "; segments " + K1.spread]);
+const h4 = imgw(s, "s20_segment_indications", 0.35, 1.28, 5.7, "Segment rate indications with intervals", 3.0);
+s.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 4.33, w: 5.7, h: 0.82, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
+s.addText([{ text: "What segment analysis means: ", options: { bold: true } }, { text: "group policies that share the same rating traits (here bonus-malus level and vehicle class), then compare what each group pays with what its claims are expected to cost. A decision tree finds the groups, so they are not hand-picked. Groups with few claims lean more on the model (credibility)." }], { x: 0.45, y: 4.33, w: 5.5, h: 0.82, fontSize: 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
+panel(s, 6.15, 1.28, 3.5, 2.2); tbl(s, D.seg05_table, 6.22, 1.33, 3.36, [2.3, 1.06], 8.5, 0.205);
+panel(s, 6.15, 3.56, 3.5, 1.58); tbl(s, D.sens_table, 6.22, 3.6, 3.36, [2.46, 0.9], 8, 0.22);
+FN(s, "Z = min(1, sqrt(claims / 1,082)); 1,082 is the limited-fluctuation benchmark for claim counts (conventional judgement). Z is a weight on observed experience, not the probability that the indication is correct. Interval reflects claims noise only. Validation splits overlap and come from one year of data. Detail: " + K1.ref_cred + ", " + K1.ref_bundles + "."); s.addNotes(NOTES[3]);
 
 // 5 Strategy comparison
-s = hd("Strategy comparison", "Incremental margin vs no action | one renewal cycle", ["Full technical: rate cuts " + K1.full_dec + ", increases " + K1.full_inc, "Blended: " + K1.blended_evid + " of its price change is in segments passing the reliability screen", "Targeted: positive in every one-at-a-time sensitivity tested"]);
+s = hd("Strategy comparison", "Incremental margin vs no action | one cycle", ["Full: rate cuts " + K1.full_dec + ", increases " + K1.full_inc, "Blended: " + K1.blended_evid + " of price change in reliable segments", "Targeted: positive in every one-at-a-time sensitivity"]);
 imgw(s, "s20_strategy", 0.35, 1.3, 4.6, "Strategy comparison", 3.8);
 panel(s, 5.05, 1.3, 4.6, 1.85); tbl(s, D.strat_small, 5.15, 1.4, 4.4, [1.2, 1.1, 1.0, 1.1], 9, 0.36);
 panel(s, 5.05, 3.25, 4.6, 1.85); tbl(s, mkT(["Evidence rule", "Value"], [["Evidence-share threshold", "50%: management judgement, not an actuarial fact"], ["Blended passes only if threshold is below", "about " + K1.blended_evid], ["Threshold register", K1.ref_thr]]), 5.15, 3.35, 4.4, [1.9, 2.5], 9, 0.4);
 FN(s, "Conditional on synthetic assumptions, one renewal cycle. Not realised gains."); s.addNotes(NOTES[4]);
 
 // 6 Commercial impact
-s = hd("Commercial impact: SEG05 Targeted", "One renewal cycle | retention scenario", ["Incremental margin " + K1.gain_exact + " vs no action (conditional)", "Retention falls to " + K1.ret1 + " (base " + K1.ret0 + "): about " + K1.lost + " fewer policies", "SEG05 margin " + K1.m_before + " to " + K1.m_after + ": still loss-making", "Volume effect is positive only because SEG05 is modelled as loss-making"], 8.5);
+s = hd("Commercial impact: SEG05 Targeted", "One renewal cycle | retention scenario", ["Incremental margin " + K1.gain_exact + " vs no action (conditional)", "Retention falls to " + K1.ret1 + " from " + K1.ret0 + ": about " + K1.lost + " fewer policies", "SEG05 margin " + K1.m_before + " to " + K1.m_after + ": still loss-making"]);
 panel(s, 0.35, 1.3, 4.7, 2.55); tbl(s, D.econ_table, 0.45, 1.38, 4.5, [2.0, 1.0, 1.5], 8.5, 0.27);
 imgw(s, "s20_bridge", 5.15, 1.3, 4.5, "Margin bridge", 2.55);
 s.addShape(pres.shapes.RECTANGLE, { x: 0.35, y: 3.97, w: 9.3, h: 1.15, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
-s.addText([{ text: "Assumed, not observed: ", options: { bold: true } }, { text: "base retention " + K1.ret0 + "; elasticity 1.0; adverse-selection factor 0.25; realisation 90% of the intended step (achieved rate 13.5%). ", options: { breakLine: true } }, { text: "Technical versus commercial: ", options: { bold: true } }, { text: "the technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection.", options: {} }], { x: 0.5, y: 3.97, w: 9.0, h: 1.15, fontSize: 9.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
+s.addText([{ text: "Assumed, not observed: ", options: { bold: true } }, { text: "base retention " + K1.ret0 + "; elasticity 1.0; adverse-selection factor 0.25; realisation 90% of the intended step (achieved rate 13.5%). The volume effect is positive only because SEG05 is modelled as loss-making. ", options: { breakLine: true } }, { text: "Technical versus commercial: ", options: { bold: true } }, { text: "the technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection.", options: {} }], { x: 0.5, y: 3.97, w: 9.0, h: 1.15, fontSize: 9.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
 FN(s, "A +15% step is a proposed ceiling, not an approved rate. Hypothetical outcomes, not realised."); s.addNotes(NOTES[5]);
 
-// 7 Recommendation and next steps (first place the recommendation appears: SEG05 is defined on slide 4)
-s = hd("Recommendation and next steps", "Pilot design | controls | relevance", ["Approve validation and pilot design, not an immediate rate increase", "SEG05 (" + K1.seg_name.toLowerCase() + "): blended indication " + K1.seg05_blend, "No controlled pilot has been run; nothing here is an approved price"], 9);
+// 7 Recommendation and next steps
+s = hd("Recommendation and next steps", "Pilot design | controls | relevance", ["Approve validation and pilot design, not an immediate rate increase", "SEG05 blended indication " + K1.seg05_blend, "No controlled pilot has been run; no approved price"], { fs: 8.5 });
 panel(s, 0.35, 1.3, 4.6, 3.8); tbl(s, mkT(["Step", "Activity"], [["1", "Validate exposure, ultimate claims, costs and model assumptions"], ["2", "Specify the intervention; secure commercial and fair-value approvals"], ["3", "Run a controlled test only after authorisation"], ["4", "Monitor retention, achieved rate, risk mix, emerging claims, customer outcomes"], ["5", "Expand, revise or stop on the evidence"]]), 0.45, 1.4, 4.4, [0.5, 3.9], 9, 0.55);
 panel(s, 5.05, 1.3, 4.6, 1.95); tbl(s, mkT(["Control", "Trigger"], [["Do not proceed", "Earned exposure and ultimate claims put the gap below the first step or below zero"], ["Pause", "Renewal 10 points below plan, or claims 15% above expected for two quarters"], ["Stop", "Any breach of applicable pricing, fair-value, product-governance or other regulatory requirements"]]), 5.12, 1.38, 4.46, [1.0, 3.46], 8, 0.4);
 panel(s, 5.05, 3.33, 4.6, 1.77); tbl(s, mkT(["Allianz Partners UK travel", "Same chain, new data"], [["Cost adequacy", "By benefit (medical, cancellation) and partner"], ["Risk mix", "Destination, age, trip length; large medical claims"], ["Needs", "Earned premium, trip exposure, ultimate claims. This motor dataset holds no UK travel experience"]]), 5.12, 3.4, 4.46, [1.5, 2.96], 8, 0.4);

@@ -2,14 +2,14 @@
 import json
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt, matplotlib.ticker, matplotlib.patches
 from matplotlib import rcParams
 from src.common import ROOT, TAB, CHT, SEG05_LABEL
 
-PANEL = "#E6E8EB"  # grey chart panel, as in the reference pages
+PANEL = "#EEF0F3"  # grey chart panel, as in the reference pages
 NAVY, BLUE, SKY, GREY, LGREY, AMB, RED, INK = "#003781", "#0066CC", "#00A3E0", "#5B6B82", "#E9EDF2", "#E8A100", "#C0392B", "#14233B"
 rcParams.update({"font.family": ["Liberation Sans", "DejaVu Sans"], "font.size": 10, "axes.edgecolor": "#9AA7B8", "axes.linewidth": 0.8, "axes.spines.top": False, "axes.spines.right": False,
-                 "axes.titlesize": 11, "axes.titleweight": "bold", "axes.titlecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "figure.facecolor": PANEL, "axes.facecolor": PANEL, "axes.grid": True, "grid.color": "white", "grid.linewidth": 0.9, "axes.axisbelow": True, "axes.spines.left": False, "axes.spines.bottom": False, "legend.facecolor": PANEL})
+                 "axes.titlesize": 11, "axes.titleweight": "bold", "axes.titlecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "figure.facecolor": PANEL, "axes.facecolor": PANEL, "axes.grid": True, "grid.color": "white", "grid.linewidth": 1.1, "axes.axisbelow": True, "axes.spines.left": False, "axes.spines.bottom": False, "legend.facecolor": PANEL})
 OUT = CHT
 
 
@@ -24,12 +24,12 @@ def run():
     # ---- Exhibit 1: claims by coverage (share of claims vs share of paid) + concentration curve -------------------------------
     g = pd.read_csv(TAB / "s06_by_guarantee_2003.csv"); c = pd.read_parquet(ROOT / "data/processed/claims.parquet"); c = c[c.Year == 2003].copy()
     pay = np.sort(c.Payment.values.astype(float))[::-1]; cum = np.cumsum(pay) / pay.sum(); n = len(pay)
-    fig, ax = plt.subplots(1, 2, figsize=(9.6, 3.5), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=0.22))
+    fig, ax = plt.subplots(1, 2, figsize=(9.6, 2.7), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=0.22))
     a = ax[0]; x = np.arange(len(g)); w = 0.38
     a.bar(x - w / 2, g.pct_claims, w, color=SKY, label="Share of claim count"); a.bar(x + w / 2, g.pct_paid, w, color=NAVY, label="Share of paid amount")
     for i, r in g.iterrows():
         a.text(i - w / 2, r.pct_claims + 1, f"{r.pct_claims:.0f}%", ha="center", fontsize=8.5, color=INK); a.text(i + w / 2, r.pct_paid + 1, f"{r.pct_paid:.0f}%", ha="center", fontsize=8.5, color=NAVY, fontweight="bold")
-    a.set_xticks(x); a.set_xticklabels([f"{r.Guarantee}\nn={int(r.claims):,}\navg {r['mean']:,.0f}" for _, r in g.iterrows()], fontsize=7.8); a.set_ylim(0, 80); a.set_ylabel("% of 2003 total"); a.legend(frameon=False, fontsize=8.5, loc="upper right")
+    a.set_xticks(x); a.set_xticklabels([f"{r.Guarantee}\nn={int(r.claims):,}\navg {r['mean']:,.0f}" for _, r in g.iterrows()], fontsize=7); a.set_ylim(0, 85); a.set_ylabel("% of 2003 total"); a.legend(frameon=False, fontsize=8.5, loc="upper right")
     a.set_title("Claim count and paid amount by coverage", loc="left", fontsize=10)
     b = ax[1]; px = np.arange(1, n + 1) / n * 100
     b.plot(px, cum * 100, color=NAVY, lw=2); b.plot([0, 100], [0, 100], color="#9AA7B8", lw=1, ls="--")
@@ -78,6 +78,28 @@ def run():
     ax.set_xticks(range(len(steps) + 1)); ax.set_xticklabels([l for l, _ in steps] + ["Incremental\nmargin"], fontsize=8.5); ax.axhline(0, color=INK, lw=0.8); ax.set_ylim(0, 62)
     ax.set_ylabel("Thousand"); ax.set_title("SEG05 Targeted: incremental margin bridge", loc="left", fontsize=10)
     S["bridge"] = save(fig, "s20_bridge"); S["bridge_total"] = float(cum_)
+    # ---- Exhibit 6: held-out actual vs expected claim frequency by crucial rating factor (4 panels, like the reference factor pages) ----
+    an = pd.read_parquet(ROOT / "data/processed/analysis_2003.parquet"); tt = pd.read_parquet(ROOT / "data/processed/s09_test_predictions.parquet").merge(an, on="IDpol")
+    tt["exp"] = tt[["expN_TPL", "expN_Windscreen", "expN_Damage", "expN_Theft"]].sum(axis=1); tt["act"] = tt[["actN_TPL", "actN_Windscreen", "actN_Damage", "actN_Theft"]].sum(axis=1)
+    facs = [("Driver age band", "AgeBand", ["18-24", "25-29", "30-39", "40-49", "50-59", "60+"]), ("Bonus-malus band", "BMBand", ["50", "51-59", "60-69", "70-79", "80-99", "100+"]),
+            ("Vehicle price class", "VehClassGrp", ["Cheapest", "Cheaper", "Cheap", "Medium low", "Medium", "Medium high+"]), ("Vehicle age band (years)", "VehAgeBand", ["0-2", "3-5", "6-9", "10-14", "15+"])]
+    fig, axs = plt.subplots(2, 2, figsize=(6.6, 4.7), gridspec_kw=dict(hspace=0.7, wspace=0.42)); fac_ae = {}
+    for axx, (ttl, col, order) in zip(axs.ravel(), facs):
+        g = tt.groupby(col, observed=True).agg(n=("IDpol", "size"), exp=("exp", "sum"), act=("act", "sum")).reindex(order); g["fe"] = g.exp / g.n; g["fa"] = g.act / g.n; xx = np.arange(len(g))
+        axx.bar(xx, g.n, color=SKY, width=0.62, alpha=0.55); axx.set_ylim(0, g.n.max() * 1.55); axx.set_xticks(xx); axx.set_xticklabels(order, fontsize=6.3, rotation=(28 if col == "VehClassGrp" else 0), ha=("right" if col == "VehClassGrp" else "center")); axx.tick_params(axis="y", labelsize=6.5); axx.set_ylabel("Policy records", fontsize=6.8)
+        a2_ = axx.twinx(); a2_.grid(False); a2_.spines["right"].set_visible(True); a2_.spines["right"].set_color("#9AA7B8")
+        a2_.plot(xx, g.fe, color=NAVY, marker="o", ms=3, lw=1.4, label="Expected (model)"); a2_.plot(xx, g.fa, color=AMB, marker="o", ms=3, lw=1.4, label="Actual")
+        a2_.set_ylim(0, max(g.fe.max(), g.fa.max()) * 1.45); a2_.tick_params(axis="y", labelsize=6.5); a2_.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        for xi, (e_, a_) in enumerate(zip(g.exp, g.act)): a2_.text(xi, max(g.fe.max(), g.fa.max()) * 1.32, f"{a_/e_:.2f}", ha="center", fontsize=6.2, color=INK)
+        axx.set_title(ttl, loc="left", fontsize=8); fac_ae[col] = {str(k_): float(v_) for k_, v_ in (g.act / g.exp).items()}
+    h_, l_ = a2_.get_legend_handles_labels(); fig.legend(h_ + [matplotlib.patches.Patch(color=SKY)], l_ + ["Policy records (A/E printed above each band)"], loc="upper center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, 1.02))
+    S["factors"] = save(fig, "s20_rating_factors"); S["factor_ae"] = fac_ae
+    gg = pd.read_csv(TAB / "s06_by_guarantee_2003.csv"); pc = pd.read_csv(TAB / "s10_premium_components.csv").set_index("component").premium
+    covp = {"TPL": float(pc["PremTPLM"] + pc["PremTPLV"]), "Damage": float(pc["PremDamAll"]), "Windscreen": float(pc["PremWindscreen"]), "Theft": float(pc["PremTheft"]), "Fire": float(pc["PremFire"])}
+    mat = []; ptot = sum(covp.values()); paid_tot = float(gg.paid.sum()); paid_cov = float(gg[gg.Guarantee.isin(covp)].paid.sum())
+    for r_ in gg.itertuples():
+        pr_ = covp.get(r_.Guarantee); mat.append([r_.Guarantee, int(r_.claims), float(r_.paid), float(r_.mean), float(r_.pct_paid), pr_, (float(r_.paid) / pr_ if pr_ else None)])
+    S["matrix"] = mat; S["matrix_total"] = [int(gg.claims.sum()), paid_tot, paid_tot / gg.claims.sum(), 100.0, ptot, paid_cov / ptot]
     json.dump(S, open(ROOT / "outputs" / "reports" / "exhibits.json", "w"), indent=1); print("exhibits", list(S))
 
 

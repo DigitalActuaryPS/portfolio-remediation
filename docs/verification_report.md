@@ -15,7 +15,7 @@
 | Credibility: Z = min(1, sqrt(406 / 1,082)) | 0.613; blend +31.5% | equals code (`step11_technical_pricing.py`) and segment table |
 | Strategy margins vs no action (Full, Targeted, Blended) | -266,663.7; +42,638.8; +124,684.2 | workbook equals Python engine |
 | Targeted bridge: price, volume, adverse selection | +45,789.5; +8,974.2; -12,124.9 = +42,638.8 | sums to incremental margin |
-| Pipeline checks | 248 of 248 pass | no failures |
+| Pipeline checks | 249 of 249 pass | no failures |
 
 ## 2. Workbook recalculation and demonstration checks
 

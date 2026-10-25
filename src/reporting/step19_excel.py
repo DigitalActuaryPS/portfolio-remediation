@@ -392,7 +392,28 @@ def build(path, demo_base=None):
     wd.column_dimensions["A"].width = 74; wd.column_dimensions["B"].width = 18; wd.column_dimensions["C"].width = 24; wd.column_dimensions["D"].width = 14; wd.column_dimensions["E"].width = 78
     wd.sheet_properties.tabColor = "1BAF7A"; wd.freeze_panes = "A5"
     for nm_, col_ in (("Summary", "1BAF7A"), ("Cells", "1BAF7A"), ("Assumptions", "2A78D6"), ("Scenario_Inputs", "2A78D6")): wb[nm_].sheet_properties.tabColor = col_
-    order = ["README", "Summary", "Live_Demo", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
+    # ---------------- SEG05_Rate_Build: step-by-step technical rate indication, live formulas (moved out of the slides) ----------------
+    tp_ = pd.read_parquet(ROOT / "data/processed/technical_pricing_2003.parquet"); sc_ = pd.read_parquet(ROOT / "data/processed/scored_2003.parquet"); sc_ = sc_[sc_.Year == 2003]
+    x_ = tp_[tp_.segment == SEGID].merge(sc_, on="IDpol"); mf_ = [c for c in sc_.columns if c.startswith("mu_f_")]
+    nn_ = len(x_); fr_ = float(x_[mf_].sum(axis=1).mean()); capc_ = float(x_.cost_capped_total.sum()); sev_ = capc_ / float(x_[mf_].sum().sum()); devc_ = float(x_.claims_dev_model.sum()); obs_ = float(x_.claims_dev_observed.sum())
+    clm_ = int(seg.set_index("segment").loc[SEGID, "claims"]) if "claims" in seg.columns else int(pd.read_csv(TAB / "s11_segment_indications.csv").set_index("segment").loc[SEGID, "claims"])
+    PP_ = AS["pricing"]; wr = wb.create_sheet("SEG05_Rate_Build")
+    wr["A1"] = f"{SEGID} technical rate indication, built step by step (LIVE formulas on the blue inputs). Conditional on synthetic loadings and assumed development. Not an approved rate."; wr["A1"].font = Font(name=F, bold=True, size=13)
+    hdr(wr, 3, ["Step", "Value", "Type", "Logic"])
+    rb = [("Policy records in segment", nn_, "Input (Python)", "Claims-testable 2003 records", NUM), ("Claims in segment", clm_, "Input (Python)", "Observed claim count", NUM),
+          ("Frequency: expected claims per policy record", fr_, "Input (Python GLM)", "Mean of summed frequency-model predictions", "0.0000"), ("Severity: mean capped cost per claim", sev_, "Input (Python GLM)", "Capped at 30,000", NUM),
+          ("Capped expected cost", "=B4*B6*B7", "Formula", "Policies x frequency x severity", NUM), ("Large-loss load and development factor", devc_ / capc_, "Input (assumed)", "Synthetic development and large-loss load", "0.0000"),
+          ("Modelled claims cost (developed)", "=B8*B9", "Formula", "Capped cost x factor", NUM), ("Observed claims cost (developed)", obs_, "Input (Python)", "Segment's own experience, same development", NUM),
+          ("Full-credibility claim count", 1082, "Input (judgement)", "(1.645 / 0.05)^2, conventional benchmark", NUM), ("Credibility Z", "=MIN(1,SQRT(B5/B12))", "Formula", "min(1, sqrt(claims / benchmark))", "0.000"),
+          ("Blended claims cost", "=B13*B11+(1-B13)*B10", "Formula", "Z x observed + (1 - Z) x modelled", NUM), ("Fixed expense per policy", float(PP_["fixed_expense_per_policy"]), "Input (synthetic)", "", NUM),
+          ("Claims plus fixed expense", "=B14+B15*B4", "Formula", "", NUM), ("Commission rate", float(PP_["commission_rate"]), "Input (synthetic)", "", PCT), ("Variable expense rate", float(PP_["variable_expense_rate"]), "Input (synthetic)", "", PCT),
+          ("Target margin", float(PP_["target_margin"]), "Input (synthetic)", "", PCT), ("Required premium", "=B16/(1-B17-B18-B19)", "Formula", "Divide by (1 - commission - variable expense - margin)", NUM),
+          ("Current premium (annual basis, not earned)", float(x_.basis_premium.sum()), "Input (Python)", "Claims-testable basis", NUM), ("RATE INDICATION", "=B20/B21-1", "Formula", "Required / current - 1", "+0.0%;-0.0%"),
+          ("Python result (static)", float(seg.set_index("segment").loc[SEGID, "ind_blended"]) if "ind_blended" in seg.columns else float(pd.read_csv(TAB / "s11_segment_indications.csv").set_index("segment").loc[SEGID, "ind_blended"]), "Static", "Published value for reconciliation", "+0.0%;-0.0%"), ("Difference (should be zero)", "=B22-B23", "Check", "", "0.0000%")]
+    for i, (a_, v_, t_, n_, f2) in enumerate(rb, 4):
+        wr.cell(i, 1, a_).font = BOLD if a_ in ("RATE INDICATION", "Required premium") else BLK; c = wr.cell(i, 2, v_); c.number_format = f2; c.font = GRN if t_.startswith("Input") else BLK; wr.cell(i, 3, t_).font = BLK; wr.cell(i, 4, n_).font = BLK
+    wr.column_dimensions["A"].width = 52; wr.column_dimensions["B"].width = 16; wr.column_dimensions["C"].width = 20; wr.column_dimensions["D"].width = 60; wr.sheet_properties.tabColor = "1BAF7A"
+    order = ["README", "Summary", "Live_Demo", "SEG05_Rate_Build", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
     wb._sheets = [wb[n] for n in order if n in wb.sheetnames]
     wb.active = 1
     meta["checks_rows"] = (4, last_chk); meta["ladder_rows"] = (32, 37); meta["seg"] = SEGID
@@ -483,6 +504,7 @@ def run():
     ck.add("static sheets are labelled STATIC", all(str(wb[n].cell(1, 1).value).startswith("STATIC") for n in ("Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan")))
     # ---- live demo checks: elasticity 1.0 -> 1.5, adverse selection 0.25 -> 0.50, and reset ----------------------------------------------------
     ld_ = wb["Live_Demo"]; ck.add("Live_Demo incremental improvement equals Summary Targeted margin change at baseline", abs(ld_["B24"].value - s["D15"].value) < 0.01 and abs(ld_["B28"].value - s["D15"].value) < 0.01, f"{ld_['B24'].value:,.1f}")
+    rbw = wb["SEG05_Rate_Build"]; ck.add("SEG05_Rate_Build formula chain reproduces the Python rate indication", abs(rbw["B24"].value) < 1e-9 and abs(rbw["B22"].value - rbw["B23"].value) < 1e-9, f"{rbw['B22'].value:+.4%}")
     ck.add("Live_Demo shows baseline status and zero change", str(ld_["A3"].value).startswith("STATUS: AT PUBLISHED BASELINE") and abs(ld_["D24"].value) < 1e-6)
     ck.add("Live_Demo bridge components add to the incremental improvement", abs(ld_["B25"].value + ld_["B26"].value + ld_["B27"].value - ld_["B24"].value) < 0.01)
     el_row = [f"B{r}" for r in range(2, 40) if str(wa_["Assumptions"].cell(r, 1).value).startswith("Elasticity")][0]; ad_row = [f"B{r}" for r in range(2, 40) if str(wa_["Assumptions"].cell(r, 1).value).startswith("Adverse selection")][0]
