@@ -2675,6 +2675,21 @@
     }
   },
   "S19": {
+    "demo_retention_minus10": {
+      "retention": 0.615,
+      "retained": 1889.28,
+      "fewer": 414.72,
+      "uplift": 0.03375,
+      "premium": 473041.21173,
+      "claims": 319438.934861098,
+      "expense": 203928.363519,
+      "margin": -50326.0866500982,
+      "incremental": 37930.4666968192,
+      "price": 39385.369611,
+      "volume": 8974.17960244515,
+      "adverse": -10429.0825166259,
+      "portfolio": 37930.4666968195
+    },
     "demo_elasticity_1_5": {
       "retention": 0.6475,
       "retained": 1989.12,
@@ -2703,7 +2718,7 @@
   },
   "S20": {
     "file": "presentation/portfolio_remediation_deck.pptx",
-    "slides": 25,
+    "slides": 7,
     "main_slides": 7
   },
   "S21": {

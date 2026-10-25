@@ -24,7 +24,7 @@ This is a self-directed, simulated underwriting portfolio review. It uses anonym
 | Recommendation | SEG05 (best-bonus drivers in cheaper vehicles) is a priority candidate for additional validation and controlled pilot design. A first step of at most 15% is a proposed ceiling, not an approved or implementation decision. Hold everything else; review the three credible surplus segments separately for fair value. |
 | What does the scenario assume? | SEG05 retention falls from 85% to about 71.5% (about 415 fewer policies, -16%). The +43k conditional gain is +45.8k price, +9.0k fewer loss-making policies and -12.1k adverse selection. All synthetic, not evidence about customer behaviour. |
 | Is SEG05 stable? | Recovered in 16 of 16 development/validation splits (models and tree fitted on 70% of policyholders, evaluated on the other 30%); validation observed gap median +35%. That is stability within one year, not future-year evidence. |
-| Can the gap disappear? | Yes. Reserving plus expense changes together give -6%; all three assumption bundles give -10% (appendix A7). |
+| Can the gap disappear? | Yes. Reserving plus expense changes together give -6%; all three assumption bundles give -10% (docs/technical_appendix.md, A7). |
 | Why not the full +32%? | +15% is a proposed first-step ceiling. Retention is not measured. Margin still rises above it in the model, so the remaining gap is a later decision. |
 | Why not Blended? | Higher point estimate, but 39% of its price change sits in credible segments against a 50% judgement threshold. Selected only below about 39%. |
 | Is the 0.88 held-out A/E a problem? | The original holdout over-predicted; repeated splits average close to 1 (0.99), so sampling variability is material. Bias is not excluded: validation shows the model's risk spread is compressed (slope about 1.5). A slope adjustment failed its pre-set threshold as a base-case change. The G2 criteria on the single split remain failed and are reported. |
@@ -39,7 +39,7 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | `docs/executive_recommendation.md` | Decision paper (start here) |
 | `docs/model_challenge_and_calibration_report.md`, `scenario_sensitivity_report.md`, `surplus_segments_fair_value.md`, `speaker_notes_and_qa.md`, `change_log.md` | Model challenge, ladder and threshold stress, fair-value review, interview notes, findings revised |
 | `docs/` | Charter, evidence chronology, data quality, assumptions, claims diagnosis, model validation, pricing adequacy, remediation strategy, commercial impact, risks, governance and RACI, UK travel transfer, limitations, requirements matrix |
-| `presentation/portfolio_remediation_deck.pptx` | 7 main slides with speaker notes, plus 18 appendix slides |
+| `presentation/portfolio_remediation_deck.pptx` | 7 slides with speaker notes (technical appendix is in `docs/technical_appendix.md`) |
 | `docs/excel_demo_guide.md` | One-page guide to the live Excel demonstration (Live_Demo sheet, elasticity input Assumptions!B4) |
 | `excel/portfolio_remediation_model.xlsx` sheet `SEG05_Rate_Build` | Step-by-step SEG05 technical rate indication as live formulas (not on the slides) |
 | `docs/verification_report.md` | Numerical, render and workbook checks for the seven-slide deck and Excel demo |

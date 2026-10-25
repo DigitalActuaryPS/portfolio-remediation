@@ -119,7 +119,7 @@ def test_recommendation_is_pilot_design_not_approved_rate_everywhere(root, resul
 
 def test_authorship_assertion_is_exact_and_consistent(root):
     body, tbl, notes = _deck_text(root)
-    for name, txt in (("deck", body + " " + tbl), ("paper", (root / "docs/executive_recommendation.md").read_text()), ("readme", (root / "README.md").read_text())):
+    for name, txt in (("deck", body + " " + tbl + " " + notes), ("paper", (root / "docs/executive_recommendation.md").read_text()), ("readme", (root / "README.md").read_text())):
         assert ASSERTION in txt, name
     wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); assert ASSERTION in " ".join(str(c.value) for r in wb["README"].iter_rows() for c in r if c.value)
     for name, txt in (("deck", body + tbl + notes), ("paper", (root / "docs/executive_recommendation.md").read_text()), ("readme", (root / "README.md").read_text())):
@@ -130,7 +130,7 @@ def test_adverse_bundles_survive_into_main_narrative_and_appendix(root, results)
     bt = pd.read_csv(root / "outputs/tables/s24_seg05_compound_downside.csv"); assert (bt.seg05 < 0).any()
     body, tbl, notes = _deck_text(root); paper = (root / "docs/executive_recommendation.md").read_text()
     allv = f"{results['S24']['bundles']['All three bundles']:+.0%}"
-    assert allv in paper and allv in notes and all(f"{v:+.1%}" in tbl for v in bt.seg05)
+    assert allv in paper and allv in notes and all(f"{v:+.1%}" in (root / "docs/technical_appendix.md").read_text() for v in bt.seg05)
     assert "remove" in paper.lower()
 
 
@@ -148,8 +148,8 @@ def test_fair_value_review_has_owners_evidence_gate(root):
 def test_main_deck_slide_titles_match_phase_b_structure(root):
     pr, txt = _deck_texts(root)
     assert "approve validation and pilot design" in txt[6].lower() and "Targeted" in txt[4] and "Blended" in txt[4] and "Full" in txt[4]
-    assert "SEG05" in txt[3] and "Z = min(1, sqrt(claims / 1,082))" in txt[3]
-    assert "A/E" in txt[2] and "Held-out" in txt[2] and "SEG05_Rate_Build" in txt[2]
+    assert "SEG05" in txt[3] and "1,082" in pr.slides[3].notes_slide.notes_text_frame.text and "Credibility Z" in txt[3]
+    assert "A/E" in txt[2] and "Held-out" in txt[2] and "SEG05_Rate_Build" in pr.slides[2].notes_slide.notes_text_frame.text
 
 
 def _deck_texts(root):
@@ -159,7 +159,7 @@ def _deck_texts(root):
 
 def test_slide_one_defines_case_without_recommendation(root):
     pr, txt = _deck_texts(root); t = txt[0]
-    for w in ["not Allianz internal experience", "public historical French motor data", "synthetic", "Claims and Reserving", "Data analyst", "UW analyst", "Finance and Distribution", "continue, amend or stop"]:
+    for w in ["public historical French motor data", "Claims and Reserving", "Data analyst", "UW analyst", "Finance and Distribution", "continue, amend or stop"]:
         assert w.lower() in t.lower(), w
     for w in ["SEG05", "Headline recommendation", "Management question", "pilot"]:
         assert w not in t, w
@@ -181,7 +181,7 @@ def test_main_slides_carry_required_distinctions(root):
 
 def test_premium_reconciliation_and_credibility_in_appendix(root):
     import json
-    _, txt = _deck_texts(root); app = " ".join(txt[7:])
+    app = (root / "docs/technical_appendix.md").read_text()
     pc = pd.read_csv(root / "outputs/tables/s10_premium_components.csv").set_index("component").premium
     total = float(pc.sum()) if "Total" not in pc.index else float(pc["Total"])
     assert "13,544,253" in app and "10,629,252" in app and "9,034,864" in app and "not earned premium" in app

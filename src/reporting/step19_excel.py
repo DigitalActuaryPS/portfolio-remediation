@@ -36,6 +36,7 @@ def build(path, demo_base=None):
              "HOW TO USE: edit the BLUE cells with yellow fill on 'Assumptions' and the blue intended-change cells on 'Scenario_Inputs'. Summary, Cells, Ladder and Checks recalculate. Black = formula, blue = input, green = link to another sheet.",
              "LIVE QUESTION, 'what if retention is 10 points worse?': set Assumptions 'What-if shift in base renewal rate' to -10%. Summary row 'Margin change vs no action' and the Checks sheet update immediately.",
              "LIVE DEMO SHEET: 'Live_Demo' shows the SEG05 Targeted chain (retention, retained policies, premium, claims, expenses, margin, incremental improvement, bridge) as live formulas beside a static copy of the published baseline. Edit one input on 'Assumptions' (elasticity, cell B4), read 'Live_Demo', then reset. A status line says whether you are at the published baseline.",
+             "TABS: five are visible (Live_Demo, Assumptions, SEG05_Rate_Build, Summary, README). The calculation engine and audit sheets (Cells, Scenario_Inputs, Ladder, Checks, Segments, Sensitivities, Simulation, Ladder_Stress, Phase_A_Validation, Fair_Value_Plan, Limitations) are hidden, not deleted, and still drive the visible tabs: right-click any tab > Unhide to audit.",
              "TAB COLOURS: green = live formulas; grey = STATIC Python output (does not recalculate); red = controls.",
              "UNITS: currency units of the source data (unspecified). Premium is the claims-testable annual premium, not earned premium. Claims are paid-to-date capped at 30,000 plus large-loss load and development, not ultimate.",
              "CELL DATA: 'Cells' columns A to F (segment, channel, policies, premium, expected claims, large-loss part) come from the Python pipeline (S11 blended claims). They are hardcoded inputs from that step and are not re-estimated here.",
@@ -413,9 +414,12 @@ def build(path, demo_base=None):
     for i, (a_, v_, t_, n_, f2) in enumerate(rb, 4):
         wr.cell(i, 1, a_).font = BOLD if a_ in ("RATE INDICATION", "Required premium") else BLK; c = wr.cell(i, 2, v_); c.number_format = f2; c.font = GRN if t_.startswith("Input") else BLK; wr.cell(i, 3, t_).font = BLK; wr.cell(i, 4, n_).font = BLK
     wr.column_dimensions["A"].width = 52; wr.column_dimensions["B"].width = 16; wr.column_dimensions["C"].width = 20; wr.column_dimensions["D"].width = 60; wr.sheet_properties.tabColor = "1BAF7A"
-    order = ["README", "Summary", "Live_Demo", "SEG05_Rate_Build", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
-    wb._sheets = [wb[n] for n in order if n in wb.sheetnames]
-    wb.active = 1
+    VISIBLE = ["Live_Demo", "Assumptions", "SEG05_Rate_Build", "Summary", "README"]
+    HIDDEN = ["Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
+    wb._sheets = [wb[n] for n in VISIBLE + HIDDEN if n in wb.sheetnames]
+    for n_ in HIDDEN:
+        if n_ in wb.sheetnames: wb[n_].sheet_state = "hidden"
+    wb.active = 0
     meta["checks_rows"] = (4, last_chk); meta["ladder_rows"] = (32, 37); meta["seg"] = SEGID
     wb.save(path)
 
@@ -511,12 +515,16 @@ def run():
     vd = variant({("Assumptions", el_row): 1.5}); ld2 = vd["Live_Demo"]
     meta["demo_elast15"] = {k_: ld2[c_].value for k_, c_ in dict(retention="B14", retained="B15", fewer="B17", uplift="B18", premium="B19", claims="B20", expense="B21", margin="B22", incremental="B24", price="B25", volume="B26", adverse="B27", portfolio="B28").items()}
     ck.add("elasticity 1.5 recalculates retention, premium, claims, expenses, margin and improvement", abs(ld2["B14"].value - (0.85 - 1.5 * 0.135)) < 1e-9 and ld2["B19"].value != ld_["B19"].value and ld2["B20"].value != ld_["B20"].value and ld2["B21"].value != ld_["B21"].value and ld2["B24"].value != ld_["B24"].value and str(ld2["A3"].value).startswith("STATUS: ASSUMPTIONS CHANGED"), str(meta["demo_elast15"]))
+    wi_row = [f"B{r}" for r in range(2, 40) if str(wa_["Assumptions"].cell(r, 1).value).startswith("What-if")][0]
+    v10 = variant({("Assumptions", wi_row): -0.10}); l10 = v10["Live_Demo"]
+    meta["demo_ret10"] = {k_: l10[c_].value for k_, c_ in dict(retention="B14", retained="B15", fewer="B17", uplift="B18", premium="B19", claims="B20", expense="B21", margin="B22", incremental="B24", price="B25", volume="B26", adverse="B27", portfolio="B28").items()}
+    ck.add("retention shift of -10 points recalculates SEG05 retention to 61.5% and keeps Targeted positive", abs(l10["B14"].value - 0.615) < 1e-9 and l10["B24"].value > 0 and str(l10["A3"].value).startswith("STATUS: ASSUMPTIONS CHANGED"), f"{l10['B14'].value:.4f}, {l10['B24'].value:,.0f}")
     vd2 = variant({("Assumptions", el_row): 1.5, ("Assumptions", ad_row): 0.5}); meta["demo_combo"] = dict(incremental=vd2["Live_Demo"]["B24"].value, retention=vd2["Live_Demo"]["B14"].value, best=vd2["Live_Demo"]["B30"].value)
     vr = variant({("Assumptions", el_row): 1.5}); vr_ = lw(path)  # reset test: restore original value in a changed copy
     with tempfile.TemporaryDirectory() as td_:
         vp_ = os.path.join(td_, "r.xlsx"); w4 = lw(path); w4["Assumptions"][el_row] = 1.5; w4["Assumptions"][el_row] = 1.0; w4.save(vp_); recalc(vp_); w5 = lw(vp_, data_only=True)["Live_Demo"]
         ck.add("restoring elasticity to 1.0 returns Live_Demo to the published baseline", str(w5["A3"].value).startswith("STATUS: AT PUBLISHED BASELINE") and abs(w5["B24"].value - ld_["B24"].value) < 1e-6)
-    save_result(STEP, dict(demo_elasticity_1_5=meta["demo_elast15"], demo_combined=meta["demo_combo"], file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst, ladder_max_diff=ld, whatif_max_diff=dd))
+    save_result(STEP, dict(demo_retention_minus10=meta["demo_ret10"], demo_elasticity_1_5=meta["demo_elast15"], demo_combined=meta["demo_combo"], file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst, ladder_max_diff=ld, whatif_max_diff=dd))
     log_evidence("S19", "Give underwriters an editable model that recalculates and agrees with the Python engine.", "openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.",
                  "src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx", f"{ck.summary()}. {res.get('total_formulas')} formulas, {res.get('total_errors')} errors; max difference to Python {worst:.6f}.",
                  "Editable levers (retention, adverse selection, commission, expense, claims level, realisation, intended price change) flow through live formulas.", "Lets a pricing or finance reviewer test the recommendation without Python.", "Static sheets (Segments, Sensitivities) do not recalculate. Cell inputs come from the Python pipeline.", "Done", "n/a", "Deck and papers")

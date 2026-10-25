@@ -7,48 +7,48 @@
 | Item | Detail |
 |---|---|
 | Sheet to read | `Live_Demo` (live formulas in column B; static baseline copy in column C; column D = change) |
-| Input cell to edit | `Assumptions!B4` = elasticity: retention points lost per 1.0 of achieved price change |
-| Starting value | 1.00 (SEG05 retention 85.0% to 71.5% at a 13.5% achieved rate change) |
-| Downside value | 1.50 (retention 85.0% to 64.75%; the top of the synthetic range stated beside the cell) |
-| Why elasticity | Retention is an output. Elasticity is the price-response input that drives it, so every downstream formula (retained policies, premium, claims, expenses, margin, bridge) changes. |
+| Input cell to edit | `Assumptions!B3` = what-if shift in base renewal rate (retention). Visible tabs: Live_Demo, Assumptions, SEG05_Rate_Build, Summary, README |
+| Starting value | 0% (SEG05 Targeted retention 71.5%: base 85% less elasticity 1.0 x 13.5% achieved rate change) |
+| Downside value | -10% (base renewal 75%; SEG05 retention 61.5%) |
+| Why this cell | Retention is what the panel will ask about. Moving it changes every downstream formula (retained policies, premium, claims, expenses, margin, bridge). |
 
 ## Sequence
 
 1. Open `Live_Demo`. Status line reads AT PUBLISHED BASELINE. Point to the Targeted result: incremental improvement +42,639 (price +45,789, volume +8,974, adverse selection -12,125). Say it is a hypothetical outcome and SEG05 is still loss-making (margin -52,265).
-2. Explain: elasticity = how many points of renewal are lost per 100% of achieved price change. At 13.5% achieved, 1.0 loses 13.5 points.
-3. Go to `Assumptions`, change `B4` from 1.00 to 1.50. Return to `Live_Demo` (or keep both visible).
+2. Explain: retention after the step = base renewal 85% less elasticity (1.0) x achieved rate change (13.5%) = 71.5%. A -10% shift lowers the base to 75%, so retention becomes 61.5%.
+3. Go to `Assumptions`, change `B3` from 0% to -10%. Return to `Live_Demo` (or keep both visible).
 4. Read the recalculated chain below, then state the decision effect.
 
-| Output (Live_Demo) | Baseline | Elasticity 1.50 | Change |
+| Output (Live_Demo) | Baseline | Retention shift -10% | Change |
 |---|---|---|---|
-| Expected SEG05 retention (%) | 71.50 | 64.75 | -6.75 |
-| Retained policies | 2,196 | 1,989 | -207 |
-| Fewer retained policies vs no action | 415 | 622 | +207 |
-| Premium | 549,958 | 498,039 | -51,919 |
-| Claims | 371,380 | 341,810 | -29,570 |
-| Commission, variable and fixed expense | 230,844 | 212,676 | -18,168 |
-| SEG05 underwriting margin, Targeted | -52,265 | -56,446 | -4,181 |
-| INCREMENTAL IMPROVEMENT vs no action | 42,639 | 38,458 | -4,181 |
-|   higher price on retained policies | 45,789 | 41,467 | -4,323 |
-|   volume change | 8,974 | 13,461 | +4,487 |
-|   adverse selection | -12,125 | -16,470 | -4,345 |
+| Expected SEG05 retention (%) | 71.50 | 61.50 | -10.00 |
+| Retained policies | 2,196 | 1,889 | -307 |
+| Fewer retained policies vs no action | 415 | 415 | +0 |
+| Premium | 549,958 | 473,041 | -76,917 |
+| Claims | 371,380 | 319,439 | -51,941 |
+| Commission, variable and fixed expense | 230,844 | 203,928 | -26,915 |
+| SEG05 underwriting margin, Targeted | -52,265 | -50,326 | +1,939 |
+| INCREMENTAL IMPROVEMENT vs no action | 42,639 | 37,930 | -4,708 |
+|   higher price on retained policies | 45,789 | 39,385 | -6,404 |
+|   volume change | 8,974 | 8,974 | +0 |
+|   adverse selection | -12,125 | -10,429 | +1,696 |
 
 ## Commercial interpretation
 
-- The Targeted gain falls from +42.6k to +38.5k (about 10% lower). It stays positive and Targeted still beats no action. Full technical stays negative; Blended stays the highest point estimate (see Summary).
+- The Targeted gain falls from +42.6k to +37.9k (about 11% lower). It stays positive and Targeted still beats no action. Full technical stays negative; Blended stays the highest point estimate (see Summary).
 - Retention loss costs little here because the policies lost are modelled as loss-making: the volume effect rises. The gain is more exposed to adverse selection and the claims level than to retention alone.
-- Optional second change: `Assumptions!B5` (adverse selection) from 0.25 to 0.50 on top of elasticity 1.50 gives +22.0k. Still positive, roughly half the baseline gain.
+- Optional second change: elasticity `Assumptions!B4` from 1.00 to 1.50 gives +38.5k (retention 64.75%); adding adverse selection `B5` from 0.25 to 0.50 gives +22.0k. Still positive.
 - Decision: unchanged. Validate and design a pilot. The pilot exists to measure retention and adverse selection; the stop trigger is renewal 10 points below plan. Nothing here is an approved price action.
 
 ## Reset to baseline
 
-- Type 1 into `Assumptions!B4` (and 0.25 into `B5` if changed), or close without saving.
+- Type 0% into `Assumptions!B3` (and 1 into `B4`, 0.25 into `B5` if changed), or close without saving.
 - `Live_Demo` row 3 must read STATUS: AT PUBLISHED BASELINE, column D must show zeros, `Summary!A2` must read CONTROLS: all pass, and `Summary` rows 33, 36 and 39 (difference to the Python engine) must be 0.
 
 ## Backup demonstration (2 minutes)
 
-Change only `Assumptions!B3` (shift in base renewal rate) from 0% to -10%. SEG05 retention becomes 61.5% and the Targeted improvement +37.9k (equal to the Python retention-10-points-worse sensitivity). Then set `B3` back to 0%.
+Change only `Assumptions!B4` (elasticity) from 1.00 to 1.50. SEG05 retention becomes 64.75% and the Targeted improvement about +38.5k (equal to the Python high-elasticity scenario). Then set `B4` back to 1.00.
 
 ## What is live and what is static
 
-Live (recalculate): `Live_Demo` column B, `Summary`, `Cells`, `Ladder`, `Checks`. Static pasted values (grey tabs, do not change): `Segments`, `Sensitivities`, `Simulation`, `Ladder_Stress`, `Phase_A_Validation`, `Fair_Value_Plan`, and `Live_Demo` column C.
+Live (recalculate): `Live_Demo` column B, `Summary`, `Cells`, `Ladder`, `Checks`. Hidden tabs (right-click > Unhide to audit; the engine tabs still drive the visible ones): `Cells`, `Scenario_Inputs`, `Ladder`, `Checks`. Hidden static pasted values: `Segments`, `Sensitivities`, `Simulation`, `Ladder_Stress`, `Phase_A_Validation`, `Fair_Value_Plan`, `Limitations`; `Live_Demo` column C is also static.

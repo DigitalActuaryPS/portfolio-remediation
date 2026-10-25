@@ -1,7 +1,7 @@
 {
  "claims": {
   "w": 2056,
-  "h": 668
+  "h": 811
  },
  "claims_n": 4534,
  "top1": 31.11757613155848,
@@ -11,8 +11,8 @@
  },
  "test_ae": 0.8831956970593421,
  "segments": {
-  "w": 1483,
-  "h": 853
+  "w": 2088,
+  "h": 864
  },
  "strategy": {
   "w": 994,
@@ -28,9 +28,21 @@
   "h": 784
  },
  "bridge_total": 42638.80606175806,
- "factors": {
-  "w": 1362,
-  "h": 1102
+ "factor_age": {
+  "w": 1038,
+  "h": 506
+ },
+ "factor_bm": {
+  "w": 1038,
+  "h": 487
+ },
+ "factor_veh": {
+  "w": 1038,
+  "h": 487
+ },
+ "factor_vage": {
+  "w": 1038,
+  "h": 487
  },
  "factor_ae": {
   "AgeBand": {
@@ -63,6 +75,131 @@
    "6-9": 1.0208769765045003,
    "10-14": 0.9294714546944175,
    "15+": 0.7539655236032718
+  }
+ },
+ "factor_n": {
+  "AgeBand": {
+   "18-24": {
+    "n": 499,
+    "act": 73.0,
+    "exp": 64.51913374699114
+   },
+   "25-29": {
+    "n": 1468,
+    "act": 204.0,
+    "exp": 201.5434372476603
+   },
+   "30-39": {
+    "n": 3394,
+    "act": 421.0,
+    "exp": 462.91988378691934
+   },
+   "40-49": {
+    "n": 2339,
+    "act": 330.0,
+    "exp": 310.8737303510662
+   },
+   "50-59": {
+    "n": 1160,
+    "act": 153.0,
+    "exp": 155.68444172887146
+   },
+   "60+": {
+    "n": 726,
+    "act": 71.0,
+    "exp": 98.52844776554463
+   }
+  },
+  "BMBand": {
+   "50": {
+    "n": 3560,
+    "act": 431.0,
+    "exp": 475.22845530515735
+   },
+   "51-59": {
+    "n": 1497,
+    "act": 183.0,
+    "exp": 211.38695814580532
+   },
+   "60-69": {
+    "n": 1692,
+    "act": 244.0,
+    "exp": 228.9239836315307
+   },
+   "70-79": {
+    "n": 1025,
+    "act": 129.0,
+    "exp": 138.35219169204902
+   },
+   "80-99": {
+    "n": 1550,
+    "act": 221.0,
+    "exp": 200.04833886835368
+   },
+   "100+": {
+    "n": 262,
+    "act": 44.0,
+    "exp": 40.12914698415706
+   }
+  },
+  "VehClassGrp": {
+   "Cheapest": {
+    "n": 3182,
+    "act": 385.0,
+    "exp": 383.11858923724515
+   },
+   "Cheaper": {
+    "n": 2897,
+    "act": 363.0,
+    "exp": 398.1185965312421
+   },
+   "Cheap": {
+    "n": 1712,
+    "act": 244.0,
+    "exp": 244.4004296176282
+   },
+   "Medium low": {
+    "n": 1052,
+    "act": 164.0,
+    "exp": 155.3902609122577
+   },
+   "Medium": {
+    "n": 335,
+    "act": 44.0,
+    "exp": 50.089097479337035
+   },
+   "Medium high+": {
+    "n": 408,
+    "act": 52.0,
+    "exp": 62.95210084934299
+   }
+  },
+  "VehAgeBand": {
+   "0-2": {
+    "n": 1480,
+    "act": 205.0,
+    "exp": 215.73031327335013
+   },
+   "3-5": {
+    "n": 1942,
+    "act": 302.0,
+    "exp": 315.1095205236838
+   },
+   "6-9": {
+    "n": 3282,
+    "act": 486.0,
+    "exp": 476.06127984595366
+   },
+   "10-14": {
+    "n": 2194,
+    "act": 225.0,
+    "exp": 242.07306083861747
+   },
+   "15+": {
+    "n": 688,
+    "act": 34.0,
+    "exp": 45.09490014544805
+   }
   }
  },
  "matrix": [
@@ -128,5 +265,14 @@
   100.0,
   10629251.7,
   0.5125850957128055
- ]
+ ],
+ "interp": {
+  "age": "A/E ranges from 0.72 (60+, 726 policies) to 1.13 (18-24, 499 policies). Below 1 means the model over-predicts that band.",
+  "bm": "A/E ranges from 0.87 (51-59, 1,497 policies) to 1.10 (80-99, 1,550 policies). Below 1 means the model over-predicts that band.",
+  "veh": "A/E ranges from 0.83 (Medium high+, 408 policies) to 1.06 (Medium low, 1,052 policies). Below 1 means the model over-predicts that band.",
+  "vage": "A/E ranges from 0.75 (15+, 688 policies) to 1.02 (6-9, 3,282 policies). Below 1 means the model over-predicts that band.",
+  "claims_l": "TPL is 48% of claims but 69% of paid; windscreen is 35% of claims but only 8% of paid.",
+  "claims_r": "The largest 1% of claims carry 31% of paid and the largest 20% carry 74%: a few large claims drive cost.",
+  "segments": "Bars right of zero mean the premium is below technical cost. Reliability screen: 1 of 7 segments indicating a rise pass; grey bars have too few claims to act on. SEG05 has 406 claims and Z 0.61."
+ }
 }

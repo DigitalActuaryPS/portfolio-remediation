@@ -12,7 +12,7 @@
 | Full repricing loses | Explained: rate cuts in surplus segments cost more than increases earn | S23 decomposition |
 | Surplus segments held | Held because surplus flips at +35% claims and is not stable out of sample | S22 and S23 |
 | 'No dates' in the data | Claim occurrence dates exist; exposure and development dates are missing | Wording corrected in data, docs and workbook |
-| Deck of 10 main slides | Seven main slides plus 18 appendix slides | Brief |
+| Deck of 10 main slides | Seven main slides; technical appendix in docs/technical_appendix.md | Brief |
 | Recommendation: approve a phased increase of up to 15% in SEG05 | SEG05 is a priority candidate for validation and controlled pilot design; 15% is a proposed first-step ceiling, not approved | Honest split validation (S24): stable within one year, sensitive to combined assumptions, retention assumed to fall from 85% to 71.5% |
 | 0.88 A/E called sampling noise, not bias | Material sampling variability; calibration uncertainty remains; bias not excluded; slope compressed | Repeated splits reuse the same data; validation slope about 1.5 |
 | Surplus segments held because claims stress removes the surplus | Held on model evidence only; separate fair-value review with owners, evidence and decision gate | A claims stress does not show customer value |
