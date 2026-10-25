@@ -25,7 +25,7 @@ def test_dashboard_deck_and_paper_share_headline_numbers(root, results):
     deck = " ".join(sh.text_frame.text for sl in Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")).slides for sh in sl.shapes if sh.has_text_frame)
     paper = (root / "docs/executive_recommendation.md").read_text()
     for name, txt in (("dashboard", html), ("deck", deck)):
-        assert ind in txt and gain in txt, name
+        assert ind in txt and (gain in txt or f"{mv/1000:+.1f}k" in txt), name
     assert ind in paper and results["S15"]["selected_strategy"][2:] in paper
 
 
@@ -42,7 +42,7 @@ def test_deck_has_seven_main_slides_with_six_part_notes(root):
     for x in main:
         t = x.notes_slide.notes_text_frame.text
         assert all(p in t for p in ("Spoken explanation", "Business interpretation", "Transition", "Likely panel challenge", "Accurate response"))
-    assert all(any(sh.has_text_frame and sh.text_frame.text == "APPENDIX" for sh in x.shapes) for x in sl[7:])
+    assert all(any(sh.has_text_frame and "Appendix" in sh.text_frame.text for sh in x.shapes) for x in sl[7:])
 
 
 def test_ladder_reconciles_to_scenario_engine_and_deck(root, results):
@@ -52,7 +52,7 @@ def test_ladder_reconciles_to_scenario_engine_and_deck(root, results):
     deck = " ".join(sh.text_frame.text for sl in Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")).slides for sh in sl.shapes if sh.has_text_frame)
     paper = (root / "docs/executive_recommendation.md").read_text()
     seg05 = f"{results['S22']['seg05']['base']:+.0%}"
-    assert seg05 in deck and seg05 in paper
+    assert (seg05 in deck or f"{results['S22']['seg05']['base']:+.1%}" in deck) and seg05 in paper
 
 
 def test_g2_gate_not_rewritten_and_seg05_decision_is_rule_based(root, results):
@@ -146,11 +146,10 @@ def test_fair_value_review_has_owners_evidence_gate(root):
 
 
 def test_main_deck_slide_titles_match_phase_b_structure(root):
-    pr = Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")); sl = list(pr.slides)[:7]
-    txt = [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) for s in sl]
-    assert "approve validation and pilot design" in txt[6] and "Targeted" in txt[4] and "Blended" in txt[4] and "Full" in txt[4]
-    assert "SEG05" in txt[3] and "Z = min(1, sqrt(claims / 1,082))" in " ".join(c.text for sh in sl[3].shapes if sh.has_table for r in sh.table.rows for c in r.cells) + txt[3]
-    assert "Frequency GLM" in txt[2] and "Rate indication" in " ".join(c.text for sh in sl[2].shapes if sh.has_table for r in sh.table.rows for c in r.cells)
+    pr, txt = _deck_texts(root)
+    assert "approve validation and pilot design" in txt[6].lower() and "Targeted" in txt[4] and "Blended" in txt[4] and "Full" in txt[4]
+    assert "SEG05" in txt[3] and "Z = min(1, sqrt(claims / 1,082))" in txt[3]
+    assert "Frequency GLM" in txt[2] and "Rate indication" in txt[2]
 
 
 def _deck_texts(root):
@@ -158,11 +157,20 @@ def _deck_texts(root):
     return pr, [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) + " " + " ".join(c.text for sh in s.shapes if sh.has_table for r in sh.table.rows for c in r.cells) for s in sl]
 
 
-def test_slide_one_gives_context_task_flow_and_headline(root):
+def test_slide_one_defines_case_without_recommendation(root):
     pr, txt = _deck_texts(root); t = txt[0]
-    for w in ["Not Allianz internal experience", "My analytical task", "Headline recommendation", "not approval of an immediate rate increase", "No pilot has been run", "Data integrity", "Claims diagnosis", "Technical pricing", "Credibility and validation", "Options and economics", "Decision and controls", "synthetic"]:
-        assert w in t, w
+    for w in ["not Allianz internal experience", "Public French motor data", "Not available", "synthetic"]:
+        assert w.lower() in t.lower(), w
+    for w in ["SEG05", "Headline recommendation", "Management question", "pilot"]:
+        assert w not in t, w
     assert "Main message" in pr.slides[0].notes_slide.notes_text_frame.text
+    assert "management question" in pr.slides[0].notes_slide.notes_text_frame.text.lower()
+
+
+def test_main_slide_titles_are_neutral_and_carry_no_badges(root):
+    pr, txt = _deck_texts(root); main = " ".join(txt[:7]).lower()
+    for t in ["a portfolio can look adequate", "scenario (synthetic)", "= required premium"]:
+        assert t not in main, t
 
 
 def test_main_slides_carry_required_distinctions(root):

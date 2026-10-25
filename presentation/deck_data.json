@@ -99,8 +99,8 @@
    "h": 499
   },
   "s20_bridge": {
-   "w": 975,
-   "h": 749
+   "w": 1010,
+   "h": 784
   },
   "s09_model_comparison": {
    "w": 1202,
@@ -151,20 +151,20 @@
    "h": 528
   },
   "s20_decile_ae": {
-   "w": 1148,
-   "h": 734
+   "w": 1183,
+   "h": 769
   },
   "s06_channel_region_mix": {
    "w": 1099,
    "h": 480
   },
   "s20_claims_exhibit": {
-   "w": 1802,
-   "h": 776
+   "w": 2056,
+   "h": 811
   },
   "s20_strategy": {
-   "w": 959,
-   "h": 693
+   "w": 994,
+   "h": 728
   },
   "s08_channel_actual_vs_expected": {
    "w": 1129,
@@ -179,8 +179,8 @@
    "h": 529
   },
   "s20_segment_indications": {
-   "w": 1447,
-   "h": 818
+   "w": 1483,
+   "h": 853
   },
   "s15_monte_carlo": {
    "w": 1189,
@@ -4202,6 +4202,508 @@
    "options": {}
   }
  ],
+ "case_table": [
+  [
+   {
+    "text": "Portfolio summary, 2003 cohort",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Value",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Policy-year records",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "32,111",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Claims",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "4,534",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Paid to date",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "5.50m",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Claims per policy record",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "0.141",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Recorded premium (annual basis)",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "13.54m",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Claims-testable premium",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "10.63m",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Average rate indication",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-5.6%",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Segment indication range",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-40% to +100%",
+    "options": {
+     "bold": true
+    }
+   }
+  ]
+ ],
+ "avail_table": [
+  [
+   {
+    "text": "Data basis",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Status",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Source",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Public French motor data (CASdatasets)",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Owner",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Not Allianz internal experience",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Policy and claim files",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Reconciled; 2003 validated",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "2004",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Exploratory only",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Exposure period",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Not available",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Earned premium",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Not available",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Reserves, ultimate claims",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Not available",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Commercial inputs",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "Synthetic assumptions",
+    "options": {
+     "bold": true
+    }
+   }
+  ]
+ ],
+ "seg05_table": [
+  [
+   {
+    "text": "SEG05 indication build",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Value",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Policy records",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "3,072",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Claims",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "406",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Observed indication",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+29.0%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Model indication",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+35.5%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Credibility Z",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "0.613",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Blended indication",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+31.5%",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "90% interval",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+20% to +45%",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Recovered in validation splits",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "16 of 16",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
+ "sens_table": [
+  [
+   {
+    "text": "SEG05 indication under",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   },
+   {
+    "text": "Value",
+    "options": {
+     "bold": true,
+     "fill": {
+      "color": "0F2A43"
+     },
+     "color": "FFFFFF"
+    }
+   }
+  ],
+  [
+   {
+    "text": "Base",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+31.5%",
+    "options": {
+     "bold": true
+    }
+   }
+  ],
+  [
+   {
+    "text": "Model cost x 0.88",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+26.0%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "No development or large-loss load",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+11.1%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Lower commission, fixed expense, margin",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "+12.4%",
+    "options": {
+     "bold": false
+    }
+   }
+  ],
+  [
+   {
+    "text": "Reserving plus expense",
+    "options": {
+     "bold": false
+    }
+   },
+   {
+    "text": "-6.0%",
+    "options": {
+     "bold": false
+    }
+   }
+  ]
+ ],
  "strat_small": [
   [
    {
@@ -4529,8 +5031,8 @@
     "h": 499
    },
    "s20_bridge": {
-    "w": 975,
-    "h": 749
+    "w": 1010,
+    "h": 784
    },
    "s09_model_comparison": {
     "w": 1202,
@@ -4581,20 +5083,20 @@
     "h": 528
    },
    "s20_decile_ae": {
-    "w": 1148,
-    "h": 734
+    "w": 1183,
+    "h": 769
    },
    "s06_channel_region_mix": {
     "w": 1099,
     "h": 480
    },
    "s20_claims_exhibit": {
-    "w": 1802,
-    "h": 776
+    "w": 2056,
+    "h": 811
    },
    "s20_strategy": {
-    "w": 959,
-    "h": 693
+    "w": 994,
+    "h": 728
    },
    "s08_channel_actual_vs_expected": {
     "w": 1129,
@@ -4609,8 +5111,8 @@
     "h": 529
    },
    "s20_segment_indications": {
-    "w": 1447,
-    "h": 818
+    "w": 1483,
+    "h": 853
    },
    "s15_monte_carlo": {
     "w": 1189,
@@ -4657,12 +5159,12 @@
   "paid_m": "5.50m"
  },
  "notes": [
-  "Main message: This is a self-directed portfolio-remediation case on public historical French motor data. A book can look adequate overall and still hide pricing imbalances. My recommendation is to validate SEG05 and design a controlled pilot, not to approve a rate increase. (1 minute)\n\nSpoken explanation: The brief asked for a case that shows how I approach a complex scenario. I built a pricing review on public French motor data, 2003. It is not Allianz experience and nobody assigned it to me. The average indication is -5.6%, roughly adequate, but segment indications range -40% to +100%. My task: establish data quality, investigate experience, estimate technical cost, challenge the apparent deficiencies, compare actions and recommend the next management decision. The six steps along the bottom are the path through the next slides. The answer up front: SEG05, best-bonus drivers in cheaper vehicles, is the priority candidate. I recommend validating it further and designing a pilot. All commercial numbers are synthetic assumptions, and no pilot has been run. The work was AI-assisted: I set the questions, scope and assumptions and reviewed outputs and conclusions; the code was written by the AI and checked by automated tests and cross-checks.\n\nBusiness interpretation: A decision to validate and design a pilot is a small commitment. A rate change is a larger one and needs evidence that the data cannot yet provide.\n\nTransition: First, can the data carry that weight?\n\nLikely panel challenge: Is this an Allianz portfolio?\n\nAccurate response: No. It is a simulated problem on public data, built to show method. The motor numbers do not transfer to travel; the method does.",
+  "Main message: This is a self-directed portfolio-remediation case on public historical French motor data. A book can look adequate overall and still hide pricing imbalances. This slide sets the case and the data basis; the recommendation comes on slide 7, after the evidence. (1 minute)\n\nSpoken explanation: The brief asked for a case that shows how I approach a complex scenario. I built a pricing review on public French motor data, 2003. It is not Allianz experience and nobody assigned it to me. The average indication is -5.6%, roughly adequate, but segment indications range -40% to +100%. My task: establish data quality, investigate experience, estimate technical cost, challenge the apparent deficiencies, compare actions and recommend the next management decision. The path through the next slides: data integrity and claims diagnosis on slide 2, technical pricing on slide 3, credibility and segmentation on slide 4, the options and their economics on slides 5 and 6, and the decision and controls on slide 7. The management question I am answering: where is price out of line with technical cost, how reliable is that finding, and what is the smallest defensible first step? The left table summarises the portfolio and the right table states what the data can and cannot support. All commercial numbers are synthetic assumptions, and no pilot has been run. The work was AI-assisted: I set the questions, scope and assumptions and reviewed outputs and conclusions; the code was written by the AI and checked by automated tests and cross-checks.\n\nBusiness interpretation: A decision to validate and design a pilot is a small commitment. A rate change is a larger one and needs evidence that the data cannot yet provide.\n\nTransition: First, can the data carry that weight?\n\nLikely panel challenge: Is this an Allianz portfolio?\n\nAccurate response: No. It is a simulated problem on public data, built to show method. The motor numbers do not transfer to travel; the method does.",
   "Main message: The 2003 cohort supports the analysis. Cost sits in third-party liability and a few large claims. The missing exposure, earned premium and ultimate claims limit what can be concluded. (1.5 minutes)\n\nSpoken explanation: The validated 2003 cohort has 32,111 policy-year records, 4,534 claims and about 5.50m of paid claims. Claims reconcile exactly across the two files. 2004 is exploratory only: premium exists for a subset and own-damage claims are inconsistent with the cover held. The left chart shows claim count against paid amount by coverage. Windscreen is frequent and cheap; third-party liability is 69% of payments. The right chart shows concentration: the largest 1% of claims carry 31% of payments. Missing: policy exposure periods, earned premium, reserves and ultimate claims. So frequency is per policy record, recorded premium is annual-basis and not earned, and claims are paid to date, not ultimate.\n\nBusiness interpretation: The underwriting reading: the exposure to control is the large third-party liability claim, so the model caps claims at 30,000 and loads the excess back rather than letting a few claims drive segment indications.\n\nTransition: That is the data. Next, how a technical price is built from it.\n\nLikely panel challenge: How can you assess adequacy without earned premium or ultimates?\n\nAccurate response: I cannot claim to. Indications are conditional: annual-basis premium against paid claims with assumed development factors, tested in sensitivities. Earned exposure and ultimate claims are the first requests in the roadmap.",
-  "Main message: The technical price is frequency times severity, loaded for expense and margin. The model ranks risk but separates it weakly, so I use it for segments, not individual prices. (2.25 minutes)\n\nSpoken explanation: Read the strip left to right. A frequency GLM gives expected claims per policy record, a severity estimate gives the cost per claim, together they give expected claims cost. I add a large-loss load and development factors, blend with the segment's own experience, add fixed expense and divide by one minus commission, variable expense and margin. That gives required premium; compared with current premium it gives the rate indication. The table walks SEG05 through it: required premium 891,162 against 677,685 current gives +31.5%. Frequency is per policy record because exposure is not in the data. The model explains 2.5% of frequency deviance, so individual discrimination is weak. The chart shows held-out actual against expected by predicted-cost decile: overall A/E 0.88, with the low deciles over-predicted. An A/E near one on average does not prove adequate risk differentiation. The loadings are synthetic.\n\nBusiness interpretation: Segment-level indications are usable for ranking and prioritising. They are not an individual tariff.\n\nTransition: Which segments does that point to, and how reliable are they?\n\nLikely panel challenge: How confident are you in the GLM?\n\nAccurate response: Moderately. It ranks segments, not individuals. Validation shows a compressed risk spread (average slope 1.49), so calibration bias is not excluded. SEG05 stays positive at +14% to +38% if model cost is 12% lower.",
-  "Main message: SEG05 is the priority segment: a +31.5% indication that survives credibility weighting and repeated validation. Stability supports prioritisation, not future-year adequacy. (2.25 minutes)\n\nSpoken explanation: A 12-leaf decision tree on the ratio of required to actual premium finds the segments. The chart shows each segment's indication with its 90% interval, claim count and credibility weight. SEG05 has 3,072 policies and 406 claims. Credibility: Z is the smaller of one and the square root of claims over 1,082. For SEG05 that is 0.613, so about 61% weight on observed experience and 39% on the model, giving +31.5%. The 1,082 is the classical limited-fluctuation benchmark for claim counts, 90% within 5%. It is a conventional judgement and does not capture claim-size variability. Z is a weight, not the probability that the indication is right. The tree recovered SEG05 in 16 of 16 development and validation splits, but the splits overlap and come from one year, so this supports prioritisation within this cohort, not future adequacy. The bottom line shows the indication moves with assumptions: no development or large-loss load gives +11.1% reserving plus expense changes together give -6% and all three bundles -10%.\n\nBusiness interpretation: The segment is credible enough to prioritise for validation and not credible enough to reprice on today's evidence.\n\nTransition: So what are the options, and which one do I recommend?\n\nLikely panel challenge: Could SEG05 be a selection artefact?\n\nAccurate response: I tested it: models and tree were refitted on 70% of policyholders and evaluated on the other 30%, 16 times, and SEG05 came back every time. That addresses selection within one year only.",
+  "Main message: The technical price is frequency times severity, loaded for expense and margin. The model ranks risk but separates it weakly, so I use it for segments, not individual prices. (2.25 minutes)\n\nSpoken explanation: The price is built as frequency times severity, loaded for expense and margin. A frequency GLM gives expected claims per policy record, a severity estimate gives the cost per claim, together they give expected claims cost. I add a large-loss load and development factors, blend with the segment's own experience, add fixed expense and divide by one minus commission, variable expense and margin. That gives required premium; compared with current premium it gives the rate indication. The table on the left walks SEG05 through it, top to bottom: required premium 891,162 against 677,685 current gives +31.5%. Frequency is per policy record because exposure is not in the data. The model explains 2.5% of frequency deviance, so individual discrimination is weak. The chart shows held-out actual against expected by predicted-cost decile: overall A/E 0.88, with the low deciles over-predicted. An A/E near one on average does not prove adequate risk differentiation. The loadings are synthetic.\n\nBusiness interpretation: Segment-level indications are usable for ranking and prioritising. They are not an individual tariff.\n\nTransition: Which segments does that point to, and how reliable are they?\n\nLikely panel challenge: How confident are you in the GLM?\n\nAccurate response: Moderately. It ranks segments, not individuals. Validation shows a compressed risk spread (average slope 1.49), so calibration bias is not excluded. SEG05 stays positive at +14% to +38% if model cost is 12% lower.",
+  "Main message: SEG05 is the priority segment: a +31.5% indication that survives credibility weighting and repeated validation. Stability supports prioritisation, not future-year adequacy. (2.25 minutes)\n\nSpoken explanation: A 12-leaf decision tree on the ratio of required to actual premium finds the segments. SEG05 is defined in the commentary box: bonus-malus 50, the maximum no-claims discount, in the Cheaper vehicle class. The chart shows each segment's indication with its 90% interval, claim count and credibility weight. SEG05 has 3,072 policies and 406 claims. Credibility: Z is the smaller of one and the square root of claims over 1,082. For SEG05 that is 0.613, so about 61% weight on observed experience and 39% on the model, giving +31.5%. The 1,082 is the classical limited-fluctuation benchmark for claim counts, 90% within 5%. It is a conventional judgement and does not capture claim-size variability. Z is a weight, not the probability that the indication is right. The tree recovered SEG05 in 16 of 16 development and validation splits, but the splits overlap and come from one year, so this supports prioritisation within this cohort, not future adequacy. The sensitivity table shows the indication moves with assumptions: no development or large-loss load gives +11.1%, reserving plus expense changes together give -6%, and all three bundles -10%. The interval reflects claims noise only.\n\nBusiness interpretation: The segment is credible enough to prioritise for validation and not credible enough to reprice on today's evidence.\n\nTransition: So what are the options, and which one do I recommend?\n\nLikely panel challenge: Could SEG05 be a selection artefact?\n\nAccurate response: I tested it: models and tree were refitted on 70% of policyholders and evaluated on the other 30%, 16 times, and SEG05 came back every time. That addresses selection within one year only.",
   "Main message: Targeted is the recommended option. Blended has the higher point estimate but weaker evidence, and Full loses money. (1.5 minutes)\n\nSpoken explanation: Conditional incremental margin over one renewal cycle: Full technical -267k, Targeted +43k, Blended +125k. Full loses because rate cuts in surplus segments cost -589k while increases earn +323k. Blended has the highest point estimate, but only 39% of its price change sits in segments that pass the reliability screen, against 100% for Targeted. The 50% evidence threshold is a management judgement, not an actuarial fact; Blended wins if the bar is set below about 39%. A higher point estimate on weaker evidence is a bigger commitment, not a better decision.\n\nBusiness interpretation: Choosing Targeted is a risk-appetite choice: smallest commitment, evidence concentrated where the finding is strongest, and it keeps Blended available as a staged option.\n\nTransition: Now the economics of the Targeted step.\n\nLikely panel challenge: Why not Blended?\n\nAccurate response: It may be right once more segments pass the evidence test. The threshold is judgement, tested from 25% to 100%. I hold Blended as a staged option.",
   "Main message: Targeted SEG05 adds about +42.6k conditionally. Retention and adverse selection are assumed, and SEG05 stays loss-making. This leads to the live Excel model. (1.75 minutes)\n\nSpoken explanation: The first step is capped at +15%, which becomes +13.5% achieved at 90% realisation. Retention falls from 85% to 71.5%, about 415 fewer retained policies. The table is the pricing view: premium, claims, expenses and margin before and after. The bridge reconciles the +43k: +45.8k from higher price on retained policies, +9.0k from volume change and -12.1k from adverse selection. The volume gain exists only because SEG05 is modelled as loss-making. Retention, elasticity, adverse selection and realisation are assumptions, not observations, and SEG05 is still loss-making afterwards (-94.9k to -52.3k). These are hypothetical outcomes, not realised gains. Now let me change one of these assumptions live in the model.\n\nBusiness interpretation: The decision does not rest on retention alone: the model says lost SEG05 policies are loss-making. It rests on adverse selection and claims assumptions, which a pilot can measure.\n\nTransition: Switch to Excel: Assumptions sheet, elasticity.\n\nLikely panel challenge: What if retention is much worse?\n\nAccurate response: At 10 points worse the +15% step is still +38k in the model. At elasticity 1.5 it is +38.5k; with adverse selection also at 0.50 it is about +22.0k. The pilot exists to measure these.",
-  "Main message: Recommendation: approve validation and pilot design, not an immediate rate increase. The sequence has stop triggers, and the method transfers to Allianz Partners UK travel. (1.75 minutes)\n\nSpoken explanation: Five steps. Validate exposure, ultimate claims, costs and model assumptions. Specify the intervention and secure commercial and fair-value approvals, with the design fixed before final approval. Run a controlled test only after authorisation. Monitor retention, achieved rate, risk mix, emerging claims and customer outcomes. Then expand, revise or stop on the evidence. Three controls: do not proceed if earned exposure and ultimate claims put the gap below the first step or below zero; pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. Fair-value assessment is separate from claims-cost adequacy. For Allianz Partners UK travel the same chain applies at benefit and partner level: medical and cancellation cost adequacy, large medical claims, risk mix by destination, age and trip length, commercial margin after commission and expense, and distributor economics. It would need earned premium, trip exposure and ultimate claims. This motor dataset contains no UK travel experience. No pilot has been run and no approval exists. Which regulatory requirements apply to travel must be confirmed first: the equivalent-new-business-price renewal rule concerns home and motor, so I do not assume it applies.\n\nBusiness interpretation: The ask is small and reversible: fund the evidence and the pilot design.\n\nTransition: Questions, and the Excel demonstration.\n\nLikely panel challenge: What would make you stop?\n\nAccurate response: Earned exposure and ultimate claims putting the gap below the first step or below zero, a renewal rate 10 points below plan, claims 15% above expected for two quarters, or any regulatory breach. All thresholds are proposals."
+  "Main message: Recommendation: approve validation and pilot design, not an immediate rate increase. The sequence has stop triggers, and the method transfers to Allianz Partners UK travel. (1.75 minutes)\n\nSpoken explanation: The recommendation: SEG05, best-bonus drivers in cheaper vehicles, indicated +31.5% blended, is the priority candidate. Approve validation and pilot design, not an immediate rate increase. Five steps. Validate exposure, ultimate claims, costs and model assumptions. Specify the intervention and secure commercial and fair-value approvals, with the design fixed before final approval. Run a controlled test only after authorisation. Monitor retention, achieved rate, risk mix, emerging claims and customer outcomes. Then expand, revise or stop on the evidence. Three controls: do not proceed if earned exposure and ultimate claims put the gap below the first step or below zero; pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. Fair-value assessment is separate from claims-cost adequacy. For Allianz Partners UK travel the same chain applies at benefit and partner level: medical and cancellation cost adequacy, large medical claims, risk mix by destination, age and trip length, commercial margin after commission and expense, and distributor economics. It would need earned premium, trip exposure and ultimate claims. This motor dataset contains no UK travel experience. No pilot has been run and no approval exists. Which regulatory requirements apply to travel must be confirmed first: the equivalent-new-business-price renewal rule concerns home and motor, so I do not assume it applies.\n\nBusiness interpretation: The ask is small and reversible: fund the evidence and the pilot design.\n\nTransition: Questions, and the Excel demonstration.\n\nLikely panel challenge: What would make you stop?\n\nAccurate response: Earned exposure and ultimate claims putting the gap below the first step or below zero, a renewal rate 10 points below plan, claims 15% above expected for two quarters, or any regulatory breach. All thresholds are proposals."
  ]
 }

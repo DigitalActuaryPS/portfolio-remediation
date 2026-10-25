@@ -219,7 +219,7 @@ def run():
     # ---- speaker notes and Q&A ----
     import json as _j
     dd = _j.load(open(ROOT / "presentation" / "deck_data.json")); nt = dd["notes"]; kk = dd["k"]
-    titles = ["Case context, remit and management question", "Data integrity and claims diagnosis", "Actuarial modelling and technical pricing", "Credibility, segmentation and validation", "Compare the underwriting alternatives", "Commercial economics and Excel demonstration setup", "Recommendation, implementation and relevance to Allianz UK travel"]
+    titles = ["Case definition and data basis", "Claims experience by coverage", "Technical pricing and model performance", "Segmentation and credibility", "Strategy comparison", "Commercial impact: SEG05 Targeted", "Recommendation and next steps"]
     qa = [("Why did you choose this case for the interview?", "The brief asked for a case showing how I approach a complex scenario. A portfolio pricing review is core underwriting work: price against cost, segment credibility, commercial consequences and governance. I framed it as a simulated problem on public data, so no confidential information is used and no Allianz fact is claimed."),
           ("Was this portfolio assigned to you, or is it an Allianz book?", "No. It is a self-directed, simulated case on anonymised public French motor data. Every commercial value is a synthetic assumption."),
           ("Did you write the code?", "The case is AI-assisted. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks."),

@@ -296,7 +296,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Deck and papers
-- **Logged (UTC):** 2026-10-25 08:12:57
+- **Logged (UTC):** 2026-10-25 09:04:45
 
 ## S20
 
@@ -310,7 +310,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** 
-- **Logged (UTC):** 2026-10-25 08:13:00
+- **Logged (UTC):** 2026-10-25 09:04:48
 
 ## S21
 
@@ -324,4 +324,4 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-25 08:13:00
+- **Logged (UTC):** 2026-10-25 09:04:49
