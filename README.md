@@ -37,10 +37,12 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | Path | Contents |
 |---|---|
 | `docs/executive_recommendation.md` | Decision paper (start here) |
+| `docs/how_to_run.md` | Run the code one step at a time; GitHub basics |
+| `docs/technical_appendix.md` | Technical appendix tables A1 to A18 |
 | `docs/model_challenge_and_calibration_report.md`, `scenario_sensitivity_report.md`, `surplus_segments_fair_value.md`, `speaker_notes_and_qa.md`, `change_log.md` | Model challenge, ladder and threshold stress, fair-value review, interview notes, findings revised |
 | `docs/` | Charter, evidence chronology, data quality, assumptions, claims diagnosis, model validation, pricing adequacy, remediation strategy, commercial impact, risks, governance and RACI, UK travel transfer, limitations, requirements matrix |
 | `presentation/portfolio_remediation_deck.pptx` | 7 slides with speaker notes (technical appendix is in `docs/technical_appendix.md`) |
-| `docs/excel_demo_guide.md` | One-page guide to the live Excel demonstration (Live_Demo sheet, elasticity input Assumptions!B4) |
+| `docs/excel_demo_guide.md` | One-page guide to the live Excel demonstration (Live_Demo sheet; retention what-if on Assumptions!B3) |
 | `excel/portfolio_remediation_model.xlsx` sheet `SEG05_Rate_Build` | Step-by-step SEG05 technical rate indication as live formulas (not on the slides) |
 | `docs/verification_report.md` | Numerical, render and workbook checks for the seven-slide deck and Excel demo |
 | `excel/portfolio_remediation_model.xlsx` | Editable underwriting model with live formulas, recalculated in LibreOffice and reconciled to Python |
@@ -67,7 +69,7 @@ make all                            # phases A to F, roughly 20 to 30 minutes (S
 make test
 ```
 
-Phases can run separately (`make phaseC`). Change a value in `config/assumptions.yaml` and re-run phases C to F to refresh everything. Seed 20261022.
+Phases can run separately (`make phaseC`), and every step runs alone (`python3 -m src.glm_modelling.step09_models`). Full beginner guide with a command for every step: `docs/how_to_run.md`. Change a value in `config/assumptions.yaml` and re-run phases C to F to refresh everything. Seed 20261022.
 
 ## What I would not claim
 
