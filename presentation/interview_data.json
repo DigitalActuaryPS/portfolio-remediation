@@ -81,7 +81,13 @@
   "full_evid": "9%",
   "prem_total": "13.54m",
   "prem_test": "10.63m",
-  "prem_scen": "9.03m"
+  "prem_scen": "9.03m",
+  "seg05_req": "891,162",
+  "seg05_cur": "677,685",
+  "claims_n": "4,534",
+  "seg05_blend": "+31.5%",
+  "ref_thr": "A13",
+  "gain_exact": "+42.6k"
  },
  "premium_bars": {
   "labels": [

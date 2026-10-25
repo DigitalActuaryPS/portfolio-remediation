@@ -26,7 +26,7 @@ def hdr(ws, row, vals, col=1):
         c = ws.cell(row, col + i, v); c.font = HDR; c.fill = HFILL; c.alignment = Alignment(wrap_text=True, vertical="center")
 
 
-def build(path):
+def build(path, demo_base=None):
     AS = assumptions(); P = params(AS); pol, cells = load_cells(); seg = pd.read_csv(TAB / "s12_segment_priorities.csv"); defs = scenario_defs(AS, seg)
     wb = Workbook()
     # ---------------- README ----------------
@@ -35,6 +35,7 @@ def build(path):
              "WHAT THIS IS: a forecast model for one renewal cycle on the 2003 French motor book (public CASdatasets extract). Every scenario result is a FORECAST UNDER SYNTHETIC ASSUMPTIONS, not observed performance and not a fact about Allianz.",
              "HOW TO USE: edit the BLUE cells with yellow fill on 'Assumptions' and the blue intended-change cells on 'Scenario_Inputs'. Summary, Cells, Ladder and Checks recalculate. Black = formula, blue = input, green = link to another sheet.",
              "LIVE QUESTION, 'what if retention is 10 points worse?': set Assumptions 'What-if shift in base renewal rate' to -10%. Summary row 'Margin change vs no action' and the Checks sheet update immediately.",
+             "LIVE DEMO SHEET: 'Live_Demo' shows the SEG05 Targeted chain (retention, retained policies, premium, claims, expenses, margin, incremental improvement, bridge) as live formulas beside a static copy of the published baseline. Edit one input on 'Assumptions' (elasticity, cell B4), read 'Live_Demo', then reset. A status line says whether you are at the published baseline.",
              "TAB COLOURS: green = live formulas; grey = STATIC Python output (does not recalculate); red = controls.",
              "UNITS: currency units of the source data (unspecified). Premium is the claims-testable annual premium, not earned premium. Claims are paid-to-date capped at 30,000 plus large-loss load and development, not ultimate.",
              "CELL DATA: 'Cells' columns A to F (segment, channel, policies, premium, expected claims, large-loss part) come from the Python pipeline (S11 blended claims). They are hardcoded inputs from that step and are not re-estimated here.",
@@ -347,12 +348,68 @@ def build(path):
             "French motor is a method demonstration and says nothing about Allianz travel experience."]
     for i, t_ in enumerate(lims, 1): wlm.cell(i, 1, t_).font = BOLD if i == 1 else BLK
     wlm.column_dimensions["A"].width = 130
+    # ---------------- Live_Demo: SEG05 Targeted chain, all live formulas ----------------
+    wd = wb.create_sheet("Live_Demo"); AR = lambda k: ref[k]
+    wd["A1"] = "LIVE DEMO: SEG05 Targeted scenario. Change ONE input on 'Assumptions' and watch this page recalculate."; wd["A1"].font = Font(name=F, bold=True, size=13)
+    wd["A2"] = "Column B is a LIVE FORMULA. Column C is a STATIC copy of the published baseline (pasted values, never recalculates). Column D = B minus C. FORECAST under synthetic assumptions, not observed results."; wd["A2"].font = BLK
+    wd["A3"] = '=IF(ABS(B24-C24)+1000*ABS(B14-C14)<0.5,"STATUS: AT PUBLISHED BASELINE","STATUS: ASSUMPTIONS CHANGED. Reset Assumptions!" & "'+AR("elasticity").split("!")[1].replace("$","")+'" & " to its starting value to return to baseline.")'; wd["A3"].font = Font(name=F, bold=True, color="C00000")
+    hdr(wd, 5, ["Input in force (live link, edit it on Assumptions)", "Live value", "Published baseline (static)", "Change", "What it means"])
+    inp = [("Elasticity: retention points lost per 1.0 of price change  [EDIT Assumptions!" + AR("elasticity").split("!")[1].replace("$", "") + "]", "=" + AR("elasticity"), DEC, "Price response: retention points lost per 1.0 (100%) of achieved rate change. At +13.5% achieved, 1.0 loses 13.5 points, 1.5 loses 20.25 points"),
+           ("Base renewal rate (with what-if shift)", "=" + AR("r0e"), PCT, "Renewal rate if price is unchanged"),
+           ("Adverse selection: claims uplift per unit of extra lapse", "=" + AR("adv"), DEC, "Leavers are assumed to be better risks, so stayers cost more"),
+           ("Realisation of intended rate (Targeted)", "=" + AR("real3"), PCT, "Share of the intended change actually achieved")]
+    for i, (lab, f_, fmt, note) in enumerate(inp, 6):
+        wd.cell(i, 1, lab).font = BLK; c = wd.cell(i, 2, f_); c.font = GRN; c.number_format = fmt; wd.cell(i, 5, note).font = BLK
+    hdr(wd, 11, ["SEG05 Targeted chain (all three channels of SEG05)", "Live (formula)", "Published baseline (static)", "Change", "Formula logic"])
+    chain = [("Intended rate change", "=Scenario_Inputs!$D$6", PCT, "Proposed first-step ceiling, not an approved rate"),
+             ("Achieved rate change (intended x realisation)", "=Cells!$AP$15", PCT, "+15% x 90%"),
+             ("Expected SEG05 retention", "=SUMPRODUCT(Cells!$C$15:$C$17,Cells!$AQ$15:$AQ$17)/SUM(Cells!$C$15:$C$17)", PCT, "Base renewal - elasticity x achieved rate change"),
+             ("Retained policies", "=SUMPRODUCT(Cells!$C$15:$C$17,Cells!$AQ$15:$AQ$17)", NUM, "Policies x retention"),
+             ("Retained policies if no action", "=SUMPRODUCT(Cells!$C$15:$C$17,Cells!$I$15:$I$17)", NUM, "Policies x base renewal"),
+             ("Fewer retained policies vs no action", "=B16-B15", NUM, "Volume given up"),
+             ("Adverse-selection claims uplift", "=Cells!$AR$15", PCT, "Adverse-selection factor x retention shortfall"),
+             ("Premium", "=SUM(Cells!$AS$15:$AS$17)", NUM, "Premium x (1 + achieved rate) x retention"),
+             ("Claims (net of any saving)", "=SUM(Cells!$AT$15:$AT$17)-SUM(Cells!$AU$15:$AU$17)", NUM, "Expected claims x retention x (1 + uplift)"),
+             ("Commission, variable and fixed expense", "=SUM(Cells!$AW$15:$AW$17)+SUM(Cells!$AX$15:$AX$17)+SUM(Cells!$AY$15:$AY$17)", NUM, "Fixed expense is partly stranded on leavers"),
+             ("SEG05 underwriting margin, Targeted", "=B19-B20-B21", NUM, "Premium - claims - expenses (still loss-making if negative)"),
+             ("SEG05 underwriting margin, no action", "=SUM(Cells!$R$15:$R$17)", NUM, "Same chain at zero rate change"),
+             ("INCREMENTAL IMPROVEMENT vs no action", "=B22-B23", NUM, "The headline figure"),
+             ("  of which higher price on retained policies", "=SUM(Cells!$BC$15:$BC$17)", NUM, "Bridge component"),
+             ("  of which volume change", "=SUM(Cells!$BB$15:$BB$17)", NUM, "Bridge component (positive because SEG05 is modelled loss-making)"),
+             ("  of which adverse selection", "=SUM(Cells!$BD$15:$BD$17)", NUM, "Bridge component"),
+             ("Portfolio incremental margin, Targeted (Summary)", "=Summary!$D$15", NUM, "Only SEG05 is repriced, so this equals the SEG05 improvement"),
+             ("Targeted beats no action?", "=Summary!$B$42", "General", "Live recommendation test"),
+             ("Best point estimate among scenarios 2 to 4", "=Summary!$B$45", "General", "Highest point estimate is not the recommendation: see evidence rule"),
+             ("Controls", "=Summary!$A$2", "General", "From the Checks sheet")]
+    for i, (lab, f_, fmt, note) in enumerate(chain, 12):
+        bold = lab.startswith("INCREMENTAL"); wd.cell(i, 1, lab).font = BOLD if bold else BLK; c = wd.cell(i, 2, f_); c.font = BOLD if bold else BLK; c.number_format = fmt; wd.cell(i, 5, note).font = BLK
+        if fmt != "General": d_ = wd.cell(i, 4, f"=B{i}-C{i}"); d_.number_format = fmt; d_.font = BLK
+    for i in range(6, 10):
+        d_ = wd.cell(i, 4, f"=B{i}-C{i}"); d_.number_format = wd.cell(i, 2).number_format
+    if demo_base:
+        for r_, v_ in demo_base.items():
+            c = wd.cell(r_, 3, v_); c.font = BLK; c.fill = GREY; c.number_format = wd.cell(r_, 2).number_format
+    wd.column_dimensions["A"].width = 74; wd.column_dimensions["B"].width = 18; wd.column_dimensions["C"].width = 24; wd.column_dimensions["D"].width = 14; wd.column_dimensions["E"].width = 78
+    wd.sheet_properties.tabColor = "1BAF7A"; wd.freeze_panes = "A5"
     for nm_, col_ in (("Summary", "1BAF7A"), ("Cells", "1BAF7A"), ("Assumptions", "2A78D6"), ("Scenario_Inputs", "2A78D6")): wb[nm_].sheet_properties.tabColor = col_
-    order = ["README", "Summary", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
+    order = ["README", "Summary", "Live_Demo", "Assumptions", "Scenario_Inputs", "Ladder", "Checks", "Cells", "Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan", "Limitations"]
     wb._sheets = [wb[n] for n in order if n in wb.sheetnames]
     wb.active = 1
     meta["checks_rows"] = (4, last_chk); meta["ladder_rows"] = (32, 37); meta["seg"] = SEGID
     wb.save(path)
+
+
+def _force_auto_calc(path):
+    """LibreOffice omits calcMode; set automatic calculation and full recalculation on open so Excel never shows stale values."""
+    import zipfile, re, os, tempfile
+    tmp = str(path) + ".tmp"
+    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for it in zin.infolist():
+            data = zin.read(it.filename)
+            if it.filename == "xl/workbook.xml":
+                x = data.decode("utf-8"); x = re.sub(r"<calcPr[^>]*/>", '<calcPr calcMode="auto" fullCalcOnLoad="1" iterate="false" refMode="A1"/>', x); data = x.encode("utf-8")
+            zout.writestr(it, data)
+    os.replace(tmp, path)
 
 
 def recalc(path):
@@ -364,6 +421,7 @@ def recalc(path):
     with tempfile.TemporaryDirectory() as td:
         subprocess.run([soffice, "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", td, str(path)], capture_output=True, text=True, timeout=180, check=True)
         shutil.copy(os.path.join(td, os.path.basename(path)), path)
+    _force_auto_calc(path)
     wbv = load_workbook(path, data_only=True); wbf = load_workbook(path)
     nform = sum(1 for ws in wbf for row in ws.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("="))
     errs = sum(1 for ws in wbv for row in ws.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("#"))
@@ -373,6 +431,9 @@ def recalc(path):
 def run():
     ck = Checks(STEP); path = ROOT / "excel" / "portfolio_remediation_model.xlsx"; build(path)
     res = recalc(path)
+    from openpyxl import load_workbook as _lw
+    _w = _lw(path, data_only=True)["Live_Demo"]; base = {r: _w.cell(r, 2).value for r in list(range(6, 10)) + list(range(12, 29))}
+    build(path, base); res = recalc(path)
     ck.add("recalculation succeeded with zero formula errors", res.get("status") == "success" and res.get("total_errors", 1) == 0, str({k: res.get(k) for k in ("status", "total_formulas", "total_errors")}))
     from openpyxl import load_workbook
     wb = load_workbook(path, data_only=True); s = wb["Summary"]
@@ -420,7 +481,20 @@ def run():
     v3 = variant({("Assumptions", f"B{mrow}"): 0.68}); st3 = [v3["Checks"].cell(r, 4).value for r in range(c0, c1 + 1)]
     ck.add("an impossible expense-and-margin combination is flagged REVIEW", "REVIEW" in st3, str(st3))
     ck.add("static sheets are labelled STATIC", all(str(wb[n].cell(1, 1).value).startswith("STATIC") for n in ("Segments", "Sensitivities", "Simulation", "Ladder_Stress", "Phase_A_Validation", "Fair_Value_Plan")))
-    save_result(STEP, dict(file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst, ladder_max_diff=ld, whatif_max_diff=dd))
+    # ---- live demo checks: elasticity 1.0 -> 1.5, adverse selection 0.25 -> 0.50, and reset ----------------------------------------------------
+    ld_ = wb["Live_Demo"]; ck.add("Live_Demo incremental improvement equals Summary Targeted margin change at baseline", abs(ld_["B24"].value - s["D15"].value) < 0.01 and abs(ld_["B28"].value - s["D15"].value) < 0.01, f"{ld_['B24'].value:,.1f}")
+    ck.add("Live_Demo shows baseline status and zero change", str(ld_["A3"].value).startswith("STATUS: AT PUBLISHED BASELINE") and abs(ld_["D24"].value) < 1e-6)
+    ck.add("Live_Demo bridge components add to the incremental improvement", abs(ld_["B25"].value + ld_["B26"].value + ld_["B27"].value - ld_["B24"].value) < 0.01)
+    el_row = [f"B{r}" for r in range(2, 40) if str(wa_["Assumptions"].cell(r, 1).value).startswith("Elasticity")][0]; ad_row = [f"B{r}" for r in range(2, 40) if str(wa_["Assumptions"].cell(r, 1).value).startswith("Adverse selection")][0]
+    vd = variant({("Assumptions", el_row): 1.5}); ld2 = vd["Live_Demo"]
+    meta["demo_elast15"] = {k_: ld2[c_].value for k_, c_ in dict(retention="B14", retained="B15", fewer="B17", uplift="B18", premium="B19", claims="B20", expense="B21", margin="B22", incremental="B24", price="B25", volume="B26", adverse="B27", portfolio="B28").items()}
+    ck.add("elasticity 1.5 recalculates retention, premium, claims, expenses, margin and improvement", abs(ld2["B14"].value - (0.85 - 1.5 * 0.135)) < 1e-9 and ld2["B19"].value != ld_["B19"].value and ld2["B20"].value != ld_["B20"].value and ld2["B21"].value != ld_["B21"].value and ld2["B24"].value != ld_["B24"].value and str(ld2["A3"].value).startswith("STATUS: ASSUMPTIONS CHANGED"), str(meta["demo_elast15"]))
+    vd2 = variant({("Assumptions", el_row): 1.5, ("Assumptions", ad_row): 0.5}); meta["demo_combo"] = dict(incremental=vd2["Live_Demo"]["B24"].value, retention=vd2["Live_Demo"]["B14"].value, best=vd2["Live_Demo"]["B30"].value)
+    vr = variant({("Assumptions", el_row): 1.5}); vr_ = lw(path)  # reset test: restore original value in a changed copy
+    with tempfile.TemporaryDirectory() as td_:
+        vp_ = os.path.join(td_, "r.xlsx"); w4 = lw(path); w4["Assumptions"][el_row] = 1.5; w4["Assumptions"][el_row] = 1.0; w4.save(vp_); recalc(vp_); w5 = lw(vp_, data_only=True)["Live_Demo"]
+        ck.add("restoring elasticity to 1.0 returns Live_Demo to the published baseline", str(w5["A3"].value).startswith("STATUS: AT PUBLISHED BASELINE") and abs(w5["B24"].value - ld_["B24"].value) < 1e-6)
+    save_result(STEP, dict(demo_elasticity_1_5=meta["demo_elast15"], demo_combined=meta["demo_combo"], file="excel/portfolio_remediation_model.xlsx", formulas=res.get("total_formulas"), max_diff=worst, ladder_max_diff=ld, whatif_max_diff=dd))
     log_evidence("S19", "Give underwriters an editable model that recalculates and agrees with the Python engine.", "openpyxl workbook with assumptions, scenario inputs, 36-cell engine for four scenarios, summary, bridge and reconciliation; recalculated in LibreOffice and compared with Python output.",
                  "src/reporting/step19_excel.py; excel/portfolio_remediation_model.xlsx", f"{ck.summary()}. {res.get('total_formulas')} formulas, {res.get('total_errors')} errors; max difference to Python {worst:.6f}.",
                  "Editable levers (retention, adverse selection, commission, expense, claims level, realisation, intended price change) flow through live formulas.", "Lets a pricing or finance reviewer test the recommendation without Python.", "Static sheets (Segments, Sensitivities) do not recalculate. Cell inputs come from the Python pipeline.", "Done", "n/a", "Deck and papers")

@@ -39,7 +39,9 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | `docs/executive_recommendation.md` | Decision paper (start here) |
 | `docs/model_challenge_and_calibration_report.md`, `scenario_sensitivity_report.md`, `surplus_segments_fair_value.md`, `speaker_notes_and_qa.md`, `change_log.md` | Model challenge, ladder and threshold stress, fair-value review, interview notes, findings revised |
 | `docs/` | Charter, evidence chronology, data quality, assumptions, claims diagnosis, model validation, pricing adequacy, remediation strategy, commercial impact, risks, governance and RACI, UK travel transfer, limitations, requirements matrix |
-| `presentation/portfolio_remediation_deck.pptx` | 9 main slides with speaker notes, plus 18 appendix slides |
+| `presentation/portfolio_remediation_deck.pptx` | 7 main slides with speaker notes, plus 18 appendix slides |
+| `docs/excel_demo_guide.md` | One-page guide to the live Excel demonstration (Live_Demo sheet, elasticity input Assumptions!B4) |
+| `docs/verification_report.md` | Numerical, render and workbook checks for the seven-slide deck and Excel demo |
 | `excel/portfolio_remediation_model.xlsx` | Editable underwriting model with live formulas, recalculated in LibreOffice and reconciled to Python |
 | `dashboard/portfolio_monitor.html` | Static Plotly monitor, executive view first (portfolio position, priority risks, segments, financial impact, actions); technical, commercial and remediation views; every panel badged observed, model, scenario or proposed |
 | `src/` | Pipeline by step (S02 to S24) |

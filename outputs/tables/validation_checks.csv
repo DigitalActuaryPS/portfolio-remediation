@@ -185,7 +185,7 @@ S17,no realised-result claim in remediation view,True,
 S18,six mapping rows,True,
 S18,twelve data requirement rows (as listed in the brief),True,
 S18,every regulatory row has a URL and a verification status,True,
-S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2726, 'total_errors': 0}"
+S19,recalculation succeeded with zero formula errors,True,"{'status': 'success', 'total_formulas': 2772, 'total_errors': 0}"
 S19,"workbook reproduces Python engine (premium, claims, commission, fixed, margin, retained) within 0.01",True,max abs diff 0.000000
 S19,workbook bridge residual is zero for scenarios 2 to 4,True,
 S19,workbook bridge components equal Python bridge within 0.01,True,max abs diff 0.000000
@@ -196,14 +196,26 @@ S19,what-if 'retention 10 points worse' in Excel equals the Python engine at bas
 S19,a Targeted price change above the guardrail turns the control to REVIEW,True,CONTROLS: 1 item(s) need review (see Checks)
 S19,an impossible expense-and-margin combination is flagged REVIEW,True,"['INFO', 'PASS', 'PASS', 'REVIEW', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS', 'PASS']"
 S19,static sheets are labelled STATIC,True,
+S19,Live_Demo incremental improvement equals Summary Targeted margin change at baseline,True,"42,638.8"
+S19,Live_Demo shows baseline status and zero change,True,
+S19,Live_Demo bridge components add to the incremental improvement,True,
+S19,"elasticity 1.5 recalculates retention, premium, claims, expenses, margin and improvement",True,"{'retention': 0.6475, 'retained': 1989.12, 'fewer': 622.08, 'uplift': 0.050625, 'premium': 498039.324545, 'claims': 341809.960629787, 'expense': 212675.7973635, 'margin': -56446.4334482866, 'incremental': 38457.6603448865, 'price': 41466.7102815, 'volume': 13461.2694036677, 'adverse': -16470.3193402812, 'portfolio': 38457.6603448852}"
+S19,restoring elasticity to 1.0 returns Live_Demo to the published baseline,True,
 S20,premium reconciles: total less exclusions equals claims-testable,True,"13,544,253 - 2,915,001 = 10,629,252"
 S20,no-action scenario premium equals claims-testable premium times base renewal rate,True,"10,629,252 x 85% = 9,034,864"
 S20,credibility formula reproduces the SEG05 blended indication,True,"Z 0.6126, blend 0.3150"
 S20,"full-credibility benchmark equals (1.645 / 0.05) squared, rounded",True,1082.4 vs 1082
 S20,credibility threshold of 0.5 corresponds to about 270 claims,True,
+S20,SEG05 chain: frequency x severity equals capped cost,True,"0.1324 x 1,045 x 3072"
+S20,SEG05 chain: blended claims = Z x observed + (1-Z) x model,True,
+S20,SEG05 chain: required premium equals segment table and indication is +31.5%,True,"891,162 / 677,685"
+S20,credibility formula and benchmark reproduce SEG05 Z,True,
+S20,Targeted is positive in every one-at-a-time sensitivity,True,"min 22,908"
+S20,economics table reconciles: premium - claims - expenses = margin,True,
+S20,bridge components sum to the incremental margin,True,
 S20,deck built,True,
 S20,deck passes package validation,True,
-S20,deck has at most 9 main slides,True,"9 main, 27 total"
+S20,deck has exactly 7 main slides,True,"7 main, 25 total"
 S20,every main slide has six-part speaker notes,True,
 S20,deck states synthetic assumptions,True,
 S20,deck discloses the retention assumption and the pilot framing,True,"85% to 71.5%, 415 fewer"

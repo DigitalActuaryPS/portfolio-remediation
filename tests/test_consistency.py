@@ -35,14 +35,14 @@ def test_dashboard_is_self_contained_and_badged(root):
     assert "No post-implementation data exist" in h
 
 
-def test_deck_has_nine_main_slides_with_six_part_notes(root):
+def test_deck_has_seven_main_slides_with_six_part_notes(root):
     sl = list(Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")).slides)
     main = [x for x in sl if x.has_notes_slide and "Main message" in x.notes_slide.notes_text_frame.text]
-    assert len(main) == 9 and sl[:9] == main
+    assert len(main) == 7 and sl[:7] == main
     for x in main:
         t = x.notes_slide.notes_text_frame.text
         assert all(p in t for p in ("Spoken explanation", "Business interpretation", "Transition", "Likely panel challenge", "Accurate response"))
-    assert all(any(sh.has_text_frame and sh.text_frame.text == "APPENDIX" for sh in x.shapes) for x in sl[9:])
+    assert all(any(sh.has_text_frame and sh.text_frame.text == "APPENDIX" for sh in x.shapes) for x in sl[7:])
 
 
 def test_ladder_reconciles_to_scenario_engine_and_deck(root, results):
@@ -146,10 +146,11 @@ def test_fair_value_review_has_owners_evidence_gate(root):
 
 
 def test_main_deck_slide_titles_match_phase_b_structure(root):
-    pr = Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")); sl = list(pr.slides)[:9]
+    pr = Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")); sl = list(pr.slides)[:7]
     txt = [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) for s in sl]
-    assert "Roadmap" in txt[7] and "Targeted" in txt[6] and "Blended" in txt[6] and "Full" in txt[6]
-    assert "SEG05 =" in txt[5]
+    assert "approve validation and pilot design" in txt[6] and "Targeted" in txt[4] and "Blended" in txt[4] and "Full" in txt[4]
+    assert "SEG05" in txt[3] and "Z = min(1, sqrt(claims / 1,082))" in " ".join(c.text for sh in sl[3].shapes if sh.has_table for r in sh.table.rows for c in r.cells) + txt[3]
+    assert "Frequency GLM" in txt[2] and "Rate indication" in " ".join(c.text for sh in sl[2].shapes if sh.has_table for r in sh.table.rows for c in r.cells)
 
 
 def _deck_texts(root):
@@ -157,19 +158,22 @@ def _deck_texts(root):
     return pr, [" ".join(sh.text_frame.text for sh in s.shapes if sh.has_text_frame) + " " + " ".join(c.text for sh in s.shapes if sh.has_table for r in sh.table.rows for c in r.cells) for s in sl]
 
 
-def test_context_slide_is_slide_two_and_framed_as_simulated(root):
-    pr, txt = _deck_texts(root); t = txt[1]
-    assert "Case Context: The Business Question, My Remit and Analytical Approach" in t
-    for w in ["simulated", "Not an Allianz portfolio", "Data validation", "Portfolio diagnosis", "Actuarial modelling", "Segment prioritisation", "Commercial evaluation", "Decision and monitoring", "not an approved price rise", "AI-assisted"]:
+def test_slide_one_gives_context_task_flow_and_headline(root):
+    pr, txt = _deck_texts(root); t = txt[0]
+    for w in ["Not Allianz internal experience", "My analytical task", "Headline recommendation", "not approval of an immediate rate increase", "No pilot has been run", "Data integrity", "Claims diagnosis", "Technical pricing", "Credibility and validation", "Options and economics", "Decision and controls", "synthetic"]:
         assert w in t, w
-    for w in ["GLM", "bootstrap", "nested", "Gamma"]:
-        assert w not in t, w
-    assert "Main message" in pr.slides[1].notes_slide.notes_text_frame.text
+    assert "Main message" in pr.slides[0].notes_slide.notes_text_frame.text
+
+
+def test_main_slides_carry_required_distinctions(root):
+    pr, txt = _deck_texts(root); main = " ".join(txt[:7])
+    for w in ["not earned", "paid to date", "not an actuarial fact", "retention falls to 71.5%", "415 fewer", "loss-making", "not an approved rate", "hypothetical", "Fair-value assessment is separate", "no UK travel experience", "not the probability", "does not prove adequate risk differentiation"]:
+        assert w.lower() in main.lower() or w.lower() in " ".join(x.notes_slide.notes_text_frame.text for x in list(pr.slides)[:7]).lower(), w
 
 
 def test_premium_reconciliation_and_credibility_in_appendix(root):
     import json
-    _, txt = _deck_texts(root); app = " ".join(txt[9:])
+    _, txt = _deck_texts(root); app = " ".join(txt[7:])
     pc = pd.read_csv(root / "outputs/tables/s10_premium_components.csv").set_index("component").premium
     total = float(pc.sum()) if "Total" not in pc.index else float(pc["Total"])
     assert "13,544,253" in app and "10,629,252" in app and "9,034,864" in app and "not earned premium" in app
@@ -177,7 +181,7 @@ def test_premium_reconciliation_and_credibility_in_appendix(root):
 
 
 def test_retention_wording_and_regulatory_scope(root):
-    pr, txt = _deck_texts(root); main = " ".join(txt[:9]); notes = " ".join(s.notes_slide.notes_text_frame.text for s in list(pr.slides)[:9])
+    pr, txt = _deck_texts(root); main = " ".join(txt[:7]); notes = " ".join(s.notes_slide.notes_text_frame.text for s in list(pr.slides)[:7])
     assert "additionally sensitive to retention and adverse selection" in main
     assert "ENBP" not in main and "equivalent new business" not in main.lower() and "ICOBS" not in main
     assert "any breach of applicable pricing, fair-value, product-governance or other regulatory requirements" in main.lower()
@@ -191,3 +195,24 @@ def test_roadmap_has_four_stages_with_design_before_approval(root):
     plan = pd.read_csv(root / "outputs/tables/s16_implementation_plan.csv")
     assert len(plan) == 4 and plan.stage[1].startswith("Stage 2: Design the pilot") and plan.stage[2].startswith("Stage 3: Run a controlled pilot, only if authorised")
     assert "then" in plan.activities[1].lower()
+
+
+def test_live_demo_sheet_is_formula_driven_and_matches_python(root, results):
+    import zipfile, re
+    wb = load_workbook(root / "excel/portfolio_remediation_model.xlsx"); ws = wb["Live_Demo"]
+    assert all(str(ws.cell(r, 2).value).startswith("=") for r in list(range(6, 10)) + list(range(12, 29)))
+    assert all(not str(ws.cell(r, 3).value).startswith("=") and ws.cell(r, 3).value is not None for r in list(range(6, 10)) + list(range(12, 29)))
+    cp = re.findall(r"<calcPr[^>]*>", zipfile.ZipFile(root / "excel/portfolio_remediation_model.xlsx").read("xl/workbook.xml").decode())[0]
+    assert 'calcMode="auto"' in cp and 'fullCalcOnLoad="1"' in cp
+    assert wb["Assumptions"]["A4"].value.startswith("Elasticity") and wb["Assumptions"]["B4"].value == 1
+    oat = pd.read_csv(root / "outputs/tables/s15_one_at_a_time.csv").set_index("sensitivity")
+    e15 = results["S19"]["demo_elasticity_1_5"]
+    assert abs(e15["incremental"] - oat.loc["Retention: high elasticity (1.5)", "delta_Targeted repricing"]) < 0.01
+    assert abs(e15["retention"] - 0.6475) < 1e-9 and e15["margin"] < 0
+    assert results["S19"]["demo_combined"]["incremental"] > 0
+
+
+def test_demo_guide_names_exact_cells_and_reset(root):
+    g = (root / "docs/excel_demo_guide.md").read_text()
+    for w in ["Assumptions!B4", "Live_Demo", "1.50", "Reset to baseline", "Backup demonstration", "AT PUBLISHED BASELINE", "64.75", "approved price action"]:
+        assert w in g, w

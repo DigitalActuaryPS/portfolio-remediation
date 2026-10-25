@@ -8,7 +8,7 @@ PHASES = {
     "C": ["src.technical_pricing.step10_premium_structure", "src.technical_pricing.step11_technical_pricing", "src.model_challenge.step22_model_challenge", "src.remediation.step12_prioritise"],
     "D": ["src.remediation.step13_interventions", "src.commercial_scenarios.step14_scenarios", "src.commercial_scenarios.step15_stress", "src.commercial_scenarios.step23_rate_ladder", "src.model_challenge.step24_honest_validation"],
     "E": ["src.remediation.step16_operating_model", "src.reporting.step17_dashboard", "src.remediation.step18_uk_travel"],
-    "F": ["src.reporting.step19_excel", "src.reporting.step20_deck", "src.reporting.step21_docs"],
+    "F": ["src.reporting.step19_excel", "src.reporting.step20a_exhibits", "src.reporting.step20_deck", "src.reporting.step22_interview_deck", "src.reporting.step21_docs", "src.reporting.step23_verification_report"],
 }
 
 

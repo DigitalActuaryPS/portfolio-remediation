@@ -72,8 +72,11 @@ def log_evidence(step_id, objective, action, code, validation, result, meaning, 
                objective=objective, action=action, code=code, validation=validation, result=result,
                business_meaning=meaning, limitations=limitations, status=status, decision_gate=gate,
                next_action=next_action)
-    with open(EVD / "evidence_log.jsonl", "a") as fh:
-        fh.write(json.dumps(row, default=_js) + "\n")
+    f = EVD / "evidence_log.jsonl"; rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    idx = [i for i, r in enumerate(rows) if r.get("step_id") == step_id]
+    if idx: rows[idx[0]] = row; rows = [r for i, r in enumerate(rows) if i not in idx[1:]]  # re-running a step replaces its row in place
+    else: rows.append(row)
+    f.write_text("".join(json.dumps(r, default=_js) + "\n" for r in rows))
 
 
 class Checks:

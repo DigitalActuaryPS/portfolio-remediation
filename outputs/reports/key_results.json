@@ -2675,16 +2675,36 @@
     }
   },
   "S19": {
+    "demo_elasticity_1_5": {
+      "retention": 0.6475,
+      "retained": 1989.12,
+      "fewer": 622.08,
+      "uplift": 0.050625,
+      "premium": 498039.324545,
+      "claims": 341809.960629787,
+      "expense": 212675.7973635,
+      "margin": -56446.4334482866,
+      "incremental": 38457.6603448865,
+      "price": 41466.7102815,
+      "volume": 13461.2694036677,
+      "adverse": -16470.3193402812,
+      "portfolio": 38457.6603448852
+    },
+    "demo_combined": {
+      "incremental": 21987.3410046052,
+      "retention": 0.6475,
+      "best": "4 Blended remediation"
+    },
     "file": "excel/portfolio_remediation_model.xlsx",
-    "formulas": 2726,
+    "formulas": 2772,
     "max_diff": 5.587935447692871e-09,
     "ladder_max_diff": 6.002665031701326e-11,
     "whatif_max_diff": 4.94765117764473e-10
   },
   "S20": {
     "file": "presentation/portfolio_remediation_deck.pptx",
-    "slides": 27,
-    "main_slides": 9
+    "slides": 25,
+    "main_slides": 7
   },
   "S21": {
     "docs": 21
