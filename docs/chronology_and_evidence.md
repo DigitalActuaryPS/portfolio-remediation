@@ -310,7 +310,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** 
-- **Logged (UTC):** 2026-10-26 10:23:07
+- **Logged (UTC):** 2026-10-26 11:31:48
 
 ## S21
 
@@ -324,7 +324,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-26 10:23:08
+- **Logged (UTC):** 2026-10-26 11:31:49
 
 ## S09b
 

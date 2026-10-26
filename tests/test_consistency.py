@@ -1,3 +1,4 @@
+import re
 import pandas as pd
 from openpyxl import load_workbook
 from pptx import Presentation
@@ -44,8 +45,8 @@ def test_deck_has_thirteen_slides_with_full_notes(root):
     main = [x for x in sl if x.has_notes_slide and "Main message" in x.notes_slide.notes_text_frame.text]
     assert len(main) == 13 and sl == main
     for x in main:
-        pts = [l for l in x.notes_slide.notes_text_frame.text.split("\n") if l.startswith("- ")]
-        assert 5 <= len(pts) <= 7
+        pts = [l for l in x.notes_slide.notes_text_frame.text.splitlines() if re.match(r"\d\. ", l)]
+        assert 1 <= len(pts) <= 5 and sum(len(l.split()) - 1 for l in pts) <= 100
 
 
 def test_ladder_reconciles_to_scenario_engine_and_deck(root, results):
