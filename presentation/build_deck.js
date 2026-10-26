@@ -59,7 +59,7 @@ const node = (s, x, y, w, h, head, lines, col, fs) => { s.addShape(pres.shapes.R
 
 // 1 Case context (the what and why) (layout and wording from the presenter's edited deck)
 let s = hd("Portfolio Remediation case context", "CAS French motor public data (fremotor1a)", [], { kpi: false, nocomm: true });
-box(s, 0.35, 1.3, 4.2, 2.2, "The situation", ["What: public historical French motor data (2003), used to simulate a portfolio remediation.", "Why this data: it is free, reproducible and not confidential, with policy and claims files, premium by cover and 4,534 claims to segment. Motor is a line I know and the method transfers to travel.", "Why the problem: a portfolio can look adequate overall and still hide pricing imbalances"], 9.5);
+box(s, 0.35, 1.3, 4.2, 2.2, "The situation", ["Simulate a portfolio remediation on public historical French motor data (2003).", "Why this data: it is free, reproducible and not confidential, with premium and rating factors by cover and 4,534 claims (with event date) to segment.", "Why the problem: a portfolio can look adequate overall and still hide pricing imbalances."], 10);
 box(s, 0.35, 3.6, 4.2, 1.85, "My analytical task", ["Establish data quality and a reliable population", "Investigate claims experience", "Estimate technical cost and challenge deficiencies", "Compare actions and recommend the next management decision"], 10);
 panel(s, 4.7, 1.3, 4.95, 1.45); tbl(s, mkT(["Role", "Responsibility (proposed)"], [["Me (actuary)", "Own the remediation decision process: technical indication, credibility, options and recommendation"], ["Data analyst", "Build and reconcile policy, claims and premium data; produce exhibits and the monitoring refresh"], ["UW analyst", "Test segment definitions and rate, terms and distribution options with Underwriting and Product"]]), 4.8, 1.37, 4.75, [0.95, 3.8], 7.5, 0.3);
 panel(s, 4.7, 2.85, 4.95, 2.55); tbl(s, mkT(["Stakeholder", "Question I would take to them (proposed)"], [["Claims and Reserving", "How do paid claims develop to ultimate, and have large-loss or handling practices changed?"], ["Pricing", "Does my technical cost reconcile to your model, trend, loadings and current rates, and what explains each gap?"], ["Underwriting and Product", "Which levers fit the segment: rate, terms or eligibility, and what would each do to the mix?"], ["Finance", "Which expense, margin and retention assumptions are plausible against plan?"], ["Distribution and partners", "Who sells this segment, and how would a change affect volume, commission and the relationship?"], ["Governance", "Does the action meet fair-value and product-governance duties, and what evidence is needed first?"], ["After implementation", "Monitor against agreed triggers; continue, amend or stop"]]), 4.8, 2.9, 4.75, [1.25, 3.5], 7.5, 0.28);
@@ -67,13 +67,13 @@ s.addNotes(NOTES[0]);
 
 // 2 Tools used in this case study (the how)
 s = hd("Case study tools", "How: the tools used in this case study", [], { kpi: false, nocomm: true });
-const FL = [["Source", "Public data", "0B4A9E", ["CASdatasets French motor (fremotor1a)", "A policy file and a claims file", "2003 cohort validated"]],
-  ["Control", "SQL", "52514E", ["Checks run in SQLite", "Policy to claims links, premium totals", "Results must match Python"]],
-  ["Analyse", "Python", NAVY, ["pandas, statsmodels, scikit-learn", "Frequency and severity GLMs, tree segments", "Credibility and scenario engine"]],
-  ["Challenge", "Excel", "1E7B4F", ["Live model for the priority segment", "Every rate-build step is a formula", "Change one input, see the impact"]],
+const FL = [["Source", "Public data", "0B4A9E", ["CASdatasets French motor (fremotor1a)", "A policy file and a claims file"]],
+  ["Control", "SQL", "52514E", ["Reconcile policies, claims and premium", "Control totals before analysis"]],
+  ["Analyse", "Python", NAVY, ["pandas, statsmodels, scikit-learn", "Frequency and severity GLMs", "Segments and credibility", "Scenario engine"]],
+  ["Challenge", "Excel", "1E7B4F", ["Transparent rate and impact model", "Every rate-build step is a formula", "Change one input, see the impact"]],
   ["Present", "PowerPoint", "B25A00", ["This deck, numbers from the Python outputs", "Static HTML dashboard for monitoring", "Tests re-run the whole case"]]];
 FL.forEach((f, i) => { const x = 0.35 + i * 1.9; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 1.7, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 1.7, 2.0, f[1], f[3], f[2], 9.5); if (i < FL.length - 1) ARW(s, x + 1.72, 2.55, 0.16, 0, NAVY); });
-box(s, 0.35, 3.75, 9.3, 1.3, "Not used in this case study, but part of my toolkit", ["Power BI: monitoring dashboards and a star-schema policy data pipeline in my own work", "MySQL for production policy data, and Emblem for GLM pricing models", "Not needed here: a public file of this size runs in SQLite and Python, and the monitoring view is a static HTML dashboard"], 10);
+box(s, 0.35, 3.75, 9.3, 1.3, "Not used in this case study, but part of my toolkit", ["MySQL: reconcile policies, claims and premium, and control totals before analysis", "Power BI: monitoring dashboards and a star-schema policy data pipeline in my own work"], 10);
 s.addNotes(NOTES[1]);
 
 // 3 Claims and policy data (explains the summary table repeated top right on every analytical slide)
@@ -93,7 +93,7 @@ RD(s, X.interp.claims_l, g4.x, 1.3 + g4.h + 0.12, g4.w, 0.5); s.addNotes(NOTES[3
 // 5 Large-loss concentration (one chart plus how to read it)
 s = hd("Large-loss concentration", "Claims ranked by size | 2003 cohort", ["Largest 1% of claims carry " + K1.top1 + " of paid", "Largest 20% carry 74%", "Claims are capped at 30,000 for modelling; the excess is loaded back"]);
 const g5 = imgc(s, "s20_claims_conc", 1.3, 6.5, "Cumulative paid amount by claim size rank", 3.4);
-RD(s, X.interp.claims_r, g5.x - 1.2, 1.3 + g5.h + 0.12, g5.w + 2.4, 0.5);
+RD(s, X.interp.claims_r, g5.x, 1.3 + g5.h + 0.12, g5.w, 0.5);
 s.addNotes(NOTES[4]);
 
 // 6 Rating factors (four panels, each with its interpretation line)
@@ -110,10 +110,10 @@ s.addNotes(NOTES[6]);
 
 // 8 SEG05 indication build and sensitivity (tables)
 s = hd("SEG05 indication", "Credibility blend and sensitivity", ["Blended indication " + K1.seg05_blend + " from observed " + K1.seg05_obs + " and model " + K1.seg05_mod, "Credibility Z = min(1, sqrt(claims / 1,082)) = " + K1.seg05_z, "Assumption changes move it between " + K1.seg05_lo + " and " + K1.seg05_hi]);
-panel(s, 0.35, 1.3, 4.55, 2.6); tbl(s, D.seg05_table, 0.45, 1.4, 4.35, [3.0, 1.35], 9.5, 0.27);
-panel(s, 5.1, 1.3, 4.55, 2.2); tbl(s, D.sens_table, 5.2, 1.4, 4.35, [3.15, 1.2], 9.5, 0.3);
-RD(s, "Z is a weight, not a probability. 406 claims give about 61% weight on SEG05's own experience and 39% on the model.", 0.35, 4.05, 4.55, 0.5);
-RD(s, "The interval shows claims randomness only. Assumptions (development, large-loss load, expenses) move the answer more.", 5.1, 3.65, 4.55, 0.5);
+panel(s, 0.35, 1.3, 4.55, 2.75); tbl(s, D.seg05_table, 0.45, 1.35, 4.35, [3.0, 1.35], 9.5, 0.3);
+panel(s, 5.1, 1.3, 4.55, 2.75); tbl(s, D.sens_table, 5.2, 1.35, 4.35, [3.15, 1.2], 9.5, 0.45);
+RD(s, "Z is a weight, not a probability. 406 claims give about 61% weight on SEG05's own experience and 39% on the model.", 0.35, 4.2, 4.55, 0.55);
+RD(s, "The interval shows claims randomness only. Assumptions (development, large-loss load, expenses) move the answer more.", 5.1, 4.2, 4.55, 0.55);
 s.addNotes(NOTES[7]);
 
 // 9 Strategy comparison
@@ -128,7 +128,7 @@ s = hd("Commercial impact: SEG05 Targeted", "One renewal cycle | retention scena
 panel(s, 0.35, 1.3, 5.3, 3.0); tbl(s, D.econ_table, 0.45, 1.4, 5.1, [2.3, 1.1, 1.7], 9.5, 0.3);
 s.addShape(pres.shapes.RECTANGLE, { x: 5.8, y: 1.3, w: 3.85, h: 3.0, fill: { color: "FFFFFF" }, line: { color: YEL, width: 1.75 } });
 s.addText([{ text: "Assumed (synthetic), not observed", options: { bold: true, breakLine: true } }, { text: "Base retention " + K1.ret0 + "; elasticity 1.0; adverse-selection factor 0.25; realisation 90% of the intended step (achieved rate 13.5%).", options: { breakLine: true } }, { text: " ", options: { breakLine: true, fontSize: 5 } }, { text: "The volume effect is positive only because SEG05 is modelled as loss-making.", options: { breakLine: true } }, { text: " ", options: { breakLine: true, fontSize: 5 } }, { text: "Technical versus commercial: ", options: { bold: true } }, { text: "the technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection." }], { x: 5.92, y: 1.3, w: 3.62, h: 3.0, fontSize: 9.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "middle" });
-RD(s, "A +15% step becomes +13.5% achieved. About " + K1.lost + " policies are lost and SEG05 still loses money, so price alone does not finish the job.", 0.35, 4.45, 9.3, 0.5);
+
 s.addNotes(NOTES[9]);
 
 // 11 Margin bridge (one chart)

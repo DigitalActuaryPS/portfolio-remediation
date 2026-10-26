@@ -6,614 +6,144 @@ One block per main slide, then the likely questions. Notes are generated from th
 
 ## Slide 1: Case context
 
-- Main message: What I chose and why, the problem, and how I would work on it. Slides 1 and 2 answer what, why and how. (0.75 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- This is a self-directed case. Nobody assigned it. I built it to show how I approach a portfolio remediation
-- WHAT: public historical French motor data (CASdatasets fremotor1a), 2003 cohort, used to simulate a remediation
-- WHY this data: free and reproducible, not confidential, a policy file and a claims file with premium split by cover, and 4,534 claims, enough to segment and test
-- WHY motor: a line I know, and the method transfers to UK travel (last slide)
-- WHY this problem: a portfolio can look adequate overall and still hide pricing imbalances
-- A rate indication is the percentage change in premium needed to cover expected claims, expenses and margin. Negative means premium is above technical cost
-- The average rate indication is -5.6%, so premium is slightly above cost on average. Segment indications range -40% to +100%. That gap between average and segments is the whole case
-- My task in four steps: establish data quality and a reliable population; investigate claims experience; estimate technical cost and challenge deficiencies; compare actions and recommend the next management decision
-- The management question: where is price out of line with technical cost, how reliable is that finding, and what is the smallest defensible first step
-
-- DEPTH (say these next):
-- Limits, stated up front: this is not Allianz experience; the data has no exposure period, no earned premium (premium is on an annual basis, not earned) and no reserves or ultimate claims. Slide 3 shows each limit
-- Role table is a proposed split of work, not an agreed operating model: I own the decision process (technical indication, credibility, options, recommendation); a data analyst builds and reconciles data and refreshes monitoring; a UW analyst tests segment definitions and the rate, terms and distribution options
-- Stakeholder table is the question I would take to each function, in the order the evidence needs them
-- Claims and Reserving: how do paid claims develop to ultimate, and have large-loss or handling practices changed
-- Pricing: does my technical cost reconcile to your model, trend, loadings and current rates, and what explains each gap
-- Underwriting and Product: which levers fit the segment (rate, terms, eligibility) and what would each do to the mix
-- Finance: which expense, margin and retention assumptions are plausible against plan
-- Distribution and partners: who sells this segment, and how would a change affect volume, commission and the relationship
-- Governance: does the action meet fair-value and product-governance duties, and what evidence is needed before a test
-- After implementation: monitor against agreed triggers, then continue, amend or stop
-- What 'challenge the technical indication with Pricing' means: my indication is a cost-based answer. Pricing holds current rates, its own model, trend, large-loss load, expense loadings, margin target and market information that is not in my data
-- The challenge is a reconciliation, not an argument: bridge my technical premium to the current premium by component (base frequency and severity, trend, development, large-loss load, expenses, margin) and class each gap as data, method or assumption
-- If Pricing's view of the segment is close to mine, confidence rises. If it differs, the gap tells me which assumption to test first
-- Handover Pricing needs: indication by segment with interval and credibility weight, the full assumption list, and sensitivities. The SEG05_Rate_Build sheet in Excel is built for this, because every step is a formula and Pricing can overwrite my assumption with theirs
-- Why a decision process and not just pricing: rate is one lever. Underwriting terms, claims handling, large-loss protection, commission and stopping the business are the others. This case tests the rate lever only; the rest are listed, not tested
-- No recommendation on this slide on purpose. It comes on slide 12, after the evidence
-
-- Simple reasons (low-hanging fruit):
-- Remediation starts with five questions in order: is the problem real, where is it, how big is it, what is the cheapest fix, what could go wrong [general insurance knowledge, not tested in this data]
-- A bad-looking result is often a data or exposure problem before it is a pricing problem. Ruling that out costs nothing [general insurance knowledge, not tested in this data]
-- Levers from cheapest to most disruptive: fix data and exposure; take rate where the gap is clear and credible; tighten terms or underwriting; review large claims and handling; review expenses and commission; limit or stop the business [general insurance knowledge, not tested in this data]
-
-- Link to the remediation role:
-- Remediation means deciding what to change in a book that is under-performing, in what order, with what evidence and what controls
-- The cross-functional split mirrors how the work gets agreed: each function holds part of the answer
-
-- Business interpretation:
-- A decision to validate and design a pilot is a small commitment. A rate change is a larger one and needs evidence that this data cannot yet provide
-
-- Transition:
-- Next, how I did it: the tools.
-
-- Likely panel challenge:
-- Is this an Allianz portfolio?
-- Why did you choose French motor data for a travel role?
-
-- Accurate response:
-- No. It is a simulated problem on public data, built to show method. The stakeholder questions are my proposal for how I would work, not an agreed process
-- I chose it because it is open, reproducible and has the policy and claims structure remediation needs. The motor numbers do not transfer to travel; the method and the controls do
+**Main message:** What I picked, why, and how I would work on it. Slides 1 and 2 are the what, why and how. (0.75 minutes)
+- What: public historical French motor data (CASdatasets fremotor1a, 2003), used to simulate a portfolio remediation. Nobody assigned it, I set it up myself and it is not Allianz data
+- Why this data: free, reproducible, not confidential, a policy file and a claims file with premium by cover, and 4,534 claims, enough to segment and test. Motor is a line I know and the method carries over to travel
+- Why the problem: the book looks fine on average (rate indication -5.6%, so premium is slightly above technical cost) but segments run from -40% to +100%. A rate indication is just the premium change needed to cover claims, expenses and margin
+- The management question I am answering: where is price out of line with technical cost, how reliable is that, and what is the smallest first step I can defend. My four steps are data quality, claims experience, technical cost with challenge, then compare actions and recommend
+- Right-hand tables are my proposal for how the work would be split, nobody has agreed it. I own the decision process, a data analyst builds and reconciles the data, a UW analyst tests segments and the rate, terms and distribution options. The stakeholder table is the question I would take to each team, in the order I need them
+- Challenging the technical indication with Pricing means a reconciliation. I bridge my technical premium to their current premium step by step (base cost, trend, development, large-loss load, expenses, margin) and label each gap as data, method or assumption. Close to their view and I trust it more, far from it and I know which assumption to test first. The SEG05_Rate_Build sheet is made for this, because they can overwrite my assumption with theirs
+- Rate is only one lever. Terms, underwriting, claims handling, large-loss protection, commission and stopping the business are the others. This case tests rate only, and the recommendation waits until slide 12
 
 ## Slide 2: Case study tools
 
-- Main message: The how: a small, auditable tool chain used end to end in this case. Tools I did not need are listed underneath. (0.5 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- Read left to right: public data, SQL, Python, Excel, PowerPoint
-- Public data: CASdatasets French motor, a policy file and a claims file
-- SQL, run in SQLite: checks that policies, claims and premium reconcile before anyone interprets a ratio
-- Python (pandas, statsmodels, scikit-learn): the analysis, frequency and severity GLMs, tree segments, credibility, scenario engine
-- Excel: a live model for the priority segment, every rate-build step a formula, so a reviewer can change one input
-- PowerPoint: this deck. Its numbers are generated from the Python outputs, so nothing is retyped. A static HTML dashboard is the monitoring view
-- Tests re-run the whole case from the raw data, so a change in one place shows up everywhere or fails a check
-- Bottom box: tools I have used in my own work but did not need here: Power BI (monitoring dashboards and a star-schema policy data pipeline), MySQL, Emblem
-
-- DEPTH (say these next):
-- Method in order: reconcile the files; claims by coverage and the large-loss tail; frequency and severity models tested on policyholders the model has not seen; decision-tree segments; credibility-weighted indication; three actions compared in a scenario engine; answer turned into a pilot design
-- Every commercial input (retention, elasticity, adverse selection, expenses, margin) is a synthetic assumption and is labelled as one
-- Why not Power BI here: a public file of this size runs in SQLite and Python. I will not claim a Power BI report in this case, because the monitoring view is a static HTML dashboard. Confirm each tool in the bottom box is one you are comfortable being tested on
-- How the same chain works on a live book [proposal, not done in this case]: controlled tables feed a refreshed dashboard each cycle. Monitoring set: actual against expected on an earned basis by segment, retention against plan by tenure and bonus-malus, mix drift, large-loss frequency, quote-to-renewal conversion, complaints. Triggers sit on the dashboard so an exception prompts a decision
-- AUTHORSHIP, STATED PLAINLY: this is AI-assisted analytical work directed through iterative business and technical review. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks. The data is public, so it is not Allianz internal experience
-- Be ready to say which parts you can build and explain live (the Excel model, the GLM idea, the segment logic, the SQL checks), and to repeat the authorship statement if asked who wrote the code
-- No R or VBA was used
-
-- Simple reasons (low-hanging fruit):
-- Each tool answers one plain question. SQL: do the files reconcile? Python: what drives cost, and for which segments? Excel: what if an assumption is wrong? PowerPoint: what should be decided?
-- The cheapest first check is reconciliation. A chain that can be re-run beats a one-off spreadsheet because remediation repeats every cycle [general insurance knowledge, not tested in this data]
-
-- Link to the remediation role:
-- Portfolios are reviewed again after each action, so the work has to be repeatable, traceable and easy for non-coders to challenge
-- The role description was not available to me, so which tools Allianz Partners uses is an assumption to confirm
-
-- Business interpretation:
-- The value is not the tools. It is that a remediation answer can be re-run when new data arrives, traced to source and challenged by someone who does not write code
-
-- Transition:
-- Next, can the data carry that weight?
-
-- Likely panel challenge:
-- Which of these do you use day to day?
-- Did you build a Power BI report for this case?
-
-- Accurate response:
-- I use Python, SQL, Excel and GLM modelling day to day. In this case the code was written by the AI and I directed, reviewed and challenged it, as the authorship statement says
-- No Power BI report was built here. The monitoring view is a static HTML dashboard
+**Main message:** The how: the tools I used end to end. The ones I did not need are in the box underneath. (0.5 minutes)
+- Public data in, SQL to reconcile the policy and claims files, Python for the analysis (GLMs, segments, credibility, scenarios), Excel for a live model of the priority segment, PowerPoint plus a static HTML dashboard to present and monitor
+- The deck numbers are generated from the Python outputs and tests re-run the whole case from raw data, so a number cannot drift between Excel, the deck and the code
+- Method in order: reconcile files, claims by coverage and the large-loss tail, frequency and severity models tested on policyholders the model never saw, tree segments, credibility-weighted indication, three actions compared, then a pilot design. Every commercial input (retention, elasticity, adverse selection, expenses, margin) is a synthetic assumption and labelled that way
+- Bottom box: MySQL and Power BI are tools I have used in my own work. I did not need them here, a file this size runs in SQLite and Python, so no Power BI report was built in this case. Check you are happy to be questioned on both
+- On authorship, say it plainly: this is AI-assisted analytical work directed through iterative business and technical review. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks. The data is public, so it is not Allianz internal experience
+- Be ready to build and explain live the Excel model, the GLM idea, the segment logic and the SQL checks. No R or VBA was used
+- If asked what this looks like on a live book (proposal, not done): the same tables feed a refreshed dashboard with actual against expected on an earned basis, retention against plan, mix drift and triggers by segment
 
 ## Slide 3: Claims and policy data
 
-- Main message: Two files drive everything, joined on the policy ID. The table at top right counts them, and the limits of the data decide what I can conclude. (1 minute)
-
-- Spoken explanation:
-BASICS (say these first):
-- Source and cohort first: public French motor data (CASdatasets fremotor1a), not Allianz experience. 2003 is the validated base, 2004 is exploratory only
-- Policy file: one row per policy per year; rating traits (driver age, bonus-malus, vehicle class, vehicle age and power, region); annual premium split by cover; sales channel
-- Claims file: one row per claim payment line; claim ID, policy ID, date of loss, coverage, amount paid
-- They join on the policy ID
-- Summary table, row 1, policy records 32,111: policy-years in the 2003 cohort after quality checks. Not unique customers, because some hold several policies
-- Row 2, claims 4,534: claim payment lines, not customers affected
-- Row 3, paid to date 5.50m: payments recorded so far. Not ultimate: later payments and reserves are not in the data
-- Row 4, premium 10.63m: annual premium on the covers that have claims data to test against. Legal expenses, service and accident parts are left out because no matching claims cover exists. It is not earned premium
-- Row 5, paid over premium 51.3%: looks comfortable, but it is not a loss ratio, because premium is not earned and claims are not ultimate
-- Right-hand box, what is not in the data: no exposure period, no earned premium, no reserves or ultimates, and no premium record for part of 2004
-
-- DEPTH (say these next):
-- No exposure period means frequency is per policy record, not per year at risk
-- No earned premium means adequacy is tested on annual-basis premium
-- No reserves or ultimates means claims are paid to date, and I add assumed development, tested in sensitivities (slide 8)
-- 2004: 12,288 policy-years have no premium record. They carry 1,314 claims, 28% of the 2004 claims and 31% of the 2004 amount paid. Their claim frequency is 10.7% against 17.1% for matched policies, so they are a different population, not a random hole. That is why 2004 is exploratory only and no adequacy conclusion rests on it
-- About 53% of policyholders hold several policies and they carry about 70% of premium. Every train and test split, and every bootstrap, is made by policyholder. Splitting by policy would put one household in both groups and flatter the model
-- Large claims are capped at 30,000 for modelling and the excess is loaded back, about 10% of paid (slide 5)
-- Premium components were reconciled to the total. Duplicate policy rows are a negligible share of premium. Marital status is missing for about two thirds of records, so I do not rate on it
-- Link forward: these limits are why the recommendation on slide 12 starts with validation
-
-- Simple reasons (low-hanging fruit):
-- Check the data before blaming the price. Easy reasons a book looks bad or good: premium on a different basis from claims, claims still developing, duplicate rows, exposure not matching the period [general insurance knowledge, not tested in this data]
-- Here the files reconcile, so the aggregates can be trusted as far as they go. The cheapest remediation win is often a data fix
-
-- Link to the remediation role:
-- A remediation analyst earns trust by stating what the numbers are not
-- Asking for earned premium, exposure and ultimates is the first action, before any rate discussion
-
-- Business interpretation:
-- Paid over premium of 51.3% must not be quoted as a loss ratio
-
-- Transition:
-- On to what the claims look like by coverage.
-
-- Likely panel challenge:
-- Why is 51.3% not a loss ratio?
-- Can you use 2004?
-
-- Accurate response:
-- Premium is annual basis, not earned, and claims are paid to date, not ultimate. The two are on different bases
-- Only for exploration. Part of 2004 has no premium and those policies behave differently
+**Main message:** Two files drive everything, joined on the policy ID. The table top right counts them, and the limits decide what I can conclude. (1 minute)
+- Source first: public French motor data (CASdatasets fremotor1a), not Allianz. 2003 is the validated base and 2004 is exploratory only. Policy file is one row per policy per year with rating traits and annual premium by cover. Claims file is one row per claim payment line
+- Summary table: 32,111 policy records (policy-years, not customers, some hold several policies); 4,534 claim lines; 5.50m paid to date (payments so far, not ultimate); 10.63m testable premium (annual basis, not earned, legal expenses, service and accident parts left out as they have no matching claims cover)
+- Paid over premium of 51.3% looks comfortable but it is not a loss ratio, because the premium is not earned and the claims are not ultimate. I would not let anyone quote it as one
+- Not in the data: no exposure period, so frequency is per policy record; no earned premium; no reserves or ultimates, so development is an assumption I test (slide 8)
+- 2004 has 12,288 policy-years with no premium record. They carry 1,314 claims, 28% of 2004 claims and 31% of 2004 paid. Their frequency is 10.7% against 17.1% for the matched ones, so they are a different population, not a random gap. That is why 2004 stays exploratory
+- About 53% of policyholders hold several policies, carrying around 70% of premium, so every split and bootstrap is by policyholder. Otherwise one household sits in both train and test and flatters the model. Large claims are capped at 30,000 and loaded back (slide 5)
+- These limits are why slide 12 starts with validation. Asking for earned premium, exposure and ultimates comes before any rate talk
 
 ## Slide 4: Claims by coverage
 
-- Main message: Third-party liability (TPL) is about half the claims and about two thirds of the money. Windscreen is frequent but cheap. Cost sits where claims are severe. (1 minute)
-
-- Spoken explanation:
-BASICS (say these first):
-- Each coverage has two bars. Light blue is its share of the claim count. Dark blue is its share of the money paid
-- When the dark bar is taller than the light one, claims on that coverage are bigger than average
-- TPL (damage or injury caused to others): 2,182 claims, 48% of claims, 69% of paid, average 1,732
-- Windscreen: 1,575 claims, 35% of claims, only 8% of paid, average 278
-- Damage: 444 claims, 14.5% of paid, average 1,797. Theft: 246 claims, 7.6% of paid. Fire: 12 claims, 0.3%. Other: 75 claims, 0.9%, no premium line in the data
-- Under each coverage, n is the claim count and avg is the average paid
-- Remediation effort should follow the money: TPL first
-
-- DEPTH (say these next):
-- TPL average is 1,732 but its median is 838. A mean far above the median means a skewed, heavy-tailed severity: a few large claims lift the average
-- That is why frequency and severity are modelled separately by coverage, and why TPL gets its own large-loss treatment on slide 5
-- Paid over premium by coverage (annual-basis premium): TPL 67.8%, windscreen 54.4%, damage 30.2%, theft 28.4%, fire 10.9%. TPL and windscreen are the closest to premium; damage and theft are well inside it. Not loss ratios, because premium is not earned and claims are not ultimate
-- Link back to slide 3: this uses the testable premium only, the 10.63m, so legal, service and accident parts are excluded
-- A common-severity model would let TPL tail behaviour distort windscreen and theft
-
-- Simple reasons (low-hanging fruit):
-- TPL pays for harm to other people, including injury, so single claims can be very large [general insurance knowledge, not tested in this data]
-- Windscreen is a small, near-fixed repair or replacement, so frequent and cheap [general insurance knowledge, not tested in this data]
-- Windscreen cost is mostly a supplier-terms question, not a pricing one [general insurance knowledge, not tested in this data]
-
-- Link to the remediation role:
-- Doing a detailed review on windscreen would be low value. On TPL it is where the cost is. That is how I decide where analyst time goes first
-
-- Business interpretation:
-- Cost is concentrated in one coverage, so remediation effort should be too
-
-- Transition:
-- That is by coverage. The next chart shows how concentrated cost is within claims.
-
-- Likely panel challenge:
-- Why is TPL so large?
-
-- Accurate response:
-- Third-party injury and damage claims are severe by nature. The data shows the pattern (about half the claims, two thirds of the money). It does not show the reason, which is general insurance knowledge
+**Main message:** Third-party liability (TPL) is about half the claims and about two thirds of the money. Windscreen is frequent but cheap. (1 minute)
+- Two bars per coverage: light blue is share of claim count, dark blue is share of money paid. Dark taller than light means claims on that coverage are bigger than average
+- TPL: 2,182 claims, 48% of claims, 69% of paid, average 1,732. Windscreen: 1,575 claims, 35% of claims, 8% of paid, average 278. Damage 14.5% of paid, theft 7.6%, fire 0.3%, other 0.9%
+- TPL median is 838 against a mean of 1,732. A mean that far above the median means a few large claims pull the average up, which is why TPL gets its own large-loss treatment on the next slide and why I model frequency and severity by coverage
+- Paid over annual-basis premium by coverage: TPL 67.8%, windscreen 54.4%, damage 30.2%, theft 28.4%, fire 10.9%. Not loss ratios (premium not earned, claims not ultimate). Uses the 10.63m testable premium from slide 3
+- Remediation time should follow the money, so TPL first. Windscreen is mostly a supplier-terms question (my view, not tested here)
+- If asked why TPL is so big: injury and damage to others is severe by nature. The data shows the pattern, not the reason
 
 ## Slide 5: Large-loss concentration
 
-- Main message: A few large claims carry much of the cost: the largest 1% of claims hold 31% of the money and the largest 20% hold 74%. I cap large claims for modelling and load the excess back. (0.75 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- HOW TO READ THE CURVE: rank every claim from largest to smallest
-- Moving right along the bottom includes more claims, starting with the biggest
-- The vertical axis is the share of all money paid that those claims account for
-- The dashed diagonal is the world where every claim is the same size
-- The more the curve bows above the diagonal, the more a few claims drive cost
-- Reading the result: top 1% of claims carry 31%, top 5% carry 49%, top 10% carry 61%, top 20% carry 74%
-- Modelling response: cap each claim at 30,000, and load the excess back separately
-
-- DEPTH (say these next):
-- About 10% of paid sits above the 30,000 cap, so cost is not understated
-- This is a Lorenz-type concentration curve, the same idea as a Gini coefficient
-- Link back to slide 4: this is the TPL tail seen there (mean 1,732 against median 838), now measured across all claims
-- The cap is a bias and variance trade. A lower cap stabilises segment indications but moves cost into an excess load spread across segments. A higher cap leaves segment results hostage to one or two claims
-- So the cap is treated as a sensitivity. Large-loss load is one of the assumptions that moves the SEG05 indication most (slide 8: +31.5% falls to +11.1% with no development or large-loss load)
-- In a live book, separate attritional from large-loss emergence in monitoring, because a bad quarter driven by one TPL claim is not a pricing signal [proposal, not done in this case]
-
-- Simple reasons (low-hanging fruit):
-- When a small number of claims is very large, results swing year to year for reasons unrelated to price. That is the easy explanation for a bad year that does not need a rate rise [general insurance knowledge, not tested in this data]
-- The cheapest actions on a skewed book are large-claim review, claims handling quality and large-loss protection such as reinsurance, each checked before touching customer prices [general insurance knowledge, not tested in this data]
-
-- Link to the remediation role:
-- A remediation owner separates attritional cost, which price should cover, from large-loss cost, better managed through claims handling and protection. Mixing the two is a common reason a price rise disappoints [general insurance knowledge, not tested in this data]
-
-- Business interpretation:
-- Large claims need different treatment from everyday claims, so they are capped in the model and managed separately
-
-- Transition:
-- With cost understood, how well does the model predict by rating factor?
-
-- Likely panel challenge:
-- Why cap at 30,000?
-
-- Accurate response:
-- It is a modelling choice calibrated on this data to keep a few claims from driving segment results. The excess is loaded back, about 10% of paid. Changing the cap is one of the sensitivities
+**Main message:** A few large claims carry much of the cost: the top 1% hold 31% of the money and the top 20% hold 74%. (0.75 minutes)
+- How to read: rank every claim from biggest to smallest. Going right includes more claims. Up is the share of all money those claims account for. The dashed diagonal is every claim the same size, and the more the curve bows above it the more a few claims drive cost
+- Top 1% carry 31%, top 5% carry 49%, top 10% carry 61%, top 20% carry 74%
+- This is the TPL tail from slide 4 (mean 1,732 against median 838) measured across all claims
+- So I cap each claim at 30,000 for modelling and load the excess back. About 10% of paid sits above the cap, so cost is not understated
+- Cap level is a trade. Lower stabilises segment results but pushes more cost into a shared load. Higher leaves results hostage to one or two claims. So it is a sensitivity, and on slide 8 dropping the development and large-loss load takes SEG05 from +31.5% to +11.1%
+- A bad year driven by one big TPL claim is not a pricing signal. Large-claim review, handling quality and large-loss protection come before touching customer prices (my view, not tested here)
+- If asked why 30,000: a modelling choice calibrated on this data, tested as a sensitivity
 
 ## Slide 6: Rating factor performance
 
-- Main message: The model is checked on held-out data by rating factor. It follows the shape of risk but separates it weakly, so I use it for segments, not individual prices. (2 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- A rating factor is something we price on, such as driver age
-- HOW TO READ EACH CHART: policies are grouped into bands of one factor
-- Light-blue bars (left axis) are the number of policies in the band
-- Navy line is the claim frequency the model expected; amber line is what was actually seen (right axis)
-- The label above each band is A/E: actual divided by expected. 1.00 means right on average; below 1 the model over-predicted; above 1 it under-predicted
-- The model was fitted on 70% of policyholders. These charts use the other 30%, which it never saw (9,586 policy records, 1,267 paying claims), so it is an honest test
-- Overall held-out A/E is 0.88: the model over-predicts cost overall
-- The model explains only 2.5% of frequency deviance. That is normal for motor frequency, where most claims are random, but it means weak individual discrimination
-- Use: rank and segment risk, not set individual prices
-
-- DEPTH (say these next):
-- Driver age: 60+ band over-predicted (A/E 0.72), 18-24 under-predicted (1.13). Those bands hold 726 and 499 policies, with roughly 70 claims each, so the standard error is about 12% and the differences could be noise
-- Bonus-malus: 51-59 over-predicted (0.87), 80-99 under-predicted (1.10). Bonus-malus 50, the best record and largest band, has A/E 0.91
-- Vehicle class: Medium high+ over-predicted (0.83), Medium low under-predicted (1.06). Cheaper, where SEG05 sits, has A/E 0.91. Both SEG05 traits are slightly over-predicted, so model cost for SEG05 may be a little high, which is why slide 8 tests model cost x 0.88
-- Vehicle age: 15+ over-predicted (0.75), 6-9 under-predicted (1.02). The model reproduces the shape: older cars claim less often
-- Repeated splits average A/E 0.99 (sd 0.09), so the 0.88 is partly one split's luck. An A/E near 1 on average does not prove adequate risk differentiation
-- WHICH FACTOR ADDS MOST VALUE (new held-out test). Gain alone: improvement in held-out deviance when the factor is added to a coverage-only model. Loss if dropped: the fall when it is removed from the selected model. Both in percentage points of deviance explained. Selected model 2.54%, coverage terms alone 1.60%, so rating factors add 0.94 points
-- Bonus-malus adds most: 0.34 alone, 0.26 if dropped, about a quarter of the 0.94
-- Vehicle age 0.21 if dropped, fuel type 0.29 alone (0.18 if dropped), usage 0.15, region 0.07
-- Payment frequency and vehicle power add nothing out of sample (dropping them changes the fit by -0.07 and -0.08): fitted noise or stand-ins for other factors
-- Driver age and vehicle class are not in the selected model. Driver age gains 0.20 alone but only 0.06 on top, so its signal already sits in bonus-malus and vehicle age. Vehicle class adds nothing (-0.06)
-- All gains are small because the whole model is weak. The ordering is stable enough to use; the gaps between the middle factors are not
-- Shapley values were not run. Add-alone and drop-one are the two extremes of the same idea and agree on the top three: bonus-malus, vehicle age, fuel type
-- The step-by-step rate build for SEG05 is in Excel on the SEG05_Rate_Build sheet. Frequency is per policy record because exposure is not in the data. Loadings are synthetic
-
-- Simple reasons (low-hanging fruit):
-- Expected directions: younger and less experienced drivers claim more; bonus-malus is already claims-history rating, so a worse record means more claims; older vehicles claim less [general insurance knowledge, not tested in this data]
-- The chart agrees with these directions. That is reassuring but not proof of correct size
-- Where A/E is far from 1 in a large band, the cheap fix is to refit that relativity. In a small band, A/E is noise and I would not act
-
-- Link to the remediation role:
-- Before touching rates, check whether the existing factors do their job. Here they broadly do in the large bands, so there is no easy rating-factor fix
-- That is why the next step looks for segments, not for re-tuning single factors
-
-- Business interpretation:
-- Segment-level indications are usable for ranking and prioritising. They are not an individual tariff
-
-- Transition:
-- Which segments does that point to, and how reliable are they?
-
-- Likely panel challenge:
-- How confident are you in the GLM?
-- Why is driver age not in the model?
-
-- Accurate response:
-- Moderately. It ranks segments, not individuals. Validation shows a compressed risk spread (average slope 1.49), so calibration bias is not excluded. SEG05 stays positive at +14% to +38% if model cost is 12% lower
-- Driver age was tested and did not earn its place on held-out data once bonus-malus and vehicle age were in
+**Main message:** The model is checked on held-out data by rating factor. It follows the shape of risk but separates it weakly, so I use it for segments, not individual prices. (2 minutes)
+- How to read: policies are grouped into bands of one factor. Light-blue bars are policy counts, navy line is expected frequency, amber is actual, and the label is A/E (actual over expected, 1.00 is right, below 1 over-predicted, above 1 under-predicted). Model fitted on 70% of policyholders, charts show the other 30% it never saw (9,586 policy records, 1,267 paying claims)
+- Overall held-out A/E is 0.88, but repeated splits average 0.99 (sd 0.09), so part of the 0.88 is one split's luck. The model explains only 2.5% of frequency deviance, normal for motor where most claims are random. An A/E near 1 on average does not prove adequate risk differentiation
+- Bands: driver age 60+ at 0.72 and 18-24 at 1.13 (726 and 499 policies, about 12% standard error, so could be noise); bonus-malus 51-59 at 0.87 and 80-99 at 1.10, with bonus-malus 50 at 0.91; vehicle class Medium high+ at 0.83 and Medium low at 1.06, with Cheaper (SEG05) at 0.91; vehicle age 15+ at 0.75 and 6-9 at 1.02
+- Which factor adds most (new held-out test, gains in percentage points of deviance): selected model 2.54% against 1.60% for coverage terms only, so rating factors add 0.94. Bonus-malus is top at 0.34 alone and 0.26 if dropped, about a quarter of that. Vehicle age (0.21 if dropped) and fuel type (0.29 alone) follow
+- Payment frequency and vehicle power add nothing out of sample (-0.07 and -0.08 if dropped). Driver age and vehicle class are not in the model: age gains 0.20 alone but only 0.06 on top, and class adds nothing. Every gain is small, so the order is usable and the gaps between middle factors are not. Shapley was not run, add-alone and drop-one are its two extremes and agree on the top three
+- Both SEG05 traits are slightly over-predicted, so model cost for SEG05 may be a bit high. That is why slide 8 tests model cost x 0.88. The step-by-step rate build is in Excel, SEG05_Rate_Build. Frequency is per policy record because exposure is not in the data, and loadings are synthetic
+- No easy rating-factor fix here, which is why the next step looks for segments. If asked how confident I am in the GLM: moderately, it ranks segments, not individuals, and validation shows a compressed risk spread (slope 1.49)
 
 ## Slide 7: Segmentation and credibility
 
-- Main message: SEG05 is the priority segment: a +31.5% indication that survives credibility weighting and repeated validation. Stability supports prioritisation, not future-year adequacy. (1.25 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- Segment analysis means grouping policies that share rating traits and asking, for each group, whether premium covers expected claims
-- A decision tree finds the groups automatically by splitting on the factors that most separate cost from premium, so they are not hand-picked. There are 12
-- Each bar is one segment. Bar length is the blended rate indication: how much premium would have to change to equal technical cost
-- To the right of zero, premium is too low. To the left, premium is above cost
-- Black whisker: 90% interval, how far claims randomness alone could move the answer
-- Z is the credibility weight: how much to trust the segment's own claims
-- Colours: dark blue is SEG05, mid-blue passes the reliability screen, grey does not
-- BM is bonus-malus: 50 is the maximum no-claims discount, higher is a worse record. Vehicle class is a price band; Cheaper is the second-lowest of nine
-- SEG05 is bonus-malus 50 in the Cheaper class: 3,072 policies, 406 claims
-- Only one segment is both a material rise and credible, so it is the first remediation target
-
-- DEPTH (say these next):
-- Portfolio average is -5.6%; segments run -40% to +100%
-- Grey bars: SEG12 shows +100% on only 112 claims (Z 0.32); SEG09 +47% on 167 claims (Z 0.39); SEG06 +48% on 266 claims (Z 0.496, just under the 0.5 screen). Large bars on thin data are what to distrust
-- Winner's curse: segments picked because they look extreme tend to regress towards the average, so the biggest bars are the most likely to be overstated
-- Reliability screen: Z at least 0.5 (a judgement fixed before results) and a 90% interval that excludes zero
-- Three credible segments need a decrease (SEG01, SEG03, SEG04) and hold 13,006 policies. They are not repriced here; they need their own fair-value review (slide 12)
-- Link back to slide 6: SEG05 uses bonus-malus 50, the factor with the most held-out value. The Cheaper class has no standalone held-out value, so the segment label rests on the tree and on credibility, not on the class trait
-- The tree recovered SEG05 in 16 of 16 development and validation splits. The splits overlap and come from one year, so this supports prioritisation within this cohort, not future adequacy
-- The tree also searches, so the best-looking leaf is flattered by selection. That is why stability is reported, not adequacy
-
-- Simple reasons (low-hanging fruit):
-- Best no-claims-discount drivers in cheaper vehicles pay the lowest premium, yet their claims cost does not fall as far. That is a hypothesis for why SEG05 stands out, not proven here [general insurance knowledge, not tested in this data]
-- The easy reasons not to act on the other bars: too few claims, so the bar is mostly noise
-- Simple rule: size of gap times confidence in it
-
-- Link to the remediation role:
-- Remediation is prioritisation. A list of twelve segments is not a plan. Ranking by size and strength of evidence gives one defensible first move and a short watch list
-
-- Business interpretation:
-- Credible enough to prioritise for validation. Not credible enough to reprice on today's evidence
-
-- Transition:
-- So what is the evidence behind the SEG05 number?
-
-- Likely panel challenge:
-- Could SEG05 be a selection artefact?
-
-- Accurate response:
-- I tested it: models and tree were refitted on 70% of policyholders and evaluated on the other 30%, 16 times, and SEG05 came back every time. That addresses selection within one year only
+**Main message:** SEG05 is the priority segment: a +31.5% indication that survives credibility weighting and repeated validation. (1.25 minutes)
+- A decision tree splits the book on the factors that most separate cost from premium, giving 12 segments. Each bar is a segment and its length is the blended rate indication: right of zero premium is too low, left of zero premium is above cost. Black whisker is the 90% interval, Z is how much I trust the segment's own claims
+- Colours: dark blue is SEG05, mid-blue passes the reliability screen, grey does not. BM is bonus-malus (50 is the maximum no-claims discount, higher is worse). Vehicle class is a price band and Cheaper is second lowest of nine. SEG05 is bonus-malus 50 in Cheaper: 3,072 policies, 406 claims
+- Average is -5.6%, segments run -40% to +100%. Grey bars are the ones to distrust: SEG12 is +100% on 112 claims (Z 0.32), SEG09 +47% on 167 claims (Z 0.39), SEG06 +48% on 266 claims (Z 0.496, just under the 0.5 screen). Extreme bars on thin data tend to regress, a winner's curse
+- Screen is Z of at least 0.5 (fixed before results) and a 90% interval that excludes zero. Only SEG05 is both a material rise and credible, so it is the first target. Three credible segments need a decrease (SEG01, SEG03, SEG04, 13,006 policies). I do not reprice them here, they need their own fair-value review
+- Link to slide 6: SEG05 uses bonus-malus 50, the factor with the most held-out value. The Cheaper class has no standalone value, so the label rests on the tree and on credibility
+- Selection check: the tree and models were refitted on 70% of policyholders and tested on 30%, 16 times, and SEG05 came back 16 of 16. Splits overlap and come from one year, so this supports prioritising within this cohort, not future adequacy. The tree also searches, so the best leaf is flattered by selection
+- Why SEG05 might stand out: best-discount drivers in cheap cars pay the least premium but their claims do not fall as far. A hypothesis, not proven here
 
 ## Slide 8: SEG05 indication
 
-- Main message: The SEG05 indication of +31.5% blends its own experience with the model using a credibility weight of 0.613, and it moves with assumptions between -6% and +32%. (0.75 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- A rate indication is the premium change needed to cover expected claims, expenses and margin
-- SEG05 has 406 claims. Own experience says +29.0%; the model says +35.5%
-- Credibility Z = min(1, sqrt(claims / 1,082)) = sqrt(406 / 1,082) = 0.613
-- So about 61% weight on its own experience and 39% on the model
-- Blend = 0.613 x +29.0% + 0.387 x +35.5% = +31.5%
-- More claims means its own experience is more stable, so the weight rises
-- In money: required premium about 891,162 against current 677,685, which is the +31.5%
-- Z is a weight, not the probability that the indication is right
-- Left table is the build. Right table is the sensitivity: the more important one for a decision
-
-- DEPTH (say these next):
-- 1,082 is the classical limited-fluctuation standard for claim counts, (1.645 / 0.05)^2: 90% probability of being within 5%. It is a convention, ignores claim-size variability and is not calibrated to this book
-- The 90% interval (+20% to +45%) reflects claims randomness only. Assumptions move the answer more than randomness does
-- Sensitivities: base +31.5%; model cost x 0.88 +26.0%; no development or large-loss load +11.1%; lower commission, fixed expense and margin +12.4%; reserving plus expense -6%; all three bundles -10%
-- Break-even: the indication reaches zero if cost is 0.72 of modelled and observed cost, a 28% fall, well beyond the held-out A/E gap of 0.88
-- Out of sample, SEG05 runs at 0.96 of the portfolio A/E, and a calibrated indication is +26%
-- Link back to slide 3: the biggest swing is the assumed development and large-loss load, because paid to date is not ultimate. The cheapest way to firm this up is actual reserves and ultimates, not more modelling
-- Link back to slide 6: model cost x 0.88 is the held-out A/E gap, and the Cheaper and bonus-malus 50 bands were slightly over-predicted
-- Bundles combine non-overlapping assumptions only and carry no probability
-- Full step-by-step build is in Excel, SEG05_Rate_Build: frequency x severity, large-loss load and development, blend, expenses, divide by one minus commission, variable expense and margin
-
-- Simple reasons (low-hanging fruit):
-- The biggest single driver of the swing is the assumed development and large-loss load. Remove it and the indication falls to about +11%
-- Second easiest check: the real expense and commission figures, which are synthetic here
-
-- Link to the remediation role:
-- First job on a promising segment: try to break the number cheaply. A sensitivity table does that and shows which one or two inputs to verify before anyone is asked to approve a price change
-
-- Business interpretation:
-- The number is a case for validation, not yet a case for a price change
-
-- Transition:
-- Given this evidence, which action do I recommend?
-
-- Likely panel challenge:
-- Why trust an indication that depends on assumed development?
-
-- Accurate response:
-- I do not, on its own. That is why it is shown with sensitivities, why the recommendation is validation and pilot design, and why ultimate claims are the first data request
+**Main message:** The SEG05 indication of +31.5% blends its own experience with the model at a credibility weight of 0.613, and moves between -6% and +32% with assumptions. (0.75 minutes)
+- Own experience says +29.0% on 406 claims, the model says +35.5%. Credibility Z = min(1, sqrt(claims / 1,082)) = sqrt(406 / 1,082) = 0.613, so about 61% own experience and 39% model. Blend = 0.613 x +29.0% + 0.387 x +35.5% = +31.5%. In money, required premium about 891,162 against current 677,685
+- More claims means the segment's own experience is steadier, so its weight rises. Z is a weight, not the probability that the indication is right. 1,082 is the classical limited-fluctuation standard, (1.645 / 0.05)^2, a convention and not calibrated to this book
+- The 90% interval (+20% to +45%) reflects claims randomness only. The right-hand table matters more for a decision, because assumptions move the answer further than randomness does
+- Sensitivities: model cost x 0.88 +26.0%; no development or large-loss load +11.1%; lower commission, fixed expense and margin +12.4%; reserving plus expense -6%; all three bundles -10%. Bundles combine non-overlapping assumptions and carry no probability
+- Biggest swing is the development and large-loss load, because paid to date is not ultimate (slide 3). The cheap fix is real reserves and ultimates, not more modelling. Break-even: the indication hits zero only if cost is 0.72 of modelled and observed cost, a 28% fall, well beyond the 0.88 held-out gap (slide 6)
+- Out of sample SEG05 runs at 0.96 of portfolio A/E and a calibrated indication is +26%. Full build is in Excel, SEG05_Rate_Build, every step a formula
+- If asked why trust an indication that depends on assumed development: I do not, on its own. That is why it comes with sensitivities and why the ask is validation and a pilot design
 
 ## Slide 9: Strategy comparison
 
-- Main message: Targeted repricing of SEG05 is the only strategy with all its price change in reliable segments. Blended earns more but on weaker evidence. Full technical repricing loses money. (1 minute)
-
-- Spoken explanation:
-BASICS (say these first):
-- Three ways to act, each measured as extra margin against doing nothing, in thousands, over one renewal cycle
-- HOW TO READ THE CHART AND TABLE: each bar or row is a strategy. Margin vs no action is the extra margin compared with doing nothing
-- Evidence share is the part of a strategy's price change that sits in segments passing the reliability screen (enough claims and an interval that excludes zero)
-- Last column: does the strategy pass the pre-set 50% evidence rule
-- Targeted (SEG05 only): +42.6k, evidence share 100%, passes
-- Blended (several segments): +125k, evidence share 39%, does not pass
-- Full technical (every segment to its technical price): -267k, evidence share 9%, does not pass
-- Decision: Targeted. A higher estimate on weaker evidence is a bigger commitment, not a better decision
-
-- DEPTH (say these next):
-- Why Full loses: rate cuts in surplus segments cost -589k and increases earn +323k. Cutting price to technical in credible surplus segments is where the money goes
-- Why Blended looks best: it also raises price in segments whose indication rests on thin claims (the grey bars on slide 7)
-- The 50% pass mark is a management judgement, not an actuarial fact. Tested from 25% to 100%: Blended wins at 35% or lower, Targeted from 40% up
-- Targeted is positive in every one-at-a-time sensitivity tested. In the simulation over assumption ranges (synthetic): median +23.6k, P10 +8.6k, P5 +4.9k
-- Stress: retention 10 points worse gives +38k; severe adverse gives +14k. Positive but small
-- No-action baseline: combined ratio 92.9%, margin 7.1% on the scenario premium. These come from synthetic expense assumptions
-- Link back to slide 8: the Targeted gain rests on the same indication, so it inherits the development assumption. If the gap closes on ultimates, the gain goes
-- Link back to slide 7: the 39% evidence share for Blended is the grey-bar problem expressed in money
-
-- Simple reasons (low-hanging fruit):
-- Cutting rate where the book is already adequate gives money away. Raising rate only where evidence is strong is the least regretful move
-- Do the safest, best-evidenced thing first and learn from it [general insurance knowledge, not tested in this data]
-
-- Link to the remediation role:
-- Remediation options are compared on margin, evidence and reversibility, not on the biggest point estimate alone
-
-- Business interpretation:
-- Targeted wins on evidence, not on size. It is also the easiest to reverse and to test
-
-- Transition:
-- What does Targeted do to SEG05 commercially?
-
-- Likely panel challenge:
-- Blended earns more. Why not choose it?
-- Is the 50% rule arbitrary?
-
-- Accurate response:
-- Only 39% of its price change sits in reliable segments. A higher estimate built on weaker evidence is a bigger commitment
-- Yes, it is a judgement, set before the results. The choice flips at around 35% to 40%, which is shown, not hidden
+**Main message:** Targeted repricing of SEG05 is the only strategy with all its price change in reliable segments. Blended earns more on weaker evidence. Full technical loses money. (1 minute)
+- Chart and table: three ways to act, each as extra margin against doing nothing over one renewal cycle, in thousands. Evidence share is the part of the price change that sits in segments passing the reliability screen. Last column is the pre-set 50% rule
+- Targeted (SEG05 only) +42.6k, evidence 100%, passes. Blended +125k, evidence 39%, fails. Full technical -267k, evidence 9%, fails. I pick Targeted: a higher estimate on weaker evidence is a bigger commitment, not a better decision
+- Full loses because cuts in surplus segments cost -589k and increases earn +323k. Blended looks best because it also raises price on thin-claims segments, the grey bars on slide 7
+- The 50% pass mark is a management judgement, not an actuarial fact. I tested 25% to 100%: Blended wins at 35% or lower, Targeted from 40% up
+- Targeted is positive in every one-at-a-time sensitivity. Across the assumption ranges (synthetic) the median is +23.6k, P10 +8.6k, P5 +4.9k. With retention 10 points worse it is +38k, severe adverse +14k. Positive but small
+- No-action baseline is a 92.9% combined ratio and 7.1% margin, from synthetic expense assumptions. Targeted rests on the same indication as slide 8, so if the gap closes on ultimates the gain goes
+- Cutting rate where the book is already adequate gives money away. Raising it only where evidence is strong is the move I would regret least
 
 ## Slide 10: Commercial impact: SEG05 Targeted
 
-- Main message: Targeted SEG05 adds about +42.6k conditionally. Retention and adverse selection are assumed, and SEG05 stays loss-making. This leads to the live Excel model. (0.75 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- The table shows SEG05 before and after the step: policy records, premium, claims, expenses, underwriting margin
-- The first step is capped at +15%. At 90% realisation, meaning only 90% of the intended change reaches customers, achieved rate is +13.5%
-- Some customers leave when price rises: retention falls from 85% to 71.5%, about 415 fewer retained policies (-16%)
-- Margin improves from -94.9k to -52.3k: still loss-making after the step
-- Incremental margin is +42.6k against doing nothing
-- Price alone does not finish the job
-- These outcomes are hypothetical, not realised. A +15% step is a proposed ceiling, not an approved rate
-
-- DEPTH (say these next):
-- Assumed, not observed: base retention 85%, elasticity 1.0, adverse-selection factor 0.25, realisation 90%. All synthetic
-- The technical rate indication is sensitive to claims, development and expense assumptions. The financial benefit of repricing is additionally sensitive to retention and adverse selection
-- The volume gain exists because SEG05 is loss-making: losing a policy raises margin. That is correct arithmetic for a loss-making cell but it is an assumption-driven effect, and it reverses if the leavers are profitable policies, which is what the adverse-selection factor represents
-- Link back to slide 9: this is the +42.6k Targeted bar. The simulation median (+23.6k) is lower than this point value because it varies the assumptions
-- EXCEL DEMO (about 5 minutes): open the Live_Demo tab. Row 3 should read STATUS: AT PUBLISHED BASELINE. Column C is the frozen baseline, column D is the change
-- Step 1: on Assumptions, change the retention shift in B3 from 0% to -10%. Return to Live_Demo: retention falls from 71.5% to 61.5% and incremental margin falls from +42.6k to about +37.9k. Still positive
-- Step 2: set B3 back to 0%. Change elasticity in B4 to 1.5: retention 64.75%, about +38.5k
-- The model has four levers worth changing: base renewal rate, elasticity, adverse selection and realisation. Everything else is held fixed
-- Message: the gain moves little with retention because lost policies are modelled as loss-making. Adverse selection and the claims level matter more, and a pilot exists to measure them
-
-- Simple reasons (low-hanging fruit):
-- Raise price and some customers leave. Net effect depends on who leaves. The cheap check is to ask whether leavers are the loss-making ones [general insurance knowledge, not tested in this data]
-
-- Link to the remediation role:
-- A remediation recommendation must show what the action does to volume and margin, and say which of those effects are assumed
-
-- Business interpretation:
-- Targeted is a modest, reversible gain and SEG05 still loses money. Price is one part of the fix
-
-- Transition:
-- Where does the gain come from?
-
-- Likely panel challenge:
-- Why is the gain positive when retention falls?
-- How were elasticity and adverse selection set?
-
-- Accurate response:
-- Because the lost policies are modelled as loss-making. If the leavers are profitable, the gain is smaller. That is why adverse selection is tested
-- They are assumptions, not measurements. A pilot would estimate them
+**Main message:** Targeted SEG05 adds about +42.6k conditionally. Retention and adverse selection are assumed and SEG05 stays loss-making. This leads into the Excel model. (0.75 minutes)
+- Table shows SEG05 before and after: policy records, premium, claims, expenses, margin. First step is capped at +15%, and at 90% realisation (only 90% of the change reaches customers) the achieved rate is +13.5%
+- Retention falls from 85% to 71.5%, about 415 fewer retained policies (-16%). Margin goes from -94.9k to -52.3k, so SEG05 is still loss-making and price alone does not finish the job
+- Assumed, not observed (yellow box): base retention 85%, elasticity 1.0, adverse-selection factor 0.25, realisation 90%. All synthetic. Outcomes are hypothetical, and the +15% is a proposed ceiling, not an approved rate
+- The volume gain exists only because SEG05 is loss-making, so losing a policy raises margin. If the leavers are the profitable ones, the gain shrinks. The technical indication is sensitive to claims, development and expenses, and the financial benefit is additionally sensitive to retention and adverse selection
+- This is the +42.6k Targeted bar from slide 9. The simulation median on that slide (+23.6k) is lower because it varies the assumptions
+- Excel demo (about 5 minutes): Live_Demo tab, row 3 should read STATUS: AT PUBLISHED BASELINE, column C frozen baseline, column D the change. On Assumptions set B3 to -10%: retention goes 71.5% to 61.5% and the gain +42.6k to about +37.9k. Reset B3, then B4 elasticity to 1.5: retention 64.75%, about +38.5k
+- Four levers only: base renewal rate, elasticity, adverse selection, realisation. The gain moves little with retention because lost policies are loss-making. Adverse selection and the claims level matter more, and a pilot exists to measure them
 
 ## Slide 11: Where the gain comes from
 
-- Main message: The gain splits into higher price on retained policies, fewer loss-making policies, and an adverse-selection cost that gives some back. Net about +42.6k. (0.75 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- HOW TO READ THE BRIDGE: start on the left with margin if nothing is done
-- Each bar then adds or removes margin
-- Price: more premium on the policies that stay, +45.8k
-- Volume: policies that leave were losing money, so margin improves, +9.0k. This effect is assumption-driven
-- Adverse selection: the better risks leave first, so remaining claims cost more, -12.1k
-- Last bar: net improvement +42.6k
-- Price is the biggest part. Volume and adverse selection nearly offset each other
-
-- DEPTH (say these next):
-- Sum check: +45.8k + +9.0k + (-12.1k) = +42.6k
-- The bridge is conditional on retention 85% falling to 71.5%, elasticity 1.0 and adverse-selection factor 0.25
-- Volume is the least secure bar: positive only because SEG05 is loss-making. A different mix of leavers can turn it negative
-- Adverse selection is a single factor in this case. In practice it would show in the claims history and risk scores of leavers against stayers [proposal, not done in this case]
-- Link back to slide 10: the same -94.9k to -52.3k margin movement, shown by cause
-- Link back to slide 9: this is why Targeted passes on evidence yet its gain is small. Most of it is price on retained policies
-
-- Simple reasons (low-hanging fruit):
-- Three effects: charge more, lose some customers, and the customers who leave are not random
-
-- Link to the remediation role:
-- Remediation owners explain a result by cause, so each cause can be tested or monitored separately
-
-- Business interpretation:
-- Most of the gain is price. The other two effects are assumed and are what the pilot measures
-
-- Transition:
-- So what do I recommend?
-
-- Likely panel challenge:
-- Which bar worries you most?
-
-- Accurate response:
-- Volume. It is positive only because SEG05 is loss-making, and it depends on who leaves. Adverse selection is the one to measure first
+**Main message:** The gain splits into higher price on retained policies, fewer loss-making policies, and an adverse-selection cost that gives some back. Net about +42.6k. (0.75 minutes)
+- How to read: start with margin if we do nothing, then each bar adds or takes away margin, ending with the net improvement
+- Price: more premium on policies that stay, +45.8k. Volume: policies that leave were losing money, so margin improves, +9.0k. Adverse selection: the better risks leave first so remaining claims cost more, -12.1k
+- Check: +45.8k + +9.0k + (-12.1k) = +42.6k. Price is the biggest part, volume and adverse selection nearly cancel
+- All of it sits on retention 85% falling to 71.5%, elasticity 1.0 and adverse-selection factor 0.25. Volume is the weakest bar, positive only because SEG05 loses money, and it flips if the wrong customers leave
+- In practice adverse selection would show in the claims history and risk scores of leavers against stayers (proposal, not done here)
+- Same margin move as slide 10 (-94.9k to -52.3k), shown by cause. If asked which bar worries me most: volume, and adverse selection is the one to measure first
 
 ## Slide 12: Recommendation and next steps
 
-- Main message: Recommendation: approve validation and a controlled pilot design, not an immediate rate increase. The sequence has decision gates and stop triggers. (1 minute)
-
-- Spoken explanation:
-BASICS (say these first):
-- The recommendation: SEG05, best-bonus drivers in cheaper vehicles, blended indication +31.5%, is the priority candidate
-- I am asking for validation and a pilot design, not an immediate rate increase
-- Read the flow left to right: Validate, Specify and approve, Approved?, Controlled test, Monitor, Evidence supports it?, then Expand, Revise or Stop
-- Rectangles are activities. Diamonds are decision gates
-- Step 1, Validate: rebuild the evidence on a proper basis
-- Step 2, Specify and approve: design the test and get approvals before any customer is touched
-- Gate 1: only if approved does the test start
-- Step 3, Controlled test: test cells only
-- Step 4, Monitor: read results against plan and stop triggers
-- Gate 2: does the evidence support it? Then expand, revise or stop. No extension without evidence
-- No pilot has been run. No approval exists. Every outcome shown is hypothetical, and a proposed rate cap is not an approved rate
-
-- DEPTH (say these next):
-- All of the following is a design proposal [proposal, not done in this case]
-- STEP 1, VALIDATE: rebuild premium and exposure on an earned basis by policy period, which this data does not have. Project ultimates from paid and incurred development triangles, with a Bornhuetter-Ferguson cross-check for immature periods. Re-fit frequency with a log-exposure offset. Re-test the large-loss threshold and excess load by coverage, since TPL bodily-injury severity drives the tail. Check trend and claims inflation. Independent model review and an out-of-time test (fit one year, test the next), which this case could not do because 2004 has no usable premium
-- Kill test: if on ultimates the SEG05 gap falls below the first step or below zero, stop here (links back to slide 8, where assumed development was the biggest swing)
-- STEP 2, SPECIFY AND APPROVE: randomise test and control by policyholder, not policy, because 53% of policyholders hold several policies (slide 3). Stratify by bonus-malus, vehicle class and region. Fix primary metric, guardrails and decision rules before launch
-- Sizing, illustrative from an assumed 85% retention: about 3,072 SEG05 records, 1,536 per arm, so the smallest detectable retention difference at 80% power is roughly 3.6 points, larger with household clustering. A one-cycle pilot measures price response, achieved rate and mix. It cannot measure loss cost, because claims emerge too slowly. Claims are monitored for adverse selection, not used as the success test
-- First step at most 15%. Approvals: Finance, Pricing Committee, a fair-value assessment, and Distribution where partner terms or notice periods apply. In UK home and motor the renewal-pricing rules (the equivalent-new-business-price cap) would bind a renewal pilot. Whether any renewal-pricing rule applies to a given product must be confirmed; I do not assume it
-- STEP 3, CONTROLLED TEST: protect the comparison. Freeze other changes in the segment, log confounders such as marketing or competitor moves, watch channel and partner leakage between arms. Renewals are spread through the year and a lapse is visible only after the notice period, so interim reads use quote-to-renewal conversion, and the retention read waits for the cohort to complete. Weekly checks run against the stop triggers
-- STEP 4, MONITOR: leading indicators first (achieved rate against intended, retention against plan by tenure and bonus-malus, quote conversion), then risk mix drift and adverse selection (claims history and risk scores of leavers against stayers). Replace the assumed elasticity of 1.0 with a test estimate and confidence interval. Lagging indicators follow: actual against expected on an earned basis, large-loss emergence. Customer outcomes run throughout: complaints, cancellations, signs of harm to vulnerable customers
-- GATE 2 OUTCOMES: expand if retention and mix are within plan and customer outcomes are clean, with the next step again capped and approved. Revise if retention is weaker than plan but selection looks benign: smaller step, or non-price levers (terms, underwriting rules, claims handling, large-loss protection), which this case lists but did not test. Stop on a breach or when evidence contradicts the case
-- THE CONTROLS, SPOKEN ONLY (they are not on the slide): do not proceed if earned exposure and ultimate claims put the gap below the first step or below zero; pause if renewal falls 10 points below plan, or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. All thresholds are proposals to agree with Finance, Pricing and Governance before launch
-- Fair-value assessment is separate from claims-cost adequacy. Surplus segments need their own review: 13,006 policies sit in credible surplus segments (SEG01, SEG03, SEG04)
-- Why not the larger options (slide 9): Full technical loses -267k; Blended earns +125k but only 39% of its price change is in reliable segments; Targeted earns about +42.6k with all its change in reliable segments
-- Adverse bundle (slide 8): all three bundles put the SEG05 indication at -10%. That is why the first gate is validation, not launch
-
-- Simple reasons (low-hanging fruit):
-- Validate first: cheapest, reversible, can kill the idea early if the gap disappears on ultimates
-- Approve before testing: customers are affected
-- Monitor before expanding: the model cannot tell us retention or adverse selection
-- Each gate asks one plain question: is the problem still there, are we allowed, did it work
-
-- Link to the remediation role:
-- This is the remediation lifecycle in one picture: diagnose, decide, act in a controlled way, measure, then expand, adjust or stop
-- I would own the process and the evidence at each gate, with stop rules agreed before the test starts
-
-- Business interpretation:
-- The ask is small and reversible: fund the evidence and the pilot design
-
-- Transition:
-- Now how the same approach transfers to travel.
-
-- Likely panel challenge:
-- What would make you stop?
-- Why not just take the rate?
-
-- Accurate response:
-- Earned exposure and ultimates putting the gap below the first step or below zero; renewal 10 points below plan; claims 15% above expected for two quarters; or any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. All thresholds are proposals
-- Because the indication depends on assumed development (-10% under the adverse bundle), and the case cannot show retention or adverse selection. A pilot can
+**Main message:** Recommendation: approve validation and a controlled pilot design, not an immediate rate increase. The flow has decision gates and stop triggers. (1 minute)
+- SEG05 (best-bonus drivers in cheaper vehicles, blended indication +31.5%) is the priority candidate. Read left to right: Validate, Specify and approve, gate (Approved?), Controlled test, Monitor, gate (Evidence supports it?), then Expand, Revise or Stop. No pilot has been run and nothing is approved. Outcomes are hypothetical and the cap is not an approved rate. Everything below is my design proposal
+- Validate: rebuild premium and exposure on an earned basis by policy period, which this data does not have; project ultimates from paid and incurred triangles with a Bornhuetter-Ferguson cross-check; refit frequency with an exposure offset; retest the large-loss threshold by coverage (TPL injury drives the tail); check trend; independent review and an out-of-time test. Kill test: if on ultimates the gap falls below the first step or below zero, I stop (slide 8 showed development was the biggest swing)
+- Specify and approve: randomise test and control by policyholder, not policy, because 53% hold several policies (slide 3), stratified by bonus-malus, vehicle class and region. Illustrative size from an assumed 85% retention: 1,536 per arm detects a retention gap of about 3.6 points at 80% power, more with household clustering. One cycle measures price response, achieved rate and mix, not loss cost, so claims are watched for adverse selection. First step at most 15%. Approvals: Finance, Pricing Committee, a fair-value assessment, Distribution where partner terms apply. In UK home and motor the renewal-pricing cap (equivalent new business price) would bind a renewal pilot, and whether any renewal rule applies to a product must be confirmed
+- Test and monitor: freeze other changes in the segment, log confounders, watch channel leakage between arms. Renewals spread through the year and lapses show after notice, so early reads use quote-to-renewal conversion. Leading signals first (achieved rate, retention by tenure and bonus-malus), then mix drift and leavers against stayers, then actual against expected on an earned basis. Replace the assumed elasticity of 1.0 with a test estimate. Watch complaints, cancellations and vulnerable customers throughout
+- Gate 2: expand if retention and mix are within plan and customer outcomes are clean, again capped and approved. Revise if retention is weaker but selection looks benign, with a smaller step or non-price levers (terms, underwriting, claims handling, large-loss protection), which I list but did not test. Stop on a breach or contrary evidence
+- Controls, spoken only (not on the slide): do not proceed if earned exposure and ultimates put the gap below the first step or below zero; pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. All thresholds are proposals to agree with Finance, Pricing and Governance
+- Why not the bigger options: Full loses -267k, Blended earns +125k on only 39% evidence, and the adverse bundle puts SEG05 at -10%. Fair-value assessment is separate from cost adequacy, and the 13,006 policies in credible surplus segments need their own review
 
 ## Slide 13: Motor and travel insurance
 
-- Main message: The method carries over from motor to UK travel. The data, benefits and rules change. This motor dataset contains no UK travel experience. (0.5 minutes)
-
-- Spoken explanation:
-BASICS (say these first):
-- Three columns. Motor on the left is what this case used. UK travel on the right is what the same questions look like for travel. The double arrow in the middle is the skills that transfer
-- Skills that transfer: data checks and reconciliation first; frequency x severity by claim type; cap large claims and load them back; held-out actual against expected; credibility for thin segments; scenario test with retention; pilot with stop rules
-- What changes in travel: the unit is the benefit (emergency medical and repatriation, cancellation, baggage, delay); exposure is trip days, not policy years; medical is the severity-driven line, like TPL here; cancellation is seasonal and event-driven; partner contracts are real, so commission is testable
-- Data I would need: earned premium, trip dates and exposure, partner identifiers and contracts, claim report and payment dates, reserves and ultimate claims
-- The travel column is a design, not Allianz data. docs/uk_travel_transfer.md holds the mapping and the FCA references checked
-
-- DEPTH (say these next):
-- Rules: the Consumer Duty price and value outcome applies. Which renewal-pricing rules apply to travel must be confirmed, so I do not assume one. The equivalent-new-business-price renewal rule concerns home and motor, not travel
-- Distribution through partners adds a value assessment on the chain, so commission is something to test, not treat as fixed
-- In travel, frequency is not independent across policies: cancellation claims cluster around events [general insurance knowledge, not tested in this data]
-- Medical severity depends on destination and local treatment cost [general insurance knowledge, not tested in this data]
-- Annual multi-trip cover needs a different exposure treatment from single trips [general insurance knowledge, not tested in this data]
-- Many claims and assistance services are delegated to partners, so handling quality and partner remuneration are part of cost [general insurance knowledge, not tested in this data]
-- Link back to slide 3: the motor limits (no exposure, no earned premium, no ultimates) are exactly the first data requests in travel
-
-- Simple reasons (low-hanging fruit):
-- Every portfolio problem begins with the same questions about data, cost, evidence and controls
-- What does not transfer is the numbers. Motor frequency, severity and retention say nothing about travel. The trap would be to quote motor results as travel evidence
-
-- Link to the remediation role:
-- If the role is remediation of partner or product portfolios, the transferable value is the repeatable approach and the discipline about evidence, not the French motor numbers
-- I do not know the actual portfolio or its issues. The first conversation would be to learn which of data, rate, terms, claims handling or the partner contract is the real lever. That is an assumption to check, not a finding
-
-- Business interpretation:
-- The value to transfer is the approach and the controls, not the motor numbers
-
-- Transition:
-- Questions.
-
-- Likely panel challenge:
-- Is there a link to the role, and how would you start in travel?
-
-- Accurate response:
-- The link is the method and the controls. I have not seen Allianz data, so I would not claim any result for travel
-- First data I would need is earned premium and trip exposure by partner and benefit. Then test whether any deterioration is real or a data artefact before touching price
+**Main message:** The method carries over from motor to UK travel. The data, benefits and rules change. This motor dataset contains no UK travel experience. (0.5 minutes)
+- Motor on the left is this case, UK travel on the right is the same questions for travel, and the arrow is what transfers: data checks first, frequency times severity by claim type, capping large claims, held-out actual against expected, credibility for thin segments, a scenario test with retention, and a pilot with stop rules
+- What changes: the unit is the benefit (emergency medical and repatriation, cancellation, baggage, delay); exposure is trip days, not policy years; medical is the severity-driven line like TPL here; cancellation is seasonal and clusters around events; partner contracts are real, so commission can be tested (all general knowledge, not tested in this data)
+- Data I would ask for first: earned premium, trip dates and exposure, partner identifiers and contracts, claim report and payment dates, reserves and ultimates. These are the same gaps as slide 3
+- Rules: the Consumer Duty price and value outcome applies. Which renewal-pricing rules apply to travel must be confirmed, so I assume none. The equivalent-new-business-price rule concerns home and motor, not travel. The travel column is a design, not Allianz data (docs/uk_travel_transfer.md has the mapping and FCA references)
+- Partner distribution adds a value assessment on the chain, and delegated claims handling means partner remuneration and handling quality are part of cost
+- What does not transfer is the numbers. Motor frequency, severity and retention say nothing about travel, and quoting them as travel evidence would be the trap
+- I do not know the actual portfolio. First conversation: is the real lever data, rate, terms, claims handling or the partner contract. An assumption to check, not a finding
 
 ## Q&A
 

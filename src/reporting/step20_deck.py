@@ -210,7 +210,7 @@ def run():
     pr = Presentation(str(ROOT / "presentation/portfolio_remediation_deck.pptx")); n = len(pr.slides)
     main = sum(1 for sl in pr.slides if not any(sh.has_text_frame and sh.text_frame.text.startswith("APPENDIX") for sh in sl.shapes) and sl.has_notes_slide and "Main message" in sl.notes_slide.notes_text_frame.text)
     ck.add("deck has exactly 13 main slides", main == 13, f"{main} main, {n} total")
-    ck.add("every main slide has six-part speaker notes", all(all(p in sl.notes_slide.notes_text_frame.text for p in ["Main message", "Spoken explanation", "Simple reasons (low-hanging fruit)", "Link to the remediation role", "Business interpretation", "Transition", "Likely panel challenge", "Accurate response"]) for sl in list(pr.slides)[:13]))
+    ck.add("every main slide has 5 to 7 speaker-note points", all(5 <= sum(1 for l_ in sl.notes_slide.notes_text_frame.text.splitlines() if l_.startswith("- ")) <= 7 for sl in list(pr.slides)[:13]))
     txt = " ".join(sh.text_frame.text for sl in pr.slides for sh in sl.shapes if sh.has_text_frame)
     ck.add("deck states synthetic assumptions", "synthetic" in txt.lower())
     ck.add("deck discloses the retention assumption and the pilot framing", all(x in txt for x in [k["ret0"], k["ret1"], k["lost"], "controlled pilot"]), f"{k['ret0']} to {k['ret1']}, {k['lost']} fewer")
