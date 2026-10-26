@@ -23,7 +23,7 @@
 | Monitoring dashboard with KPIs and thresholds | S17 | dashboard/portfolio_monitor.html | Done (static Plotly) |
 | UK travel transfer, verified references | S18 | docs/uk_travel_transfer.md | Done; age/disability not verified |
 | Excel model with live formulas | S19 | excel/portfolio_remediation_model.xlsx | Done, recalculated and reconciled |
-| Presentation, seven main slides | S20 | presentation/portfolio_remediation_deck.pptx | Done (7 slides; appendix in docs) |
+| Presentation, thirteen slides | S20 | presentation/portfolio_remediation_deck.pptx | Done (13 slides; appendix in docs) |
 | Model challenge and calibration | S22 | docs/model_challenge_and_calibration_report.md | Done |
 | Rate ladder, thresholds, scenario sensitivity | S23 | docs/scenario_sensitivity_report.md | Done |
 | Surplus segments and fair value | S23 | docs/surplus_segments_fair_value.md | Done |

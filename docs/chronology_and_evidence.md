@@ -301,7 +301,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 ## S20
 
 - **Objective:** Package the decision for leadership.
-- **Action:** Seven main slides plus technical appendix built with pptxgenjs from deck_data.json; every number and speaker note generated from key_results and tables.
+- **Action:** Thirteen slides (appendix moved to docs) built with pptxgenjs from deck_data.json; every number and speaker note generated from key_results and tables.
 - **Code / file:** `src/reporting/step20_deck.py; presentation/build_deck.js; presentation/deck_data.json`
 - **Validation:** 21/21 checks passed. Deck validated and numbers reconciled to key_results.
 - **Result:** One conclusion per slide; conditional language; technical detail in the appendix.
@@ -310,7 +310,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** 
-- **Logged (UTC):** 2026-10-25 15:30:58
+- **Logged (UTC):** 2026-10-26 05:59:37
 
 ## S21
 
@@ -324,4 +324,4 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-25 15:30:59
+- **Logged (UTC):** 2026-10-26 05:59:38

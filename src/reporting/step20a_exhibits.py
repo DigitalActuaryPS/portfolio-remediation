@@ -34,7 +34,7 @@ def run():
     # ---- Exhibit 1: claims by coverage (share of claims vs share of paid) + concentration curve -------------------------------
     g = pd.read_csv(TAB / "s06_by_guarantee_2003.csv"); c = pd.read_parquet(ROOT / "data/processed/claims.parquet"); c = c[c.Year == 2003].copy()
     pay = np.sort(c.Payment.values.astype(float))[::-1]; cum = np.cumsum(pay) / pay.sum(); n = len(pay)
-    fig, a = plt.subplots(figsize=(5.7, 3.4)); fig2, b = plt.subplots(figsize=(3.7, 3.4))
+    fig, a = plt.subplots(figsize=(8.8, 3.3)); fig2, b = plt.subplots(figsize=(6.0, 3.3))
     x = np.arange(len(g)); w = 0.38
     a.bar(x - w / 2, g.pct_claims, w, color=SKY, label="Share of claim count"); a.bar(x + w / 2, g.pct_paid, w, color=NAVY, label="Share of paid amount")
     for i, r in g.iterrows():

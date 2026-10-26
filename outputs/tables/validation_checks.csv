@@ -211,7 +211,7 @@ S20,economics table reconciles: premium - claims - expenses = margin,True,
 S20,bridge components sum to the incremental margin,True,
 S20,deck built,True,
 S20,deck passes package validation,True,
-S20,deck has exactly 7 main slides,True,"7 main, 7 total"
+S20,deck has exactly 13 main slides,True,"13 main, 13 total"
 S20,every main slide has six-part speaker notes,True,
 S20,deck states synthetic assumptions,True,
 S20,deck discloses the retention assumption and the pilot framing,True,"85% to 71.5%, 415 fewer"

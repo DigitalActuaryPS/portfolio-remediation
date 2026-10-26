@@ -41,10 +41,10 @@ Scenario results are conditional on synthetic assumptions, not observed. Numbers
 | `docs/technical_appendix.md` | Technical appendix tables A1 to A18 |
 | `docs/model_challenge_and_calibration_report.md`, `scenario_sensitivity_report.md`, `surplus_segments_fair_value.md`, `speaker_notes_and_qa.md`, `change_log.md` | Model challenge, ladder and threshold stress, fair-value review, interview notes, findings revised |
 | `docs/` | Charter, evidence chronology, data quality, assumptions, claims diagnosis, model validation, pricing adequacy, remediation strategy, commercial impact, risks, governance and RACI, UK travel transfer, limitations, requirements matrix |
-| `presentation/portfolio_remediation_deck.pptx` | 7 slides with speaker notes (technical appendix is in `docs/technical_appendix.md`) |
+| `presentation/portfolio_remediation_deck.pptx` | 13 slides with speaker notes (technical appendix is in `docs/technical_appendix.md`) |
 | `docs/excel_demo_guide.md` | One-page guide to the live Excel demonstration (Live_Demo sheet; retention what-if on Assumptions!B3) |
 | `excel/portfolio_remediation_model.xlsx` sheet `SEG05_Rate_Build` | Step-by-step SEG05 technical rate indication as live formulas (not on the slides) |
-| `docs/verification_report.md` | Numerical, render and workbook checks for the seven-slide deck and Excel demo |
+| `docs/verification_report.md` | Numerical, render and workbook checks for the thirteen-slide deck and Excel demo |
 | `excel/portfolio_remediation_model.xlsx` | Four-tab SEG05 retention model (Live_Demo, Assumptions, SEG05_Rate_Build, README), live formulas, no hidden sheets, reconciled to Python |
 | `dashboard/portfolio_monitor.html` | Static Plotly monitor, executive view first (portfolio position, priority risks, segments, financial impact, actions); technical, commercial and remediation views; every panel badged observed, model, scenario or proposed |
 | `src/` | Pipeline by step (S02 to S24) |

@@ -39,14 +39,13 @@ def test_dashboard_is_self_contained_and_badged(root):
     assert "No post-implementation data exist" in h
 
 
-def test_deck_has_seven_main_slides_with_six_part_notes(root):
+def test_deck_has_thirteen_slides_with_full_notes(root):
     sl = list(Presentation(str(root / "presentation/portfolio_remediation_deck.pptx")).slides)
     main = [x for x in sl if x.has_notes_slide and "Main message" in x.notes_slide.notes_text_frame.text]
-    assert len(main) == 7 and sl[:7] == main
+    assert len(main) == 13 and sl == main
     for x in main:
         t = x.notes_slide.notes_text_frame.text
-        assert all(p in t for p in ("Spoken explanation", "Business interpretation", "Transition", "Likely panel challenge", "Accurate response"))
-    assert all(any(sh.has_text_frame and "Appendix" in sh.text_frame.text for sh in x.shapes) for x in sl[7:])
+        assert all(p in t for p in ("Spoken explanation", "Simple reasons (low-hanging fruit)", "Link to the remediation role", "Business interpretation", "Transition", "Likely panel challenge", "Accurate response"))
 
 
 def test_ladder_reconciles_to_scenario_engine_and_deck(root, results):
@@ -150,9 +149,9 @@ def test_fair_value_review_has_owners_evidence_gate(root):
 
 def test_main_deck_slide_titles_match_phase_b_structure(root):
     pr, txt = _deck_texts(root)
-    assert "approve validation and pilot design" in txt[6].lower() and "Targeted" in txt[4] and "Blended" in txt[4] and "Full" in txt[4]
-    assert "SEG05" in txt[3] and "1,082" in pr.slides[3].notes_slide.notes_text_frame.text and "Credibility Z" in txt[3]
-    assert "A/E" in txt[2] and "Held-out" in txt[2] and "SEG05_Rate_Build" in pr.slides[2].notes_slide.notes_text_frame.text
+    assert "approve validation and a controlled pilot design" in txt[11].lower() and "Targeted" in txt[8] and "Blended" in txt[8] and "Full" in txt[8]
+    assert "SEG05" in txt[7] and "1,082" in pr.slides[7].notes_slide.notes_text_frame.text and "Credibility Z" in txt[7]
+    assert "A/E" in txt[5] and "Held-out" in txt[5] and "SEG05_Rate_Build" in pr.slides[5].notes_slide.notes_text_frame.text
 
 
 def _deck_texts(root):
@@ -161,25 +160,25 @@ def _deck_texts(root):
 
 
 def test_slide_one_defines_case_without_recommendation(root):
-    pr, txt = _deck_texts(root); t = txt[0]
+    pr, txt = _deck_texts(root); t = txt[1]
     for w in ["public historical French motor data", "Claims and Reserving", "Data analyst", "UW analyst", "Finance and Distribution", "continue, amend or stop"]:
         assert w.lower() in t.lower(), w
     for w in ["SEG05", "Headline recommendation", "Management question", "pilot"]:
         assert w not in t, w
-    assert "Main message" in pr.slides[0].notes_slide.notes_text_frame.text
-    assert "management question" in pr.slides[0].notes_slide.notes_text_frame.text.lower()
+    assert "Main message" in pr.slides[1].notes_slide.notes_text_frame.text
+    assert "management question" in pr.slides[1].notes_slide.notes_text_frame.text.lower()
 
 
 def test_main_slide_titles_are_neutral_and_carry_no_badges(root):
-    pr, txt = _deck_texts(root); main = " ".join(txt[:7]).lower()
+    pr, txt = _deck_texts(root); main = " ".join(txt[:13]).lower()
     for t in ["scenario (synthetic)", "= required premium"]:
         assert t not in main, t
 
 
 def test_main_slides_carry_required_distinctions(root):
-    pr, txt = _deck_texts(root); main = " ".join(txt[:7])
+    pr, txt = _deck_texts(root); main = " ".join(txt[:13])
     for w in ["not earned", "paid to date", "not an actuarial fact", "retention falls to 71.5%", "415 fewer", "loss-making", "not an approved rate", "hypothetical", "Fair-value assessment is separate", "no UK travel experience", "not the probability", "does not prove adequate risk differentiation"]:
-        assert w.lower() in main.lower() or w.lower() in " ".join(x.notes_slide.notes_text_frame.text for x in list(pr.slides)[:7]).lower(), w
+        assert w.lower() in main.lower() or w.lower() in " ".join(x.notes_slide.notes_text_frame.text for x in list(pr.slides)[:13]).lower(), w
 
 
 def test_premium_reconciliation_and_credibility_in_appendix(root):
@@ -192,10 +191,10 @@ def test_premium_reconciliation_and_credibility_in_appendix(root):
 
 
 def test_retention_wording_and_regulatory_scope(root):
-    pr, txt = _deck_texts(root); main = " ".join(txt[:7]); notes = " ".join(s.notes_slide.notes_text_frame.text for s in list(pr.slides)[:7])
+    pr, txt = _deck_texts(root); main = " ".join(txt[:13]); notes = " ".join(s.notes_slide.notes_text_frame.text for s in list(pr.slides)[:13])
     assert "additionally sensitive to retention and adverse selection" in main
     assert "ENBP" not in main and "equivalent new business" not in main.lower() and "ICOBS" not in main
-    assert "any breach of applicable pricing, fair-value, product-governance or other regulatory requirements" in main.lower()
+    assert "any breach of applicable pricing, fair-value, product-governance or other regulatory requirements" in notes.lower()
     assert "home and motor" in notes
     doc = (root / "docs/executive_recommendation.md").read_text(); assert "additionally sensitive to retention and adverse selection" in doc and "Case context" in doc
     assert "additionally sensitive to retention and adverse selection" in (root / "README.md").read_text()
