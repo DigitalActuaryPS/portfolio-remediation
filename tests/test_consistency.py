@@ -160,13 +160,13 @@ def _deck_texts(root):
 
 
 def test_slide_one_defines_case_without_recommendation(root):
-    pr, txt = _deck_texts(root); t = txt[1]
+    pr, txt = _deck_texts(root); t = txt[0]
     for w in ["public historical French motor data", "Claims and Reserving", "Data analyst", "UW analyst", "Distribution and partners", "continue, amend or stop"]:
         assert w.lower() in t.lower(), w
     for w in ["SEG05", "Headline recommendation", "Management question", "pilot"]:
         assert w not in t, w
-    assert "Main message" in pr.slides[1].notes_slide.notes_text_frame.text
-    assert "management question" in pr.slides[1].notes_slide.notes_text_frame.text.lower()
+    assert "Main message" in pr.slides[0].notes_slide.notes_text_frame.text
+    assert "management question" in pr.slides[0].notes_slide.notes_text_frame.text.lower()
 
 
 def test_main_slide_titles_are_neutral_and_carry_no_badges(root):

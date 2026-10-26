@@ -199,6 +199,7 @@ def run():
     k.update(unm_n=f"{s4['unmatched_2004_n']:,}", unm_claims_pct=f"{s4['unmatched_2004_claim_share_pct']:.0f}%")
     from src.reporting.deck_notes import refine
     d["notes"] = refine(notes(k, lad, rep, EX), k, R)
+    d["notes"][0], d["notes"][1] = d["notes"][1], d["notes"][0]
     (ROOT / "presentation" / "deck_data.json").write_text(json.dumps(d, indent=1))
     r = subprocess.run(["node", "presentation/build_deck.js"], capture_output=True, text=True, cwd=ROOT); print(r.stdout[-300:], r.stderr[-600:])
     ck.add("deck built", (ROOT / "presentation/portfolio_remediation_deck.pptx").exists() and "deck written" in r.stdout)

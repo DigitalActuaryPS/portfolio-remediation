@@ -57,23 +57,23 @@ const node = (s, x, y, w, h, head, lines, col, fs) => { s.addShape(pres.shapes.R
   s.addText(head, { x, y, w, h: 0.42, fontSize: 12, bold: true, color: "FFFFFF", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 });
   if (lines.length) s.addText(lines.map((t, i) => ({ text: t, options: { bullet: { indent: 10 }, breakLine: i < lines.length - 1, paraSpaceAfter: 3 } })), { x: x + 0.08, y: y + 0.5, w: w - 0.14, h: h - 0.55, fontSize: fs || 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
 
-// 1 Case study flow: tools and where each is used
-let s = hd("Case study flow", "A repeatable portfolio monitoring and remediation chain", [], { kpi: false, nocomm: true });
-const FL = [["Source", "Data feeds", "0B4A9E", ["Policy, claims and premium", "Exposure, reserves and ultimates when available", "Partner and channel data"]],
-  ["Control", "SQL", "52514E", ["Reconcile policies, claims and premium", "Control totals before analysis", "Clean, auditable tables"]],
-  ["Analyse", "Python", NAVY, ["Frequency and severity models", "Segments and credibility", "Scenario and retention tests"]],
-  ["Challenge", "Excel", "1E7B4F", ["Transparent rate and impact model", "Reviewers change one input", "Underwriting and Finance can test it"]],
-  ["Monitor", "Power BI", "B25A00", ["Actual vs expected, retention, mix", "Triggers and exceptions by segment", "Refreshed every cycle"]]];
-FL.forEach((f, i) => { const x = 0.35 + i * 1.9; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 1.7, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 1.7, 2.0, f[1], f[3], f[2], 9.5); if (i < FL.length - 1) ARW(s, x + 1.72, 2.55, 0.16, 0, NAVY); });
-RD(s, "Tools used in this case: public French motor data (CASdatasets fremotor1a, 2003 cohort), SQL checks in SQLite, Python (pandas, statsmodels, scikit-learn), an Excel model for SEG05 and PowerPoint. A static HTML dashboard stands in for Power BI, which was not built here.", 0.35, 3.85, 9.3, 0.75);
-s.addNotes(NOTES[0]);
-
-// 2 Case context (layout and wording from the presenter's edited deck)
-s = hd("Portfolio Remediation case context", "CAS French motor public data (fremotor1a)", [], { kpi: false, nocomm: true });
-box(s, 0.35, 1.3, 4.2, 1.5, "The situation", ["Chosen public historical French motor data (2003).", "A portfolio can look adequate overall and still hide pricing imbalances"], 10);
-box(s, 0.35, 2.9, 4.2, 2.5, "My analytical task", ["Establish data quality and a reliable population", "Investigate claims experience", "Estimate technical cost and challenge deficiencies", "Compare actions and recommend the next management decision"], 10);
+// 1 Case context (the what and why) (layout and wording from the presenter's edited deck)
+let s = hd("Portfolio Remediation case context", "CAS French motor public data (fremotor1a)", [], { kpi: false, nocomm: true });
+box(s, 0.35, 1.3, 4.2, 2.2, "The situation", ["What: public historical French motor data (2003), used to simulate a portfolio remediation.", "Why this data: it is free, reproducible and not confidential, with policy and claims files, premium by cover and 4,534 claims to segment. Motor is a line I know and the method transfers to travel.", "Why the problem: a portfolio can look adequate overall and still hide pricing imbalances"], 9.5);
+box(s, 0.35, 3.6, 4.2, 1.85, "My analytical task", ["Establish data quality and a reliable population", "Investigate claims experience", "Estimate technical cost and challenge deficiencies", "Compare actions and recommend the next management decision"], 10);
 panel(s, 4.7, 1.3, 4.95, 1.45); tbl(s, mkT(["Role", "Responsibility (proposed)"], [["Me (actuary)", "Own the remediation decision process: technical indication, credibility, options and recommendation"], ["Data analyst", "Build and reconcile policy, claims and premium data; produce exhibits and the monitoring refresh"], ["UW analyst", "Test segment definitions and rate, terms and distribution options with Underwriting and Product"]]), 4.8, 1.37, 4.75, [0.95, 3.8], 7.5, 0.3);
 panel(s, 4.7, 2.85, 4.95, 2.55); tbl(s, mkT(["Stakeholder", "Question I would take to them (proposed)"], [["Claims and Reserving", "How do paid claims develop to ultimate, and have large-loss or handling practices changed?"], ["Pricing", "Does my technical cost reconcile to your model, trend, loadings and current rates, and what explains each gap?"], ["Underwriting and Product", "Which levers fit the segment: rate, terms or eligibility, and what would each do to the mix?"], ["Finance", "Which expense, margin and retention assumptions are plausible against plan?"], ["Distribution and partners", "Who sells this segment, and how would a change affect volume, commission and the relationship?"], ["Governance", "Does the action meet fair-value and product-governance duties, and what evidence is needed first?"], ["After implementation", "Monitor against agreed triggers; continue, amend or stop"]]), 4.8, 2.9, 4.75, [1.25, 3.5], 7.5, 0.28);
+s.addNotes(NOTES[0]);
+
+// 2 Tools used in this case study (the how)
+s = hd("Case study tools", "How: the tools used in this case study", [], { kpi: false, nocomm: true });
+const FL = [["Source", "Public data", "0B4A9E", ["CASdatasets French motor (fremotor1a)", "A policy file and a claims file", "2003 cohort validated"]],
+  ["Control", "SQL", "52514E", ["Checks run in SQLite", "Policy to claims links, premium totals", "Results must match Python"]],
+  ["Analyse", "Python", NAVY, ["pandas, statsmodels, scikit-learn", "Frequency and severity GLMs, tree segments", "Credibility and scenario engine"]],
+  ["Challenge", "Excel", "1E7B4F", ["Live model for the priority segment", "Every rate-build step is a formula", "Change one input, see the impact"]],
+  ["Present", "PowerPoint", "B25A00", ["This deck, numbers from the Python outputs", "Static HTML dashboard for monitoring", "Tests re-run the whole case"]]];
+FL.forEach((f, i) => { const x = 0.35 + i * 1.9; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 1.7, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 1.7, 2.0, f[1], f[3], f[2], 9.5); if (i < FL.length - 1) ARW(s, x + 1.72, 2.55, 0.16, 0, NAVY); });
+box(s, 0.35, 3.75, 9.3, 1.3, "Not used in this case study, but part of my toolkit", ["Power BI: monitoring dashboards and a star-schema policy data pipeline in my own work", "MySQL for production policy data, and Emblem for GLM pricing models", "Not needed here: a public file of this size runs in SQLite and Python, and the monitoring view is a static HTML dashboard"], 10);
 s.addNotes(NOTES[1]);
 
 // 3 Claims and policy data (explains the summary table repeated top right on every analytical slide)
