@@ -139,26 +139,26 @@ s.addNotes(NOTES[10]);
 
 // 12 Recommendation and next steps: flow chart
 s = hd("Recommendation and next steps", "Pilot design | decision gates", ["Approve validation and a controlled pilot design, not an immediate rate increase", "SEG05 blended indication " + K1.seg05_blend, "No pilot has been run; nothing here is an approved price"], { fs: 8.5 });
-const stp = (s, x, y, w, h, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: col }, line: { color: col } }); s.addText(t, { x: x + 0.05, y, w: w - 0.1, h, fontSize: 14, bold: true, color: "FFFFFF", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 }); };
-stp(s, 0.35, 1.57, 2.1, 1.1, "1  Validate", NAVY); ARW(s, 2.47, 2.12, 0.4, 0, NAVY);
-stp(s, 2.9, 1.57, 2.1, 1.1, "2  Specify and approve", NAVY); ARW(s, 5.02, 2.12, 0.36, 0, NAVY);
-s.addShape(pres.shapes.DIAMOND, { x: 5.4, y: 1.45, w: 1.4, h: 1.35, fill: { color: "FFF3D6" }, line: { color: YEL, width: 1.75 } }); s.addText("Approved?", { x: 5.4, y: 1.45, w: 1.4, h: 1.35, fontSize: 10, bold: true, color: INK, align: "center", valign: "middle", isTextBox: true, margin: 0 });
-ARW(s, 6.82, 2.12, 0.36, 0, NAVY); s.addText("yes", { x: 6.82, y: 1.85, w: 0.36, h: 0.22, fontSize: 7.5, color: GREYT, align: "center", isTextBox: true, margin: 0 });
-stp(s, 7.2, 1.57, 2.45, 1.1, "3  Controlled test", BLUEC); 
-ARW(s, 8.42, 2.69, 0, 0.96, NAVY);
-stp(s, 7.2, 3.67, 2.45, 1.1, "4  Monitor", BLUEC); 
-ARWL(s, 6.84, 4.22, 0.34, NAVY);
-s.addShape(pres.shapes.DIAMOND, { x: 5.4, y: 3.55, w: 1.4, h: 1.35, fill: { color: "FFF3D6" }, line: { color: YEL, width: 1.75 } }); s.addText("Evidence supports it?", { x: 5.62, y: 3.55, w: 0.96, h: 1.35, fontSize: 9, bold: true, color: INK, align: "center", valign: "middle", isTextBox: true, margin: 0 });
-ARWL(s, 5.02, 4.22, 0.36, NAVY);
-[["Expand", "1E7B4F"], ["Revise", "B25A00"], ["Stop", "B3261E"]].forEach((o, i) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 3.5, y: 3.5 + i * 0.55, w: 1.5, h: 0.45, rectRadius: 0.06, fill: { color: o[1] }, line: { color: o[1] } }); s.addText(o[0], { x: 3.5, y: 3.5 + i * 0.55, w: 1.5, h: 0.45, fontSize: 11, bold: true, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 }); });
-s.addText("Rectangle = activity\nDiamond = decision gate\nNo extension without evidence", { x: 0.35, y: 3.6, w: 2.8, h: 1.1, fontSize: 9, color: GREYT, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" });
+const stp = (s, x, y, w, h, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: col }, line: { color: col } }); s.addText(t, { x: x + 0.05, y, w: w - 0.1, h, fontSize: 12.5, bold: true, color: "FFFFFF", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 }); };
+const SY = 2.35, SH = 1.3, AY = SY + SH / 2;
+stp(s, 0.35, SY, 1.2, SH, "1  Validate", NAVY); ARW(s, 1.57, AY, 0.16, 0, NAVY);
+stp(s, 1.75, SY, 1.3, SH, "2  Specify and approve", NAVY); ARW(s, 3.07, AY, 0.16, 0, NAVY);
+const dia = (x, t, fs) => { s.addShape(pres.shapes.DIAMOND, { x, y: SY - 0.1, w: 1.15, h: SH + 0.2, fill: { color: "FFF3D6" }, line: { color: YEL, width: 1.75 } }); s.addText(t, { x: x + 0.2, y: SY - 0.1, w: 0.75, h: SH + 0.2, fontSize: fs, bold: true, color: INK, align: "center", valign: "middle", isTextBox: true, margin: 0 }); };
+dia(3.25, "Approved?", 9);
+ARW(s, 4.42, AY, 0.16, 0, NAVY); s.addText("yes", { x: 4.38, y: AY - 0.3, w: 0.24, h: 0.2, fontSize: 7, color: GREYT, align: "center", isTextBox: true, margin: 0 });
+stp(s, 4.6, SY, 1.3, SH, "3  Controlled test", BLUEC); ARW(s, 5.92, AY, 0.16, 0, NAVY);
+stp(s, 6.1, SY, 1.2, SH, "4  Monitor", BLUEC); ARW(s, 7.32, AY, 0.16, 0, NAVY);
+dia(7.5, "Evidence supports it?", 8);
+ARW(s, 8.67, AY, 0.16, 0, NAVY);
+[["Expand", "1E7B4F"], ["Revise", "B25A00"], ["Stop", "B3261E"]].forEach((o, i) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 8.85, y: AY - 0.85 + i * 0.7, w: 0.8, h: 0.55, rectRadius: 0.06, fill: { color: o[1] }, line: { color: o[1] } }); s.addText(o[0], { x: 8.85, y: AY - 0.85 + i * 0.7, w: 0.8, h: 0.55, fontSize: 10, bold: true, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 }); });
+s.addText("Rectangle = activity    Diamond = decision gate    No extension without evidence", { x: 0.35, y: 4.5, w: 9.3, h: 0.3, fontSize: 9, color: GREYT, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" });
 s.addNotes(NOTES[11]);
 
 // 13 Motor and travel: transferable skills
 s = hd("Motor and travel insurance", "What carries over and what changes", [], { kpi: false, nocomm: true });
 const colw = 3.5, mid = 1.9;
-const pillar = (x, w, emoji, head, col, items, arrow) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 3.7, rectRadius: 0.08, fill: { color: TINT }, line: { color: col, width: 1.5 } }); s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 0.95, rectRadius: 0.08, fill: { color: col }, line: { color: col } });
-  if (arrow) { s.addShape(pres.shapes.LEFT_RIGHT_ARROW, { x: x + w / 2 - 0.45, y: 1.38, w: 0.9, h: 0.42, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" } }); s.addText(head, { x, y: 1.82, w, h: 0.4, fontSize: 12.5, bold: true, color: "FFFFFF", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 }); }
+const pillar = (x, w, emoji, head, col, items, arrow) => { if (!arrow) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 3.7, rectRadius: 0.08, fill: { color: TINT }, line: { color: col, width: 1.5 } }); s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 0.95, rectRadius: 0.08, fill: { color: col }, line: { color: col } }); }
+  if (arrow) { s.addShape(pres.shapes.LEFT_RIGHT_ARROW, { x: x + w / 2 - 0.45, y: 1.38, w: 0.9, h: 0.42, fill: { color: "B25A00" }, line: { color: "B25A00" } }); s.addText(head, { x, y: 1.82, w, h: 0.4, fontSize: 12.5, bold: true, color: "B25A00", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 }); }
   else s.addText([{ text: emoji, options: { fontFace: "Segoe UI Emoji", fontSize: 24, breakLine: true } }, { text: head, options: { fontFace: "Calibri", fontSize: 12.5, bold: true } }], { x, y: 1.3, w, h: 0.95, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 });
   if (items.length) s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 10 }, breakLine: i < items.length - 1, paraSpaceAfter: 6 } })), { x: x + 0.12, y: 2.4, w: w - 0.22, h: 2.55, fontSize: 10, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
 pillar(0.35, 3.3, "🚗", "Motor (this case)", NAVY, ["Risk factors: driver age, bonus-malus, vehicle class and age, region", "Claims: third-party liability drives cost; windscreen is frequent but cheap", "Data: policy and claims files; no exposure, earned premium or ultimates", "Distribution: channel codes, not contracts", "Rules: French public data, no UK requirement tested"]);
