@@ -68,11 +68,10 @@ s.addNotes(NOTES[0]);
 // 2 Tools used in this case study (the how)
 s = hd("Case study tools", "How: the tools used in this case study", [], { kpi: false, nocomm: true });
 const FL = [["Source", "Public data", "0B4A9E", ["CASdatasets French motor (fremotor1a)", "A policy file and a claims file"]],
-  ["Control", "SQL", "52514E", ["Reconcile policies, claims and premium", "Control totals before analysis"]],
-  ["Analyse", "Python", NAVY, ["pandas, statsmodels, scikit-learn", "Frequency and severity GLMs", "Segments and credibility", "Scenario engine"]],
+  ["Analyse", "Python", NAVY, ["pandas, statsmodels, scikit-learn", "Data checks and reconciliation", "Frequency and severity GLMs", "Segments and credibility", "Scenario engine"]],
   ["Challenge", "Excel", "1E7B4F", ["Transparent rate and impact model", "Every rate-build step is a formula", "Change one input, see the impact"]],
   ["Present", "PowerPoint", "B25A00", ["This deck, numbers from the Python outputs", "Static HTML dashboard for monitoring", "Tests re-run the whole case"]]];
-FL.forEach((f, i) => { const x = 0.35 + i * 1.9; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 1.7, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 1.7, 2.0, f[1], f[3], f[2], 9.5); if (i < FL.length - 1) ARW(s, x + 1.72, 2.55, 0.16, 0, NAVY); });
+FL.forEach((f, i) => { const x = 0.35 + i * 2.37; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 2.2, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 2.2, 2.0, f[1], f[3], f[2], 9.5); if (i < FL.length - 1) ARW(s, x + 2.22, 2.55, 0.15, 0, NAVY); });
 box(s, 0.35, 3.75, 9.3, 1.3, "Not used in this case study, but part of my toolkit", ["MySQL: reconcile policies, claims and premium, and control totals before analysis", "Power BI: monitoring dashboards and a star-schema policy data pipeline in my own work"], 10);
 s.addNotes(NOTES[1]);
 

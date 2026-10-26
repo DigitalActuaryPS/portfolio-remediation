@@ -18,12 +18,12 @@ One block per main slide, then the likely questions. Notes are generated from th
 ## Slide 2: Case study tools
 
 **Main message:** The how: the tools I used end to end. The ones I did not need are in the box underneath. (0.5 minutes)
-- Public data in, SQL to reconcile the policy and claims files, Python for the analysis (GLMs, segments, credibility, scenarios), Excel for a live model of the priority segment, PowerPoint plus a static HTML dashboard to present and monitor
+- Public data in, Python for the data checks and the analysis (GLMs, segments, credibility, scenarios), Excel for a live model of the priority segment, PowerPoint plus a static HTML dashboard to present and monitor
 - The deck numbers are generated from the Python outputs and tests re-run the whole case from raw data, so a number cannot drift between Excel, the deck and the code
-- Method in order: reconcile files, claims by coverage and the large-loss tail, frequency and severity models tested on policyholders the model never saw, tree segments, credibility-weighted indication, three actions compared, then a pilot design. Every commercial input (retention, elasticity, adverse selection, expenses, margin) is a synthetic assumption and labelled that way
-- Bottom box: MySQL and Power BI are tools I have used in my own work. I did not need them here, a file this size runs in SQLite and Python, so no Power BI report was built in this case. Check you are happy to be questioned on both
+- Method in order: reconcile the policy and claims files in Python, claims by coverage and the large-loss tail, frequency and severity models tested on policyholders the model never saw, tree segments, credibility-weighted indication, three actions compared, then a pilot design. Every commercial input (retention, elasticity, adverse selection, expenses, margin) is a synthetic assumption and labelled that way
+- Bottom box: MySQL and Power BI are tools I have used in my own work. I did not need them here, a file this size runs in Python, so no Power BI report was built in this case. Check you are happy to be questioned on both
 - On authorship, say it plainly: this is AI-assisted analytical work directed through iterative business and technical review. I set the questions, scope and assumptions and reviewed the outputs and conclusions. The code was written by the AI and checked through automated tests and cross-checks. The data is public, so it is not Allianz internal experience
-- Be ready to build and explain live the Excel model, the GLM idea, the segment logic and the SQL checks. No R or VBA was used
+- Be ready to build and explain live the Excel model, the GLM idea, the segment logic and the data checks. No R or VBA was used
 - If asked what this looks like on a live book (proposal, not done): the same tables feed a refreshed dashboard with actual against expected on an earned basis, retention against plan, mix drift and triggers by segment
 
 ## Slide 3: Claims and policy data
