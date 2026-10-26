@@ -197,6 +197,8 @@ S19,"lever cells are where the guide says: B3 shift, B4 elasticity, B5 adverse s
 S19,elasticity 1.5 recalculates the chain and equals the Python high-elasticity scenario within 0.01,True,"{'retention': 0.6475, 'retained': 1989.12, 'fewer': 622.08, 'uplift': 0.050625, 'premium': 498039.324545, 'claims': 341809.960629787, 'expense': 212675.7973635, 'margin': -56446.4334482866, 'incremental': 38457.6603448865, 'price': 41466.7102815, 'volume': 13461.2694036677, 'adverse': -16470.3193402812}"
 S19,retention shift of -10 points gives SEG05 retention 61.5% and equals the Python base-retention-75% scenario within 0.01,True,"0.6150, 37,930 vs 37,930"
 S19,restoring elasticity to 1.0 returns Live_Demo to the published baseline,True,
+S09b,selected-model deviance explained reproduces S09,True,2.536%
+S09b,bonus-malus is the most valuable single factor,True,Bonus-malus 0.34%
 S20,premium reconciles: total less exclusions equals claims-testable,True,"13,544,253 - 2,915,001 = 10,629,252"
 S20,no-action scenario premium equals claims-testable premium times base renewal rate,True,"10,629,252 x 85% = 9,034,864"
 S20,credibility formula reproduces the SEG05 blended indication,True,"Z 0.6126, blend 0.3150"

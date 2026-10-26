@@ -58,38 +58,31 @@ const node = (s, x, y, w, h, head, lines, col, fs) => { s.addShape(pres.shapes.R
   if (lines.length) s.addText(lines.map((t, i) => ({ text: t, options: { bullet: { indent: 10 }, breakLine: i < lines.length - 1, paraSpaceAfter: 3 } })), { x: x + 0.08, y: y + 0.5, w: w - 0.14, h: h - 0.55, fontSize: fs || 8.5, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
 
 // 1 Case study flow: tools and where each is used
-let s = hd("Case study flow", "Tools used and what each does", [], { kpi: false, nocomm: true });
-const FL = [["Source", "Public data", "0B4A9E", ["CASdatasets French motor (fremotor1a)", "A policy file and a claims file", "2003 cohort, quality checked"]],
-  ["Check", "SQL", "52514E", ["Reconciliation checks run in SQLite", "Policy to claims links, premium totals", "Results must match Python"]],
-  ["Analyse", "Python", NAVY, ["Cleaning and data checks", "GLM frequency and severity", "Decision-tree segments, credibility", "Scenario engine"]],
-  ["Model", "Excel", "1E7B4F", ["Live retention model for the priority segment", "Rate build, every step a formula", "Change one input, see the impact"]],
-  ["Present", "PowerPoint", "B25A00", ["This deck, built from the Python outputs", "HTML monitoring dashboard", "Numbers are not typed by hand"]],
-  ["Control", "GitHub", "3A3A3A", ["Version control and pull request", "Automated tests (pytest)", "CI rebuilds everything from the raw data"]]];
-FL.forEach((f, i) => { const x = 0.35 + i * 1.6; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 1.3, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 1.3, 2.35, f[1], f[3], f[2], 9); if (i < FL.length - 1) ARW(s, x + 1.32, 2.7, 0.26, 0, NAVY); });
-RD(s, "Python is the single source of numbers. Excel and the deck read from it, so nothing is retyped and everything can be re-run.", 0.35, 4.15, 4.55, 0.55);
-RD(s, "Tests, deck checks and CI rebuild the whole case from the raw files. A change in one place shows up everywhere or fails a check.", 5.1, 4.15, 4.55, 0.55);
+let s = hd("Case study flow", "A repeatable portfolio monitoring and remediation chain", [], { kpi: false, nocomm: true });
+const FL = [["Source", "Data feeds", "0B4A9E", ["Policy, claims and premium", "Exposure, reserves and ultimates when available", "Partner and channel data"]],
+  ["Control", "SQL", "52514E", ["Reconcile policies, claims and premium", "Control totals before analysis", "Clean, auditable tables"]],
+  ["Analyse", "Python", NAVY, ["Frequency and severity models", "Segments and credibility", "Scenario and retention tests"]],
+  ["Challenge", "Excel", "1E7B4F", ["Transparent rate and impact model", "Reviewers change one input", "Underwriting and Finance can test it"]],
+  ["Monitor", "Power BI", "B25A00", ["Actual vs expected, retention, mix", "Triggers and exceptions by segment", "Refreshed every cycle"]]];
+FL.forEach((f, i) => { const x = 0.35 + i * 1.9; s.addText(f[0].toUpperCase(), { x, y: 1.3, w: 1.7, h: 0.22, fontSize: 8, bold: true, color: GREYT, align: "center", isTextBox: true, margin: 0 }); node(s, x, 1.55, 1.7, 2.0, f[1], f[3], f[2], 9.5); if (i < FL.length - 1) ARW(s, x + 1.72, 2.55, 0.16, 0, NAVY); });
+RD(s, "Tools used in this case: public French motor data (CASdatasets fremotor1a, 2003 cohort), SQL checks in SQLite, Python (pandas, statsmodels, scikit-learn), an Excel model for SEG05 and PowerPoint. A static HTML dashboard stands in for Power BI, which was not built here.", 0.35, 3.85, 9.3, 0.75);
 s.addNotes(NOTES[0]);
 
 // 2 Case context (layout and wording from the presenter's edited deck)
 s = hd("Portfolio Remediation case context", "CAS French motor public data (fremotor1a)", [], { kpi: false, nocomm: true });
-box(s, 0.35, 1.3, 5.45, 1.5, "The situation", ["Chosen public historical French motor data (2003).", "A portfolio can look adequate overall and still hide pricing imbalances"], 10);
-box(s, 0.35, 2.9, 5.45, 2.5, "My analytical task", ["Establish data quality and a reliable population", "Investigate claims experience", "Estimate technical cost and challenge deficiencies", "Compare actions and recommend the next management decision"], 10);
-panel(s, 6.01, 1.3, 3.64, 1.55); tbl(s, mkT(["Role", "Responsibility (proposed)"], [["Me (actuary)", "Own the remediation decision process: technical indication, credibility, options and recommendation"], ["Data analyst", "Build and reconcile policy, claims and premium data; produce exhibits and the monitoring refresh"], ["UW analyst", "Test segment definitions and rate, terms and distribution options with Underwriting and Product"]]), 6.12, 1.38, 3.45, [0.72, 2.73], 7, 0.33);
-panel(s, 6.01, 2.95, 3.64, 2.48); tbl(s, mkT(["Stakeholder", "What I do with them"], [["Claims and Reserving", "Align on the reliability of the cost evidence"], ["Pricing", "Challenge the technical indication"], ["Underwriting and Product", "Assess rate, terms and distribution alternatives"], ["Finance and Distribution", "Quantify retention and margin implications"], ["Governance", "Obtain customer-value and management approvals"], ["After implementation", "Monitor against agreed triggers; continue, amend or stop"]]), 6.12, 3.03, 3.41, [1.37, 2.04], 7, 0.33);
+box(s, 0.35, 1.3, 4.2, 1.5, "The situation", ["Chosen public historical French motor data (2003).", "A portfolio can look adequate overall and still hide pricing imbalances"], 10);
+box(s, 0.35, 2.9, 4.2, 2.5, "My analytical task", ["Establish data quality and a reliable population", "Investigate claims experience", "Estimate technical cost and challenge deficiencies", "Compare actions and recommend the next management decision"], 10);
+panel(s, 4.7, 1.3, 4.95, 1.45); tbl(s, mkT(["Role", "Responsibility (proposed)"], [["Me (actuary)", "Own the remediation decision process: technical indication, credibility, options and recommendation"], ["Data analyst", "Build and reconcile policy, claims and premium data; produce exhibits and the monitoring refresh"], ["UW analyst", "Test segment definitions and rate, terms and distribution options with Underwriting and Product"]]), 4.8, 1.37, 4.75, [0.95, 3.8], 7.5, 0.3);
+panel(s, 4.7, 2.85, 4.95, 2.55); tbl(s, mkT(["Stakeholder", "Question I would take to them (proposed)"], [["Claims and Reserving", "How do paid claims develop to ultimate, and have large-loss or handling practices changed?"], ["Pricing", "Does my technical cost reconcile to your model, trend, loadings and current rates, and what explains each gap?"], ["Underwriting and Product", "Which levers fit the segment: rate, terms or eligibility, and what would each do to the mix?"], ["Finance", "Which expense, margin and retention assumptions are plausible against plan?"], ["Distribution and partners", "Who sells this segment, and how would a change affect volume, commission and the relationship?"], ["Governance", "Does the action meet fair-value and product-governance duties, and what evidence is needed first?"], ["After implementation", "Monitor against agreed triggers; continue, amend or stop"]]), 4.8, 2.9, 4.75, [1.25, 3.5], 7.5, 0.28);
 s.addNotes(NOTES[1]);
 
 // 3 Claims and policy data (explains the summary table repeated top right on every analytical slide)
 s = hd("Claims and policy data", "What the summary table counts", ["Two files joined on the policy ID", "One policy row per policy-year; claims are separate payment rows", "The table at top right repeats on every slide"]);
-node(s, 0.35, 1.3, 2.9, 1.55, "Policy file", ["One row per policy per year", "Rating traits: driver age, bonus-malus, vehicle class, age and power, region", "Annual premium split by cover; sales channel"], NAVY, 8.5);
-ARW(s, 3.27, 2.0, 0.5, 0, NAVY); s.addText("joined on\npolicy ID", { x: 3.25, y: 2.05, w: 0.54, h: 0.3, fontSize: 6.5, color: GREYT, align: "center", isTextBox: true, margin: 0 });
-node(s, 3.8, 1.3, 2.9, 1.55, "Claims file", ["One row per claim payment line", "Claim ID, policy ID, date of loss, coverage, amount paid", "Coverages: TPL, windscreen, damage, theft, fire, other"], BLUEC, 8.5);
-node(s, 6.9, 1.3, 2.75, 1.55, "Not in the data", ["No exposure periods (time at risk)", "No earned premium", "No reserves or ultimate claims"], "B25A00", 8.5);
-tbl(s, mkT(["Summary table row", "Value", "What it counts", "Watch out"], [
-  ["Policy records", D.kpi_rows[0][1], "One row per policy per year, 2003 cohort, after quality checks", "Not unique customers: some hold several policies"],
-  ["Claims", D.kpi_rows[1][1], "Claim payment lines in the claims file for those policies", "Counted as lines, not as customers affected"],
-  ["Paid to date", D.kpi_rows[2][1], "Sum of payments recorded so far", "Not ultimate: later payments and reserves are not in the data"],
-  ["Premium (testable, annual basis)", D.kpi_rows[3][1], "Annual premium on the covers that have claims data to test against", "Not earned premium; legal expenses, service and accident parts are left out"],
-  ["Paid / premium", D.kpi_rows[4][1], "Paid to date divided by testable premium", "Not a loss ratio: premium is not earned and claims are not ultimate"]]), 0.35, 3.05, 9.3, [1.9, 0.8, 3.4, 3.2], 9, 0.38);
+node(s, 0.35, 1.3, 2.9, 2.0, "Policy file", ["One row per policy per year", "Rating traits: driver age, bonus-malus, vehicle class, age and power, region", "Annual premium split by cover; sales channel"], NAVY, 9.5);
+ARW(s, 3.27, 2.2, 0.5, 0, NAVY); s.addText("joined on\npolicy ID", { x: 3.25, y: 2.25, w: 0.54, h: 0.3, fontSize: 6.5, color: GREYT, align: "center", isTextBox: true, margin: 0 });
+node(s, 3.8, 1.3, 2.9, 2.0, "Claims file", ["One row per claim payment line", "Claim ID, policy ID, date of loss, coverage, amount paid", "Coverages: TPL, windscreen, damage, theft, fire, other"], BLUEC, 9.5);
+node(s, 6.9, 1.3, 2.75, 2.0, "Not in the data", ["No exposure periods (time at risk)", "No earned premium", "No reserves or ultimate claims", "No premium record for " + K1.unm_n + " policy-years in 2004 (" + K1.unm_claims_pct + " of 2004 claims)"], "B25A00", 9.5);
+box(s, 0.35, 3.5, 9.3, 1.5, "Source and cohort", ["Public French motor data: CASdatasets fremotor1a. It is not Allianz experience.", "2003 cohort is the validated base: " + K1.policies + " policy records, " + K1.claims_n + " claim lines, " + D.kpi_rows[2][1] + " paid to date", "2004 is exploratory only: premium exists for part of the 2004 policies and the cover and claim records do not always agree", "Splits for validation are made by policyholder, because 53% of policyholders hold several policies"], 10);
 s.addNotes(NOTES[2]);
 
 // 4 Claims by coverage (one chart)
@@ -99,14 +92,13 @@ RD(s, X.interp.claims_l, g4.x, 1.3 + g4.h + 0.12, g4.w, 0.5); s.addNotes(NOTES[3
 
 // 5 Large-loss concentration (one chart plus how to read it)
 s = hd("Large-loss concentration", "Claims ranked by size | 2003 cohort", ["Largest 1% of claims carry " + K1.top1 + " of paid", "Largest 20% carry 74%", "Claims are capped at 30,000 for modelling; the excess is loaded back"]);
-const g5 = imgc(s, "s20_claims_conc", 1.3, 5.8, "Cumulative paid amount by claim size rank", 3.5, 0.35, 6.15);
-RD(s, X.interp.claims_r, g5.x, 1.3 + g5.h + 0.12, g5.w, 0.5);
-box(s, 6.3, 1.3, 3.35, 3.5, "How to read the curve", ["Rank every claim from largest to smallest", "The curve shows the share of all money paid that the biggest claims make up", "The dashed line is what it would look like if every claim were the same size", "The more the curve bows above the line, the more a few claims drive cost"], 11);
+const g5 = imgc(s, "s20_claims_conc", 1.3, 6.5, "Cumulative paid amount by claim size rank", 3.4);
+RD(s, X.interp.claims_r, g5.x - 1.2, 1.3 + g5.h + 0.12, g5.w + 2.4, 0.5);
 s.addNotes(NOTES[4]);
 
 // 6 Rating factors (four panels, each with its interpretation line)
 s = hd("Rating factor performance", "Held-out 30% of policyholders", ["Overall held-out A/E " + K1.test_ae + "; frequency model explains " + K1.dev_expl + " of deviance", "Bands with few policies are noisy: read A/E with the policy count"]);
-[["age", 0.35, 1.22], ["bm", 5.1, 1.22], ["veh", 0.35, 3.38], ["vage", 5.1, 3.38]].forEach((f) => { imgw(s, "s20_factor_" + f[0], f[1], f[2], 4.45, "Held-out actual vs expected by " + f[0], 1.7); RD(s, X.interp[f[0]], f[1] + 0.02, f[2] + 1.72, 4.45, 0.38); });
+[["age", 0.45, 1.22], ["bm", 5.35, 1.22], ["veh", 0.45, 3.34], ["vage", 5.35, 3.34]].forEach((f) => { imgw(s, "s20_factor_" + f[0], f[1], f[2], 4.2, "Held-out actual vs expected by " + f[0]); RD(s, X.interp[f[0]], f[1], f[2] + 1.76, 4.2, 0.34); });
 s.addNotes(NOTES[5]);
 
 // 7 Segmentation (one chart; meaning of segment analysis in the header box)
@@ -127,9 +119,8 @@ s.addNotes(NOTES[7]);
 // 9 Strategy comparison
 s = hd("Strategy comparison", "Incremental margin vs no action | one cycle", ["Full: rate cuts " + K1.full_dec + ", increases " + K1.full_inc, "Blended: " + K1.blended_evid + " of price change in reliable segments", "Targeted: positive in every one-at-a-time sensitivity"]);
 const h5 = imgw(s, "s20_strategy", 0.35, 1.3, 4.6, "Strategy comparison", 3.3);
-RD(s, "Only Targeted has all its price change (100%) in reliable segments. Blended earns more (" + K1.blended_gain + ") but just " + K1.blended_evid + " of it is evidence based. Full technical loses money (" + K1.full_loss + ").", 0.37, 1.3 + h5 + 0.05, 4.6, 0.5);
-panel(s, 5.05, 1.3, 4.6, 1.85); tbl(s, D.strat_small, 5.15, 1.4, 4.4, [1.2, 1.1, 1.0, 1.1], 9, 0.36);
-box(s, 5.05, 3.3, 4.6, 1.5, "How to read the table", ["Margin vs no action: extra margin over one renewal cycle", "Evidence share: part of the price change that sits in segments passing the reliability screen", "The 50% pass mark is management judgement"], 9);
+panel(s, 5.05, 1.3, 4.6, 3.3); tbl(s, D.strat_small, 5.15, 1.4, 4.4, [1.2, 1.1, 1.0, 1.1], 10, 0.75);
+RD(s, "Only Targeted has all its price change (100%) in reliable segments. Blended earns more (" + K1.blended_gain + ") but just " + K1.blended_evid + " of it is evidence based. Full technical loses money (" + K1.full_loss + ").", 0.35, 4.7, 9.3, 0.5);
 s.addNotes(NOTES[8]);
 
 // 10 Commercial impact: SEG05 before and after (table)
@@ -142,20 +133,20 @@ s.addNotes(NOTES[9]);
 
 // 11 Margin bridge (one chart)
 s = hd("Where the gain comes from", "SEG05 Targeted | margin bridge", ["Price on retained policies " + K1.br_price, "Fewer loss-making policies " + K1.br_vol, "Adverse selection " + K1.br_adv + ", net " + K1.gain_exact]);
-const g11 = imgc(s, "s20_bridge", 1.3, 5.1, "Margin bridge", 3.45, 0.35, 5.6);
-RD(s, "Higher price adds " + K1.br_price + " and fewer loss-making policies add " + K1.br_vol + ". Adverse selection takes back " + K1.br_adv + ", so net " + K1.gain_exact + ".", g11.x, 1.3 + g11.h + 0.1, g11.w, 0.5);
-box(s, 5.85, 1.3, 3.8, 3.5, "How to read the bridge", ["Start: margin if we do nothing", "Price: more premium on the policies that stay", "Volume: policies that leave were losing money, so margin improves (an assumption-driven effect)", "Adverse selection: the better risks leave, so the remaining claims cost more", "End: net improvement"], 10.5);
+const g11 = imgc(s, "s20_bridge", 1.3, 4.3, "Margin bridge", 3.4);
+RD(s, "Higher price adds " + K1.br_price + " and fewer loss-making policies add " + K1.br_vol + ". Adverse selection takes back " + K1.br_adv + ", so net " + K1.gain_exact + ".", g11.x - 2.4, 1.3 + g11.h + 0.1, g11.w + 4.8, 0.5);
 s.addNotes(NOTES[10]);
 
 // 12 Recommendation and next steps: flow chart
 s = hd("Recommendation and next steps", "Pilot design | decision gates", ["Approve validation and a controlled pilot design, not an immediate rate increase", "SEG05 blended indication " + K1.seg05_blend, "No pilot has been run; nothing here is an approved price"], { fs: 8.5 });
-node(s, 0.35, 1.35, 2.1, 1.55, "1  Validate", ["Earned exposure and ultimate claims", "Costs and model assumptions"], NAVY, 8.5); ARW(s, 2.47, 2.12, 0.4, 0, NAVY);
-node(s, 2.9, 1.35, 2.1, 1.55, "2  Specify and approve", ["Test and control cells", "First step at most " + K1.cap, "Commercial and fair-value approvals"], NAVY, 8.5); ARW(s, 5.02, 2.12, 0.36, 0, NAVY);
+const stp = (s, x, y, w, h, t, col) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: col }, line: { color: col } }); s.addText(t, { x: x + 0.05, y, w: w - 0.1, h, fontSize: 14, bold: true, color: "FFFFFF", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 }); };
+stp(s, 0.35, 1.57, 2.1, 1.1, "1  Validate", NAVY); ARW(s, 2.47, 2.12, 0.4, 0, NAVY);
+stp(s, 2.9, 1.57, 2.1, 1.1, "2  Specify and approve", NAVY); ARW(s, 5.02, 2.12, 0.36, 0, NAVY);
 s.addShape(pres.shapes.DIAMOND, { x: 5.4, y: 1.45, w: 1.4, h: 1.35, fill: { color: "FFF3D6" }, line: { color: YEL, width: 1.75 } }); s.addText("Approved?", { x: 5.4, y: 1.45, w: 1.4, h: 1.35, fontSize: 10, bold: true, color: INK, align: "center", valign: "middle", isTextBox: true, margin: 0 });
 ARW(s, 6.82, 2.12, 0.36, 0, NAVY); s.addText("yes", { x: 6.82, y: 1.85, w: 0.36, h: 0.22, fontSize: 7.5, color: GREYT, align: "center", isTextBox: true, margin: 0 });
-node(s, 7.2, 1.35, 2.45, 1.55, "3  Controlled test", ["Only after authorisation", "Test cells only", "Weekly against stop triggers"], BLUEC, 8.5);
-ARW(s, 8.42, 2.92, 0, 0.5, NAVY);
-node(s, 7.2, 3.45, 2.45, 1.55, "4  Monitor", ["Retention and achieved rate", "Risk mix, emerging claims", "Customer outcomes"], BLUEC, 8.5);
+stp(s, 7.2, 1.57, 2.45, 1.1, "3  Controlled test", BLUEC); 
+ARW(s, 8.42, 2.69, 0, 0.96, NAVY);
+stp(s, 7.2, 3.67, 2.45, 1.1, "4  Monitor", BLUEC); 
 ARWL(s, 6.84, 4.22, 0.34, NAVY);
 s.addShape(pres.shapes.DIAMOND, { x: 5.4, y: 3.55, w: 1.4, h: 1.35, fill: { color: "FFF3D6" }, line: { color: YEL, width: 1.75 } }); s.addText("Evidence supports it?", { x: 5.62, y: 3.55, w: 0.96, h: 1.35, fontSize: 9, bold: true, color: INK, align: "center", valign: "middle", isTextBox: true, margin: 0 });
 ARWL(s, 5.02, 4.22, 0.36, NAVY);
@@ -169,9 +160,9 @@ const colw = 3.5, mid = 1.9;
 const pillar = (x, w, emoji, head, col, items, arrow) => { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 3.7, rectRadius: 0.08, fill: { color: TINT }, line: { color: col, width: 1.5 } }); s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 0.95, rectRadius: 0.08, fill: { color: col }, line: { color: col } });
   if (arrow) { s.addShape(pres.shapes.LEFT_RIGHT_ARROW, { x: x + w / 2 - 0.45, y: 1.38, w: 0.9, h: 0.42, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" } }); s.addText(head, { x, y: 1.82, w, h: 0.4, fontSize: 12.5, bold: true, color: "FFFFFF", fontFace: "Calibri", align: "center", valign: "middle", isTextBox: true, margin: 0 }); }
   else s.addText([{ text: emoji, options: { fontFace: "Segoe UI Emoji", fontSize: 24, breakLine: true } }, { text: head, options: { fontFace: "Calibri", fontSize: 12.5, bold: true } }], { x, y: 1.3, w, h: 0.95, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 });
-  s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 10 }, breakLine: i < items.length - 1, paraSpaceAfter: 6 } })), { x: x + 0.12, y: 2.4, w: w - 0.22, h: 2.55, fontSize: 10, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
+  if (items.length) s.addText(items.map((t, i) => ({ text: t, options: { bullet: { indent: 10 }, breakLine: i < items.length - 1, paraSpaceAfter: 6 } })), { x: x + 0.12, y: 2.4, w: w - 0.22, h: 2.55, fontSize: 10, color: INK, fontFace: "Calibri", isTextBox: true, margin: 0, valign: "top" }); };
 pillar(0.35, 3.3, "🚗", "Motor (this case)", NAVY, ["Risk factors: driver age, bonus-malus, vehicle class and age, region", "Claims: third-party liability drives cost; windscreen is frequent but cheap", "Data: policy and claims files; no exposure, earned premium or ultimates", "Distribution: channel codes, not contracts", "Rules: French public data, no UK requirement tested"]);
-pillar(3.85, 1.95, "", "Transferable skills", "B25A00", ["Data checks and reconciliation first", "Frequency x severity by claim type", "Cap large claims, load them back", "Held-out actual vs expected", "Credibility for thin segments", "Scenario test with retention", "Pilot with stop rules"], true);
+pillar(3.85, 1.95, "", "Transferable skills", "B25A00", [], true);
 pillar(6.0, 3.65, "✈️", "UK travel (Allianz Partners)", BLUEC, ["Risk factors: destination, traveller age, trip length, single or annual trip, cover level", "Claims: emergency medical and repatriation drive cost; cancellation is seasonal", "Data needed: earned premium, trip exposure, ultimate claims", "Distribution: partner contracts, so commission is testable and under value assessment", "Rules: UK Consumer Duty applies; confirm which renewal rules apply"]);
 FN(s, "The travel column is a design, not Allianz data. See docs/uk_travel_transfer.md for the mapping and the FCA references checked.");
 s.addNotes(NOTES[12]);

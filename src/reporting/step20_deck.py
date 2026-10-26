@@ -196,7 +196,9 @@ def run():
     k.update(seg05_obs=f"{act.ind_observed:+.1%}", seg05_mod=f"{act.ind_model:+.1%}", seg05_z=f"{Zs:.3f}", seg05_88pt=f"{b_['Level: model costs x 0.88 (held-out A/E)']:+.1%}", seg05_lo=f"{min(sv_):+.0%}", seg05_hi=f"{max(sv_):+.0%}")
     k.update(seg05_req=f"{req:,.0f}", seg05_cur=f"{cur:,.0f}", claims_n=f"{int(port['claims']):,}", seg05_blend=f"{act.ind_blended:+.1%}", ref_thr=ref["thr"], gain_exact=fm(dcm["delta_margin"], 1))
     d["ex"] = dict(images=imgs, claims_n=f"{int(port['claims']):,}", paid_m=f"{port['observed_paid']/1e6:.2f}m", interp=EX["interp"])
-    d["notes"] = notes(k, lad, rep, EX)
+    k.update(unm_n=f"{s4['unmatched_2004_n']:,}", unm_claims_pct=f"{s4['unmatched_2004_claim_share_pct']:.0f}%")
+    from src.reporting.deck_notes import refine
+    d["notes"] = refine(notes(k, lad, rep, EX), k, R)
     (ROOT / "presentation" / "deck_data.json").write_text(json.dumps(d, indent=1))
     r = subprocess.run(["node", "presentation/build_deck.js"], capture_output=True, text=True, cwd=ROOT); print(r.stdout[-300:], r.stderr[-600:])
     ck.add("deck built", (ROOT / "presentation/portfolio_remediation_deck.pptx").exists() and "deck written" in r.stdout)

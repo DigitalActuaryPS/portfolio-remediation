@@ -161,7 +161,7 @@ def _deck_texts(root):
 
 def test_slide_one_defines_case_without_recommendation(root):
     pr, txt = _deck_texts(root); t = txt[1]
-    for w in ["public historical French motor data", "Claims and Reserving", "Data analyst", "UW analyst", "Finance and Distribution", "continue, amend or stop"]:
+    for w in ["public historical French motor data", "Claims and Reserving", "Data analyst", "UW analyst", "Distribution and partners", "continue, amend or stop"]:
         assert w.lower() in t.lower(), w
     for w in ["SEG05", "Headline recommendation", "Management question", "pilot"]:
         assert w not in t, w

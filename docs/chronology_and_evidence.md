@@ -310,7 +310,7 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** 
-- **Logged (UTC):** 2026-10-26 06:00:03
+- **Logged (UTC):** 2026-10-26 06:35:08
 
 ## S21
 
@@ -324,4 +324,18 @@ One entry per step, in execution order. Fields follow the brief: step, objective
 - **Status:** Done
 - **Decision gate:** n/a
 - **Next action:** Tests, CI, README
-- **Logged (UTC):** 2026-10-26 06:00:04
+- **Logged (UTC):** 2026-10-26 06:35:08
+
+## S09b
+
+- **Objective:** Identify which rating factor adds the most predictive value.
+- **Action:** Held-out Poisson deviance for each factor alone, drop-one from the selected model and add-one to it, on the S09 split.
+- **Code / file:** `src/glm_modelling/step09b_factor_value.py; outputs/tables/s09_factor_value.csv`
+- **Validation:** 2/2 checks passed. Most valuable alone: Bonus-malus (0.34% deviance explained).
+- **Result:** Ranks factors by predictive value on unseen policyholders.
+- **Business meaning:** Supports where remediation analysis should look first.
+- **Limitations:** Total deviance explained is small, so all values are small in absolute terms.
+- **Status:** Done
+- **Decision gate:** n/a
+- **Next action:** Deck notes
+- **Logged (UTC):** 2026-10-26 06:28:27

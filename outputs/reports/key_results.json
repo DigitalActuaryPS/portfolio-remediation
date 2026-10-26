@@ -2719,5 +2719,117 @@
   },
   "S21": {
     "docs": 21
+  },
+  "S09b": {
+    "table": [
+      {
+        "factor": "Bonus-malus",
+        "code": "BMBand",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.3362,
+        "loss_if_dropped_pct_points": 0.2576,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Fuel type",
+        "code": "VehGas",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.2917,
+        "loss_if_dropped_pct_points": 0.1798,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Vehicle age",
+        "code": "VehAgeBand",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.2636,
+        "loss_if_dropped_pct_points": 0.2068,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Garage",
+        "code": "Garage",
+        "in_selected_model": false,
+        "gain_alone_pct_points": 0.2209,
+        "loss_if_dropped_pct_points": NaN,
+        "gain_if_added_pct_points": 0.103
+      },
+      {
+        "factor": "Area",
+        "code": "AreaGrp",
+        "in_selected_model": false,
+        "gain_alone_pct_points": 0.2186,
+        "loss_if_dropped_pct_points": NaN,
+        "gain_if_added_pct_points": 0.0676
+      },
+      {
+        "factor": "Driver age",
+        "code": "AgeBand",
+        "in_selected_model": false,
+        "gain_alone_pct_points": 0.2021,
+        "loss_if_dropped_pct_points": NaN,
+        "gain_if_added_pct_points": 0.0557
+      },
+      {
+        "factor": "Usage",
+        "code": "UsageGrp",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.1421,
+        "loss_if_dropped_pct_points": 0.1477,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Region",
+        "code": "Region",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.0751,
+        "loss_if_dropped_pct_points": 0.072,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Payment frequency",
+        "code": "PayFreq",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.0534,
+        "loss_if_dropped_pct_points": -0.0689,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Licence",
+        "code": "LicenceGrp",
+        "in_selected_model": false,
+        "gain_alone_pct_points": 0.0405,
+        "loss_if_dropped_pct_points": NaN,
+        "gain_if_added_pct_points": 0.0171
+      },
+      {
+        "factor": "Vehicle power",
+        "code": "VehPowerGrp",
+        "in_selected_model": true,
+        "gain_alone_pct_points": 0.0044,
+        "loss_if_dropped_pct_points": -0.0765,
+        "gain_if_added_pct_points": NaN
+      },
+      {
+        "factor": "Channel",
+        "code": "Channel",
+        "in_selected_model": false,
+        "gain_alone_pct_points": -0.0047,
+        "loss_if_dropped_pct_points": NaN,
+        "gain_if_added_pct_points": 0.0703
+      },
+      {
+        "factor": "Vehicle class",
+        "code": "VehClassGrp",
+        "in_selected_model": false,
+        "gain_alone_pct_points": -0.0564,
+        "loss_if_dropped_pct_points": NaN,
+        "gain_if_added_pct_points": -0.006
+      }
+    ],
+    "top_alone": "Bonus-malus",
+    "top_drop": "Bonus-malus",
+    "selected_dev_expl": 2.5357138998520323,
+    "coverage_only_dev_expl": 1.599105486892316
   }
 }

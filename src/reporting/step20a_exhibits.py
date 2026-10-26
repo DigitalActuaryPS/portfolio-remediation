@@ -23,8 +23,11 @@ def short_label(rule):
     return " + ".join(parts)
 
 
-def save(fig, name):
-    fig.savefig(OUT / f"{name}.png", dpi=220, bbox_inches="tight", pad_inches=0.18, facecolor=PANEL); plt.close(fig)
+def save(fig, name, fixed=False):
+    if fixed:
+        fig.tight_layout(pad=0.6); fig.savefig(OUT / f"{name}.png", dpi=220, facecolor=PANEL); plt.close(fig)
+    else:
+        fig.savefig(OUT / f"{name}.png", dpi=220, bbox_inches="tight", pad_inches=0.18, facecolor=PANEL); plt.close(fig)
     from PIL import Image
     im = Image.open(OUT / f"{name}.png"); return dict(w=im.size[0], h=im.size[1])
 
@@ -103,8 +106,8 @@ def run():
         top = max(g.fe.max(), g.fa.max()); a2_.set_ylim(0, top * 1.5); a2_.tick_params(axis="y", labelsize=6.5); a2_.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
         for xi, (e_, a_) in enumerate(zip(g.exp, g.act)): a2_.text(xi, top * 1.36, f"A/E {a_/e_:.2f}", ha="center", fontsize=6.3, color=INK)
         axx.set_title(ttl, loc="left", fontsize=8.5)
-        if key == "age": a2_.legend(frameon=False, fontsize=6.3, loc="upper right", bbox_to_anchor=(1.0, 1.2), ncol=2)
-        S["factor_" + key] = save(fig, "s20_factor_" + key); ae = g.act / g.exp; fac_ae[col] = {str(k_): float(v_) for k_, v_ in ae.items()}; fac_n[col] = {str(b_): dict(n=int(g.n[b_]), act=float(g.act[b_]), exp=float(g.exp[b_])) for b_ in order}
+        if key == "age": a2_.legend(frameon=False, fontsize=6.3, loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2)
+        S["factor_" + key] = save(fig, "s20_factor_" + key, fixed=True); ae = g.act / g.exp; fac_ae[col] = {str(k_): float(v_) for k_, v_ in ae.items()}; fac_n[col] = {str(b_): dict(n=int(g.n[b_]), act=float(g.act[b_]), exp=float(g.exp[b_])) for b_ in order}
         lo, hi = ae.idxmin(), ae.idxmax()
         interp[key] = (f"{lo} band is over-predicted (A/E {ae.min():.2f}) and {hi} is under-predicted ({ae.max():.2f}). Policies in those bands: {int(g.n[lo]):,} and {int(g.n[hi]):,}, so indicative only." if ae.min() < 1 < ae.max() else f"A/E goes from {ae.min():.2f} ({lo}) to {ae.max():.2f} ({hi}), bands have {int(g.n[lo]):,} and {int(g.n[hi]):,} policies.")
     S["factor_ae"] = fac_ae; S["factor_n"] = fac_n
