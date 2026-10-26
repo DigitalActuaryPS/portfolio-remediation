@@ -73,57 +73,56 @@ def build_notes(k, R, EX):
 
     # 7 segments
     N.append(note(f"SEG05 is the priority segment: a {k['seg05_blend']} indication that survives credibility weighting and repeated validation. (2.25 minutes)", [
-        "WHAT: groups of policies sharing rating traits, tested for premium adequacy. A decision tree finds them.",
-        "FORMATION: it splits the book repeatedly on the trait that best separates cost from premium, using 70% of policyholders, until 12 segments remain.",
-        "JUDGING: each gets a blended indication, 90% interval and credibility weight Z; it passes if Z is at least 0.5 and the interval excludes zero.",
-        "RESULT: only SEG05 (bonus-malus 50, Cheaper class, 406 claims) is large and credible. Thin extremes like SEG12 regress.",
-        f"ROBUSTNESS: {k['n_rep']} refits on 70%, tested on 30%, found SEG05 every time: prioritise, not future adequacy."]))
+        "WHAT: a segment is a group of similar policies, like best no-claims drivers in cheap cars.",
+        "HOW FORMED: a decision tree asks one question about a rating trait at a time, picking the one that best splits high from low cost, until 12 groups remain.",
+        "TRUST: each group gets a credibility weight Z, higher with more claims. We act only if Z is at least 0.5 and the range excludes zero.",
+        f"RESULT: bars right of zero need more premium. Only SEG05 (dark blue; bonus-malus 50, Cheaper class, 406 claims) passes, found in all {k['n_rep']} re-runs; grey has too few claims."]))
 
     # 8 SEG05 build
     N.append(note(f"The SEG05 indication of {k['seg05_blend']} blends its own experience with the model and moves between {k['seg05_lo']} and {k['seg05_hi']} with assumptions. (0.75 minutes)", [
-        f"BLEND: own experience ({k['seg05_obs']}, 406 claims) and model ({k['seg05_mod']}) weighted by Z = min(1, sqrt(claims / 1,082)) = {k['seg05_z']}, giving {k['seg05_blend']}.",
-        "CREDIBILITY: 1,082 is the classical claim-count standard, a convention. Z is a weight, not the probability the indication is right.",
-        "BUILD: frequency times severity, large-loss load and development, blend, expenses, then divide by one minus commission, variable expense and margin; formulas in Excel.",
-        f"SENSITIVITY: cost x 0.88 gives {k['seg05_88pt']}, no development or large-loss load {bun['Reserving: no development and no large-loss load']:+.1%}, all three bundles {k['all3']}.",
-        "NEXT: the biggest swing is assumed development, so real reserves and ultimates come first."]))
+        "WHAT: one number for SEG05: the premium rise needed to cover expected claims, expenses and margin.",
+        f"TWO ESTIMATES: own claims history says {k['seg05_obs']}, the model {k['seg05_mod']}. History is noisy; the model is steadier but can be biased.",
+        f"BLEND: Z = min(1, sqrt(claims / 1,082)) = {k['seg05_z']}, so about 61% history and 39% model, giving {k['seg05_blend']}. Z is a weight, not the probability the answer is right.",
+        "HOW BUILT: SEG05_Rate_Build in Excel shows every step to the premium needed.",
+        f"STRESS TEST: cost x 0.88 gives {k['seg05_88pt']}, no development or large-loss load {bun['Reserving: no development and no large-loss load']:+.1%}, all three bundles {k['all3']}: assumptions move it most."]))
 
     # 9 strategy
     N.append(note("Targeted repricing of SEG05 is the only strategy with all its price change in reliable segments. (1 minute)", [
-        "PROCESS: the scenario engine applies each strategy, runs one renewal cycle with assumed retention, and reports margin against doing nothing.",
-        f"RESULT: Targeted {k['gain_exact']} (evidence 100%), Blended {k['blended_gain']} (39%), Full {k['full_loss']} (9%), as cuts cost {k['full_dec']} against {k['full_inc']} from increases.",
-        "RULE: evidence share is the price change inside segments passing the screen. The 50% pass mark is a management judgement, not an actuarial fact; Blended wins only at 35% or below.",
-        f"ROBUSTNESS: Targeted is positive in every one-at-a-time test; simulated median {k['targeted_med']}.",
-        "CHOICE: a higher estimate on weaker evidence is a bigger commitment, not a better decision."]))
+        "WHAT: three ways to act: Targeted (SEG05 only), Blended (several segments), Full (all to technical price).",
+        "HOW: a simple simulator runs each for one renewal year with assumed retention and reports margin against doing nothing.",
+        f"RESULT: Targeted {k['gain_exact']}, Blended {k['blended_gain']}, Full {k['full_loss']}. Full loses because cuts cost {k['full_dec']} against {k['full_inc']} from increases.",
+        "WHY NOT BLENDED: evidence share is the price change in credible segments: Targeted 100%, Blended 39%. The 50% pass mark is a management judgement, not an actuarial fact.",
+        "CHOICE: Targeted is smaller but evidence-backed and positive in every test; a bigger number on weak evidence is riskier."]))
 
     # 10 commercial impact
     N.append(note(f"Targeted SEG05 adds about {k['gain_exact']} conditionally, and SEG05 stays loss-making. (0.75 minutes)", [
-        "PROCESS: a +15% step on SEG05, 90% realised so +13.5%, projected through retention, premium, claims and expenses to margin.",
-        "ASSUMPTIONS: retention 85%, elasticity 1.0, adverse-selection factor 0.25. All synthetic, outcomes hypothetical; the 15% is a proposed ceiling, not an approved rate.",
-        f"RESULT: retention falls to {k['ret1']}, {k['lost']} fewer policies; margin moves {k['m_before']} to {k['m_after']}, so price alone does not finish the job.",
-        "CAUTION: the volume gain exists only because SEG05 is loss-making; profitable leavers would shrink it.",
-        "EXCEL DEMO: set B3 to -10% on Assumptions: Live_Demo shows 61.5% retention, about +37.9k. B4 elasticity 1.5 gives about +38.5k."]))
+        "WHAT: Targeted on SEG05 over one renewal year: a price rise, some customers leaving, and the margin that results.",
+        "HOW: a +15% step, 90% of it reaching customers (+13.5%), then assumed behaviour: 85% normally renew and higher prices push some away.",
+        "ASSUMPTIONS: behaviour inputs are made up (synthetic), so outcomes are hypothetical. The 15% is a proposed ceiling, not an approved rate.",
+        f"RESULT: retention falls to {k['ret1']}, {k['lost']} fewer policies; margin improves from {k['m_before']} to {k['m_after']} but is still loss-making.",
+        "EXCEL DEMO: set B3 to -10% on Assumptions; Live_Demo shows 61.5% retention and about +37.9k."]))
 
     # 11 bridge
     N.append(note(f"The gain splits into price, volume and adverse selection. Net about {k['gain_exact']}. (0.5 minutes)", [
-        "PROCESS: the bridge splits the gain by cause, starting from margin with no action.",
-        f"PRICE: {k['br_price']} from more premium on the policies that stay.",
-        f"VOLUME: {k['br_vol']}, because leavers were losing money. It is assumption-driven and the weakest bar.",
-        f"ADVERSE SELECTION: {k['br_adv']}, as better risks leave and remaining claims cost more.",
-        f"NET: {k['gain_exact']}, the same margin move as slide 10, resting on retention {k['ret0']} to {k['ret1']} and factor 0.25, which a pilot would measure."]))
+        f"WHAT: the bridge shows where the {k['gain_exact']} comes from, in three parts that add up.",
+        f"PRICE: {k['br_price']}. Customers who stay pay more. This is the solid part.",
+        f"VOLUME: {k['br_vol']}. Some leavers cost more than they paid, so losing them helps. It depends on assumptions and is the weakest part.",
+        f"ADVERSE SELECTION: {k['br_adv']}. Leavers tend to be the better risks, so remaining claims cost more.",
+        f"TAKEAWAY: net {k['gain_exact']}. Retention and adverse selection are assumed here, and a pilot would measure them."]))
 
     # 12 recommendation
     N.append(note("Recommendation: approve validation and a controlled pilot design, not an immediate rate increase. Nothing is run or approved. (1 minute)", [
-        "VALIDATE: rebuild on an earned basis, project ultimates; stop if the gap falls below the first step or zero.",
-        f"SPECIFY: randomise by policyholder, size for roughly a 3.6-point retention gap (illustrative), first step at most {k['cap']}, then Finance, Pricing, fair-value approval.",
-        "TEST AND MONITOR: freeze other changes, track retention, achieved rate, mix and leavers against stayers, then expand, revise or stop.",
-        "CONTROLS (spoken only): pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. Fair-value assessment is separate."]))
+        "WHAT: approve checking the numbers and designing a small test, not a price rise. Diamonds are go or no-go gates.",
+        "VALIDATE: rebuild evidence on earned exposure and projected ultimates; stop if the gap falls below the first step or zero.",
+        f"TEST: random test and control groups by household, first step at most {k['cap']}, approvals first (fair-value assessment is separate); then track retention, price and mix; expand, revise or stop.",
+        "CONTROLS: pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements."]))
 
     # 13 travel
     N.append(note("The method carries over from motor to UK travel. This motor dataset contains no UK travel experience. (0.5 minutes)", [
-        "TRANSFERS: data checks, frequency times severity, capped large claims, held-out A/E, credibility, retention scenarios, pilot with stop rules.",
-        "CHANGES: unit is the benefit, exposure is trip days, medical is the severity line, partner contracts make commission testable (general knowledge, untested).",
-        "DATA FIRST: premium on an earned basis, trip exposure, partner contracts, claim dates, reserves, ultimates; the gaps from slide 3.",
-        "RULES: Consumer Duty applies. The equivalent-new-business-price renewal rule concerns home and motor, so I confirm travel rules and assume none.",
-        "FIRST STEP: learn whether the real lever is data, rate, terms, claims handling or the partner contract."]))
+        "WHAT: the method carries over; the motor numbers do not.",
+        "TRANSFERS: check the data, model claim frequency and size, cap large claims, test on unseen data, use credibility for thin groups, pilot before rollout.",
+        "CHANGES: in travel the unit is trip days and benefits such as medical and cancellation, and partner contracts make commission testable (general knowledge, untested).",
+        "DATA FIRST: premium on an earned basis, trip exposure, partner contracts, claim dates, reserves and ultimates, as in slide 3.",
+        "RULES: Consumer Duty applies. The equivalent-new-business-price renewal rule concerns home and motor, so I confirm travel rules and assume none."]))
 
     return N

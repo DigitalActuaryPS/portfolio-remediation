@@ -61,64 +61,63 @@ One block per main slide, then the likely questions. Notes are generated from th
 ## Slide 7: Segmentation and credibility
 
 **Main message:** SEG05 is the priority segment: a +31.5% indication that survives credibility weighting and repeated validation. (2.25 minutes)
-1. WHAT: groups of policies sharing rating traits, tested for premium adequacy. A decision tree finds them.
-2. FORMATION: it splits the book repeatedly on the trait that best separates cost from premium, using 70% of policyholders, until 12 segments remain.
-3. JUDGING: each gets a blended indication, 90% interval and credibility weight Z; it passes if Z is at least 0.5 and the interval excludes zero.
-4. RESULT: only SEG05 (bonus-malus 50, Cheaper class, 406 claims) is large and credible. Thin extremes like SEG12 regress.
-5. ROBUSTNESS: 16 refits on 70%, tested on 30%, found SEG05 every time: prioritise, not future adequacy.
+1. WHAT: a segment is a group of similar policies, like best no-claims drivers in cheap cars.
+2. HOW FORMED: a decision tree asks one question about a rating trait at a time, picking the one that best splits high from low cost, until 12 groups remain.
+3. TRUST: each group gets a credibility weight Z, higher with more claims. We act only if Z is at least 0.5 and the range excludes zero.
+4. RESULT: bars right of zero need more premium. Only SEG05 (dark blue; bonus-malus 50, Cheaper class, 406 claims) passes, found in all 16 re-runs; grey has too few claims.
 
 ## Slide 8: SEG05 indication
 
 **Main message:** The SEG05 indication of +31.5% blends its own experience with the model and moves between -6% and +32% with assumptions. (0.75 minutes)
-1. BLEND: own experience (+29.0%, 406 claims) and model (+35.5%) weighted by Z = min(1, sqrt(claims / 1,082)) = 0.613, giving +31.5%.
-2. CREDIBILITY: 1,082 is the classical claim-count standard, a convention. Z is a weight, not the probability the indication is right.
-3. BUILD: frequency times severity, large-loss load and development, blend, expenses, then divide by one minus commission, variable expense and margin; formulas in Excel.
-4. SENSITIVITY: cost x 0.88 gives +26.0%, no development or large-loss load +11.1%, all three bundles -10%.
-5. NEXT: the biggest swing is assumed development, so real reserves and ultimates come first.
+1. WHAT: one number for SEG05: the premium rise needed to cover expected claims, expenses and margin.
+2. TWO ESTIMATES: own claims history says +29.0%, the model +35.5%. History is noisy; the model is steadier but can be biased.
+3. BLEND: Z = min(1, sqrt(claims / 1,082)) = 0.613, so about 61% history and 39% model, giving +31.5%. Z is a weight, not the probability the answer is right.
+4. HOW BUILT: SEG05_Rate_Build in Excel shows every step to the premium needed.
+5. STRESS TEST: cost x 0.88 gives +26.0%, no development or large-loss load +11.1%, all three bundles -10%: assumptions move it most.
 
 ## Slide 9: Strategy comparison
 
 **Main message:** Targeted repricing of SEG05 is the only strategy with all its price change in reliable segments. (1 minute)
-1. PROCESS: the scenario engine applies each strategy, runs one renewal cycle with assumed retention, and reports margin against doing nothing.
-2. RESULT: Targeted +42.6k (evidence 100%), Blended +125k (39%), Full -267k (9%), as cuts cost -589k against +323k from increases.
-3. RULE: evidence share is the price change inside segments passing the screen. The 50% pass mark is a management judgement, not an actuarial fact; Blended wins only at 35% or below.
-4. ROBUSTNESS: Targeted is positive in every one-at-a-time test; simulated median +23.6k.
-5. CHOICE: a higher estimate on weaker evidence is a bigger commitment, not a better decision.
+1. WHAT: three ways to act: Targeted (SEG05 only), Blended (several segments), Full (all to technical price).
+2. HOW: a simple simulator runs each for one renewal year with assumed retention and reports margin against doing nothing.
+3. RESULT: Targeted +42.6k, Blended +125k, Full -267k. Full loses because cuts cost -589k against +323k from increases.
+4. WHY NOT BLENDED: evidence share is the price change in credible segments: Targeted 100%, Blended 39%. The 50% pass mark is a management judgement, not an actuarial fact.
+5. CHOICE: Targeted is smaller but evidence-backed and positive in every test; a bigger number on weak evidence is riskier.
 
 ## Slide 10: Commercial impact: SEG05 Targeted
 
 **Main message:** Targeted SEG05 adds about +42.6k conditionally, and SEG05 stays loss-making. (0.75 minutes)
-1. PROCESS: a +15% step on SEG05, 90% realised so +13.5%, projected through retention, premium, claims and expenses to margin.
-2. ASSUMPTIONS: retention 85%, elasticity 1.0, adverse-selection factor 0.25. All synthetic, outcomes hypothetical; the 15% is a proposed ceiling, not an approved rate.
-3. RESULT: retention falls to 71.5%, 415 fewer policies; margin moves -94.9k to -52.3k, so price alone does not finish the job.
-4. CAUTION: the volume gain exists only because SEG05 is loss-making; profitable leavers would shrink it.
-5. EXCEL DEMO: set B3 to -10% on Assumptions: Live_Demo shows 61.5% retention, about +37.9k. B4 elasticity 1.5 gives about +38.5k.
+1. WHAT: Targeted on SEG05 over one renewal year: a price rise, some customers leaving, and the margin that results.
+2. HOW: a +15% step, 90% of it reaching customers (+13.5%), then assumed behaviour: 85% normally renew and higher prices push some away.
+3. ASSUMPTIONS: behaviour inputs are made up (synthetic), so outcomes are hypothetical. The 15% is a proposed ceiling, not an approved rate.
+4. RESULT: retention falls to 71.5%, 415 fewer policies; margin improves from -94.9k to -52.3k but is still loss-making.
+5. EXCEL DEMO: set B3 to -10% on Assumptions; Live_Demo shows 61.5% retention and about +37.9k.
 
 ## Slide 11: Where the gain comes from
 
 **Main message:** The gain splits into price, volume and adverse selection. Net about +42.6k. (0.5 minutes)
-1. PROCESS: the bridge splits the gain by cause, starting from margin with no action.
-2. PRICE: +45.8k from more premium on the policies that stay.
-3. VOLUME: +9.0k, because leavers were losing money. It is assumption-driven and the weakest bar.
-4. ADVERSE SELECTION: -12.1k, as better risks leave and remaining claims cost more.
-5. NET: +42.6k, the same margin move as slide 10, resting on retention 85% to 71.5% and factor 0.25, which a pilot would measure.
+1. WHAT: the bridge shows where the +42.6k comes from, in three parts that add up.
+2. PRICE: +45.8k. Customers who stay pay more. This is the solid part.
+3. VOLUME: +9.0k. Some leavers cost more than they paid, so losing them helps. It depends on assumptions and is the weakest part.
+4. ADVERSE SELECTION: -12.1k. Leavers tend to be the better risks, so remaining claims cost more.
+5. TAKEAWAY: net +42.6k. Retention and adverse selection are assumed here, and a pilot would measure them.
 
 ## Slide 12: Recommendation and next steps
 
 **Main message:** Recommendation: approve validation and a controlled pilot design, not an immediate rate increase. Nothing is run or approved. (1 minute)
-1. VALIDATE: rebuild on an earned basis, project ultimates; stop if the gap falls below the first step or zero.
-2. SPECIFY: randomise by policyholder, size for roughly a 3.6-point retention gap (illustrative), first step at most 15%, then Finance, Pricing, fair-value approval.
-3. TEST AND MONITOR: freeze other changes, track retention, achieved rate, mix and leavers against stayers, then expand, revise or stop.
-4. CONTROLS (spoken only): pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements. Fair-value assessment is separate.
+1. WHAT: approve checking the numbers and designing a small test, not a price rise. Diamonds are go or no-go gates.
+2. VALIDATE: rebuild evidence on earned exposure and projected ultimates; stop if the gap falls below the first step or zero.
+3. TEST: random test and control groups by household, first step at most 15%, approvals first (fair-value assessment is separate); then track retention, price and mix; expand, revise or stop.
+4. CONTROLS: pause if renewal falls 10 points below plan or claims run 15% above expected for two quarters; stop on any breach of applicable pricing, fair-value, product-governance or other regulatory requirements.
 
 ## Slide 13: Motor and travel insurance
 
 **Main message:** The method carries over from motor to UK travel. This motor dataset contains no UK travel experience. (0.5 minutes)
-1. TRANSFERS: data checks, frequency times severity, capped large claims, held-out A/E, credibility, retention scenarios, pilot with stop rules.
-2. CHANGES: unit is the benefit, exposure is trip days, medical is the severity line, partner contracts make commission testable (general knowledge, untested).
-3. DATA FIRST: premium on an earned basis, trip exposure, partner contracts, claim dates, reserves, ultimates; the gaps from slide 3.
-4. RULES: Consumer Duty applies. The equivalent-new-business-price renewal rule concerns home and motor, so I confirm travel rules and assume none.
-5. FIRST STEP: learn whether the real lever is data, rate, terms, claims handling or the partner contract.
+1. WHAT: the method carries over; the motor numbers do not.
+2. TRANSFERS: check the data, model claim frequency and size, cap large claims, test on unseen data, use credibility for thin groups, pilot before rollout.
+3. CHANGES: in travel the unit is trip days and benefits such as medical and cancellation, and partner contracts make commission testable (general knowledge, untested).
+4. DATA FIRST: premium on an earned basis, trip exposure, partner contracts, claim dates, reserves and ultimates, as in slide 3.
+5. RULES: Consumer Duty applies. The equivalent-new-business-price renewal rule concerns home and motor, so I confirm travel rules and assume none.
 
 ## Q&A
 
